@@ -60,7 +60,6 @@ export default function HomePageContent({
 }) {
   const t = homeCopy[locale] || homeCopy.en
   const experiencesHref = basePath ? `${basePath}/experiences` : '/experiences'
-  const solarSystemHref = basePath ? `${basePath}/solar-system` : '/solar-system'
   const spaceJourneyHref = basePath ? `${basePath}/space-journey` : '/space-journey'
 
   return (
@@ -96,8 +95,9 @@ export default function HomePageContent({
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 opacity-0 group-hover:opacity-40 blur-xl transition-opacity" />
           </Link>
+          {/* The 3D explorer is a separate client bundle; it has no localized routes yet. */}
           <Link
-            href={solarSystemHref}
+            href="/universe"
             className="px-10 py-5 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl text-white font-bold text-lg hover:from-purple-700 hover:to-blue-700 space-button-glow shadow-2xl enhanced-button-glow"
           >
             {t.startExploring}

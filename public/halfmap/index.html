@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="HalfMap: an interactive map of the real world by Half Company." />
+    <meta name="theme-color" content="#03050b" />
+    <link rel="icon" type="image/svg+xml" href="/halfmap/favicon.svg" />
+    <title>HalfMap</title>
+    <script type="module" crossorigin src="/halfmap/assets/index-CVJSUw8a.js"></script>
+    <link rel="stylesheet" crossorigin href="/halfmap/assets/index-P2_Itikl.css">
+  </head>
+  <body>
+    <main id="map" class="map" aria-label="Interactive world map"></main>
+
+    <div class="topbar">
+      <a class="site-link" href="/" data-site-link hidden aria-label="Back to HalfSPACE">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+        <span class="site-link-name">HalfSPACE</span>
+      </a>
+      <div class="brand" aria-label="HalfMap by Half Company">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="3" />
+          <path d="M16 3.5a12.5 12.5 0 0 0 0 25z" fill="currentColor" />
+        </svg>
+        <span class="brand-name">HalfMap</span>
+      </div>
+
+      <div id="search" class="search">
+        <form class="search-form" role="search" data-search="form">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4.5 4.5" />
+            </svg>
+          </button>
+          <input
+            type="search"
+            class="search-input"
+            data-search="input"
+            name="q"
+            placeholder="Search places, addresses, landmarks"
+            aria-label="Search places, addresses and landmarks"
+            aria-controls="search-results"
+            aria-expanded="false"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+          <button type="button" class="search-clear" data-search="clear" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </form>
+        <div id="search-results" class="search-results" data-search="results" hidden>
+          <p class="search-status" data-search="status" role="status" aria-live="polite" hidden></p>
+          <ul class="search-list" data-search="list" aria-label="Search results"></ul>
+          <p class="search-attribution" data-search="attribution"></p>
+        </div>
+      </div>
+    </div>
+
+    <section id="location-panel" class="panel" aria-labelledby="location-title" hidden>
+      <header class="panel-header">
+        <h2 id="location-title" class="panel-title">Selected location</h2>
+        <button type="button" class="icon-button" data-action="close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </header>
+      <div class="place" aria-live="polite">
+        <p class="place-name" data-field="place-name" hidden></p>
+        <p class="place-category" data-field="place-category" hidden></p>
+        <p class="place-context" data-field="place-context" hidden></p>
+        <p class="place-status" data-field="place-status" hidden></p>
+      </div>
+      <dl class="coords">
+        <div>
+          <dt>Latitude</dt>
+          <dd data-field="lat"></dd>
+        </div>
+        <div>
+          <dt>Longitude</dt>
+          <dd data-field="lng"></dd>
+        </div>
+      </dl>
+      <ul class="feature-list" data-field="features" aria-label="Mapped features at this location"></ul>
+      <footer class="panel-footer">
+        <code class="decimal" data-field="decimal"></code>
+        <button type="button" class="button" data-action="copy">Copy</button>
+      </footer>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+  </body>
+</html>

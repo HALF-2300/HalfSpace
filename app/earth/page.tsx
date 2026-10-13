@@ -18,7 +18,8 @@ export default function EarthPage() {
           title: "The Blue Planet",
           content: "Earth is the third planet from the Sun and the only known planet with life. It's called the Blue Planet because 71% of its surface is covered by water. Earth has a protective atmosphere that shields us from harmful solar radiation and provides the air we breathe. Our planet is located in the habitable zone, where temperatures allow liquid water to exist.",
           image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000263/GSFC_20171208_Archive_e000263~medium.jpg",
-          imageAlt: "Earth from space - the Blue Planet"
+          imageAlt: "Earth from space - the Blue Planet",
+          cta: { text: "Explore Earth in HalfMap", href: "/halfmap" }
         },
         {
           title: "Unique Features",

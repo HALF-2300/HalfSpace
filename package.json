@@ -9,6 +9,9 @@
     "lint": "set ESLINT_USE_FLAT_CONFIG=false&& next lint",
     "smoke": "node scripts/smoke.js",
     "build:space-index": "node scripts/generate-space-index.js",
+    "build:halfmap": "node scripts/build-halfmap.mjs",
+    "fetch:textures": "node scripts/fetch-planet-textures.mjs",
+    "test:explorer": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/explorer-*.test.ts",
     "heavy-job": "node scripts/run-heavy-job-and-restart.mjs",
     "pm2:start": "pm2 start ecosystem.config.cjs",
     "pm2:stop": "pm2 stop space-explorer",
@@ -42,6 +45,8 @@
     "eslint": "^8.57.0",
     "eslint-config-next": "^14.2.35",
     "postcss": "^8.4.31",
+    "puppeteer-core": "^25.13.0",
+    "sharp": "^0.35.5",
     "tailwindcss": "^3.3.5",
     "typescript": "^5.2.2"
   }

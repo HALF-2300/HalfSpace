@@ -40,6 +40,10 @@ const nextConfig = {
     // Allow all external domains (fallback)
     domains: [],
   },
+  // HalfMap is a separate Vite app, built into public/halfmap by `npm run build:halfmap`.
+  async rewrites() {
+    return [{ source: '/halfmap', destination: '/halfmap/index.html' }]
+  },
   webpack: (config) => {
     config.watchOptions = {
       ignored: [

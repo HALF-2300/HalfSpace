@@ -1,3 +1,8 @@
 node_modules/
 .next/
 .env*
+verification/
+
+# HalfMap is its own git repository; its build is committed in public/halfmap
+/HalfMap/
+/HalfMap.zip

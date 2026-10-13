@@ -61,6 +61,13 @@ export default function NavbarInner(props: NavbarInnerProps) {
                   />
                 </Link>
               ))}
+              {/* HalfMap is a separate app served at /halfmap, so a plain link (full page load). */}
+              <a
+                href="/halfmap"
+                className="px-4 py-2 rounded-lg text-sm font-medium transition-all text-gray-300 hover:text-white hover:bg-purple-500/20"
+              >
+                🌍 HalfMap
+              </a>
               {moreLinks.length > 0 && (
                 <div
                   className="relative more-dropdown-container"
@@ -156,6 +163,12 @@ export default function NavbarInner(props: NavbarInnerProps) {
                 {link.name}
               </Link>
             ))}
+            <a
+              href="/halfmap"
+              className="block px-4 py-3 rounded-lg text-base font-medium transition-all text-gray-300 hover:text-white hover:bg-purple-500/20"
+            >
+              🌍 HalfMap
+            </a>
             <div className="pt-3 mt-3 border-t border-white/10">
               <AuthNav />
             </div>

@@ -69,6 +69,8 @@ export default function StarfieldCanvas() {
 
     const step = () => {
       raf = requestAnimationFrame(step);
+      // A full-screen experience (e.g. the 3D explorer) covers this canvas; skip the work.
+      if (document.documentElement.hasAttribute('data-immersive')) return;
       ctx.clearRect(0, 0, w, h);
 
       // subtle vignette glow
