@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState, useCallback, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useState, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import CanvasStarfield from '@/components/space/CanvasStarfield'
@@ -72,7 +72,7 @@ const STEPS: Step[] = [
   },
 ]
 
-export default function SpaceDemoPage() {
+function SpaceDemo() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const initialStepId = searchParams.get('step')
@@ -390,5 +390,14 @@ export default function SpaceDemoPage() {
         </div>
       </section>
     </div>
+  )
+}
+
+/** Reads its step from the address, which a static page only knows in the browser. */
+export default function SpaceDemoPage() {
+  return (
+    <Suspense fallback={null}>
+      <SpaceDemo />
+    </Suspense>
   )
 }

@@ -1,184 +1,97 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { calendar, type SkyEvent } from '@/lib/sky/events'
+import { CHECKED, DISCOVERIES, getUpcomingMissions, MISSIONS, STATUS_COLOR, type Mission } from '@/lib/liveUniverse'
 import styles from './Live.module.css'
-import {
-  getRecentDiscoveries,
-  getUpcomingMissions,
-  getThisWeekHighlights,
-  getTodaysHighlight,
-  formatMissionDate,
-  getMissionStatusColor,
-  Discovery,
-  Mission,
-  WeekHighlight,
-  MISSIONS
-} from '@/lib/liveUniverse'
 
-// ============================================================================
-// Live Universe Dashboard
-// ============================================================================
+const DAY = 86_400_000
+const ICONS: Record<SkyEvent['kind'], string> = { moon: '🌙', eclipse: '🌘', meteors: '☄️', planet: '🪐', season: '🌍' }
 
+const SourceLink = ({ href, name = 'Source' }: { href: string; name?: string }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-purple-300 underline underline-offset-4">
+    {name}<span className="sr-only"> (opens in a new tab)</span>
+  </a>
+)
+
+/** What is really coming up in the sky, what was found lately, and which missions are next. */
 export default function LiveUniverse() {
-  const [discoveries, setDiscoveries] = useState<Discovery[]>([])
-  const [missions, setMissions] = useState<Mission[]>([])
-  const [highlights, setHighlights] = useState<WeekHighlight[]>([])
-  const [todayHighlight, setTodayHighlight] = useState<Discovery | null>(null)
-
+  // Depends on today's date, so it is worked out in the browser.
+  const [events, setEvents] = useState<SkyEvent[]>([])
   useEffect(() => {
-    setDiscoveries(getRecentDiscoveries(6))
-    setMissions(getUpcomingMissions(6))
-    setHighlights(getThisWeekHighlights())
-    setTodayHighlight(getTodaysHighlight())
+    const now = Date.now()
+    setEvents(calendar(now, now + 45 * DAY).slice(0, 6))
   }, [])
 
   return (
     <div className={styles.dashboard}>
       <div className={styles.header}>
         <h1 className={styles.title}>🌌 Live Universe</h1>
-        <p className={styles.subtitle}>The cosmos is always changing. Stay updated.</p>
+        <p className={styles.subtitle}>What is coming up in the sky, what was found lately, and where we are going next.</p>
       </div>
 
-      {/* Today's Highlight */}
-      {todayHighlight && (
-        <div className={styles.todayCard}>
-          <div className={styles.todayBadge}>✨ Today&apos;s Highlight</div>
-          <h2 className={styles.todayTitle}>{todayHighlight.title}</h2>
-          <p className={styles.todayDescription}>{todayHighlight.description}</p>
-          <div className={styles.todayMeta}>
-            <span className={styles.todaySource}>{todayHighlight.source}</span>
-            <span className={`${styles.todayImportance} ${styles[todayHighlight.importance]}`}>
-              {todayHighlight.importance}
-            </span>
-          </div>
-        </div>
-      )}
-
-      {/* This Week */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>📅 This Week in Space</h2>
+        <div className={styles.sectionHeader}>
+          <h2 className={styles.sectionTitle}>📅 Next in the sky</h2>
+          <Link href="/calendar" className={styles.viewAll}>Full calendar →</Link>
+        </div>
         <div className={styles.weekGrid}>
-          {highlights.map((highlight, i) => (
-            <WeekCard key={i} highlight={highlight} />
+          {events.map((event) => (
+            <div key={`${event.time}${event.title}`} className={styles.weekCard}>
+              <span className={styles.weekIcon}>{ICONS[event.kind]}</span>
+              <div className={styles.weekContent}>
+                <h3 className={styles.weekTitle}>{event.title}</h3>
+                <p className={styles.weekSubtitle}>{new Date(event.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+              </div>
+              {event.href && <Link href={event.href} className={styles.weekLink}>How to see it →</Link>}
+            </div>
           ))}
         </div>
+        <p className="mt-4"><Link href="/tonight" className={styles.viewAll}>See tonight’s sky from your city →</Link></p>
       </section>
 
-      {/* Recent Discoveries */}
       <section className={styles.section}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>🔬 Recent Discoveries</h2>
-          <Link href="/discoveries" className={styles.viewAll}>View all →</Link>
-        </div>
+        <h2 className={styles.sectionTitle}>🔬 Recent discoveries and milestones</h2>
         <div className={styles.discoveryList}>
-          {discoveries.map(discovery => (
-            <DiscoveryCard key={discovery.id} discovery={discovery} />
+          {DISCOVERIES.map((item) => (
+            <div key={item.id} className={styles.discoveryCard}>
+              <div className={styles.discoveryIcon}>{item.icon}</div>
+              <div className={styles.discoveryContent}>
+                <div className={styles.discoveryMeta}><span className={styles.discoveryDate}>{item.date}</span></div>
+                <h3 className={styles.discoveryTitle}>{item.title}</h3>
+                <p className={styles.discoveryDescription}>{item.description}</p>
+                <SourceLink href={item.sourceUrl} name={`Source: ${item.source}`} />
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* Upcoming Missions */}
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>🚀 Upcoming Missions</h2>
+          <h2 className={styles.sectionTitle}>🚀 Upcoming missions</h2>
           <Link href="/missions" className={styles.viewAll}>View timeline →</Link>
         </div>
         <div className={styles.missionList}>
-          {missions.map(mission => (
-            <MissionCard key={mission.id} mission={mission} />
+          {getUpcomingMissions().map((mission) => (
+            <div key={mission.id} className={styles.missionCard}>
+              <div className={styles.missionIcon}>{mission.icon}</div>
+              <div className={styles.missionContent}>
+                <h3 className={styles.missionName}>{mission.name}</h3>
+                <p className={styles.missionAgency}>{mission.agency} • {mission.destination}</p>
+                <p className={styles.missionDescription}>{mission.description}</p>
+                <div className={styles.missionDate}><span>📅 {mission.launch}</span></div>
+                <SourceLink href={mission.sourceUrl} />
+              </div>
+            </div>
           ))}
         </div>
+        <p className="mt-6 text-sm text-white/70">Checked on {CHECKED}. Planned dates often change.</p>
       </section>
     </div>
   )
 }
-
-// ============================================================================
-// Week Card
-// ============================================================================
-
-function WeekCard({ highlight }: { highlight: WeekHighlight }) {
-  return (
-    <div className={styles.weekCard}>
-      <span className={styles.weekIcon}>{highlight.icon}</span>
-      <div className={styles.weekContent}>
-        <h3 className={styles.weekTitle}>{highlight.title}</h3>
-        <p className={styles.weekSubtitle}>{highlight.subtitle}</p>
-      </div>
-      {highlight.linkUrl && (
-        <Link href={highlight.linkUrl} className={styles.weekLink}>
-          {highlight.linkText} →
-        </Link>
-      )}
-    </div>
-  )
-}
-
-// ============================================================================
-// Discovery Card
-// ============================================================================
-
-function DiscoveryCard({ discovery }: { discovery: Discovery }) {
-  const categoryIcons: Record<Discovery['category'], string> = {
-    planet: '🪐',
-    star: '⭐',
-    galaxy: '🌌',
-    mission: '🚀',
-    technology: '⚙️',
-    life: '🧬',
-    physics: '⚛️'
-  }
-
-  return (
-    <div className={styles.discoveryCard}>
-      <div className={styles.discoveryIcon}>{categoryIcons[discovery.category]}</div>
-      <div className={styles.discoveryContent}>
-        <div className={styles.discoveryMeta}>
-          <span className={styles.discoveryDate}>{discovery.date}</span>
-          <span className={`${styles.discoveryImportance} ${styles[discovery.importance]}`}>
-            {discovery.importance}
-          </span>
-        </div>
-        <h3 className={styles.discoveryTitle}>{discovery.title}</h3>
-        <p className={styles.discoveryDescription}>{discovery.description}</p>
-        <span className={styles.discoverySource}>Source: {discovery.source}</span>
-      </div>
-    </div>
-  )
-}
-
-// ============================================================================
-// Mission Card
-// ============================================================================
-
-function MissionCard({ mission }: { mission: Mission }) {
-  return (
-    <div className={styles.missionCard}>
-      <div className={styles.missionIcon}>{mission.icon}</div>
-      <div className={styles.missionContent}>
-        <div className={styles.missionHeader}>
-          <h3 className={styles.missionName}>{mission.name}</h3>
-          <span 
-            className={styles.missionStatus}
-            style={{ background: `${getMissionStatusColor(mission.status)}20`, color: getMissionStatusColor(mission.status) }}
-          >
-            {mission.status.replace('-', ' ')}
-          </span>
-        </div>
-        <p className={styles.missionAgency}>{mission.agency} • {mission.destination}</p>
-        <p className={styles.missionDescription}>{mission.description}</p>
-        <div className={styles.missionDate}>
-          <span>📅 {formatMissionDate(mission)}</span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// ============================================================================
-// Missions Timeline Page Component
-// ============================================================================
 
 export function MissionsTimeline() {
   // Group missions by year
@@ -199,7 +112,7 @@ export function MissionsTimeline() {
       <div className={styles.timelineHeader}>
         <h1 className={styles.timelineTitle}>🚀 Space Missions Timeline</h1>
         <p className={styles.timelineSubtitle}>
-          From lunar landings to Mars sample return — humanity&apos;s journey into the cosmos
+          Spacecraft on their way now, and what is planned next. Checked on {CHECKED}; planned dates often change.
         </p>
       </div>
 
@@ -220,13 +133,13 @@ export function MissionsTimeline() {
                     </div>
                     <span 
                       className={styles.timelineMissionStatus}
-                      style={{ background: `${getMissionStatusColor(mission.status)}20`, color: getMissionStatusColor(mission.status) }}
+                      style={{ background: `${STATUS_COLOR[mission.status]}20`, color: STATUS_COLOR[mission.status] }}
                     >
-                      {mission.status.replace('-', ' ')}
+                      {mission.status}
                     </span>
                   </div>
                   <p className={styles.timelineMissionDestination}>
-                    🎯 {mission.destination}
+                    🎯 {mission.destination} · {mission.launch}
                   </p>
                   <p className={styles.timelineMissionDescription}>
                     {mission.description}
@@ -239,6 +152,7 @@ export function MissionsTimeline() {
                       ))}
                     </ul>
                   </div>
+                  <SourceLink href={mission.sourceUrl} />
                 </div>
               ))}
             </div>
@@ -250,61 +164,16 @@ export function MissionsTimeline() {
       <div className={styles.mars2026}>
         <div className={styles.mars2026Content}>
           <span className={styles.mars2026Icon}>🔴</span>
-          <h2>Mars 2026: The Next Giant Leap</h2>
+          <h2>The Road to Mars</h2>
           <p>
-            2026 marks a pivotal year for Mars exploration. NASA&apos;s Mars Sample Return mission 
-            launches to collect Perseverance&apos;s samples, while SpaceX plans uncrewed Starship 
-            test flights to the Red Planet. The race to Mars is accelerating.
+            Earth and Mars line up for a short trip only about every 26 months, so missions leave in
+            waves. See how we got from the first blurry pictures to rovers, and what comes next.
           </p>
           <Link href="/library/mars-exploration" className={styles.mars2026Link}>
             Read the full Mars story →
           </Link>
         </div>
       </div>
-    </div>
-  )
-}
-
-// ============================================================================
-// Compact Live Widget (for homepage)
-// ============================================================================
-
-export function LiveUniverseWidget() {
-  const [highlight, setHighlight] = useState<Discovery | null>(null)
-  const [nextMission, setNextMission] = useState<Mission | null>(null)
-
-  useEffect(() => {
-    setHighlight(getTodaysHighlight())
-    const missions = getUpcomingMissions(1)
-    if (missions.length > 0) setNextMission(missions[0])
-  }, [])
-
-  return (
-    <div className={styles.widget}>
-      <div className={styles.widgetHeader}>
-        <span className={styles.widgetDot} />
-        <span>Live Universe</span>
-      </div>
-
-      {highlight && (
-        <div className={styles.widgetItem}>
-          <span className={styles.widgetLabel}>Today&apos;s Discovery</span>
-          <p className={styles.widgetText}>{highlight.title}</p>
-        </div>
-      )}
-
-      {nextMission && (
-        <div className={styles.widgetItem}>
-          <span className={styles.widgetLabel}>Next Mission</span>
-          <p className={styles.widgetText}>
-            {nextMission.icon} {nextMission.name} ({formatMissionDate(nextMission)})
-          </p>
-        </div>
-      )}
-
-      <Link href="/live" className={styles.widgetLink}>
-        See what&apos;s happening →
-      </Link>
     </div>
   )
 }

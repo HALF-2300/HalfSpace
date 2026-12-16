@@ -8,6 +8,7 @@ export const PAGE_META: Record<string, [title: string, description: string]> = {
   '/tonight': ['Night Sky Tonight: Planets, Moon and Stars', 'See which planets are visible tonight from your city, when to look and where, with an interactive map of the stars and the Moon’s phase.'],
   '/calendar': ['Astronomy Calendar 2027: Eclipses, Meteors, Planets', 'Dates and times of eclipses, meteor showers, full Moons, planet oppositions and solstices, with what to expect and where each one is visible.'],
   '/calendar/full-moons': ['Full Moon Dates and Times 2027 and 2028', 'Every full Moon with its date, time, traditional name and distance from Earth, including supermoons, plus the dates of new Moons.'],
+  '/journeys': ['Guided Space Journeys: Learn by Doing', 'Interactive space lessons that start with a question and let you try it: land on the Moon, feel its gravity and design a better landing.'],
   '/questions': ['Space Questions, Answered Simply', 'How long does it take to get to Mars? What is inside a black hole? Short, clear answers to the most common space questions, with sources.'],
   '/play': ['Free Space Games and Challenges', 'Play free space games in your browser: a new daily challenge, a gravity game, a ride at the speed of light and a 3D universe to explore.'],
   '/play/daily': ['Cosmic Order: A Daily Space Challenge', 'A new space puzzle every day. Put five planets, stars or discoveries in the right order, keep your streak and share your score.'],
@@ -106,7 +107,7 @@ export const PAGE_META: Record<string, [title: string, description: string]> = {
   '/glossary': ['Astronomy Glossary: Space Terms Explained', 'Short, plain explanations of the words astronomers use.'],
   '/space-facts': ['Space Facts', 'Short, surprising facts about space.'],
   '/myths-vs-facts': ['Space Myths and the Real Facts', 'Is there a dark side of the Moon? Can you hear explosions in space? Common space myths, checked.'],
-  '/today': ['Today in Space', 'A daily discovery and what happened in space on this day.'],
+  '/today': ['Today in Space', 'A new space discovery every day, and what is coming up in the sky.'],
   '/library': ['Space Reading Library', 'Longer reads about space, in chapters.'],
   '/space-journey': ['Space Journey: A Guided Tour', 'A guided, story-led tour from Earth into the universe.'],
   '/sources': ['Sources and Image Credits', 'Where the information, data and images on HalfSPACE come from.'],
@@ -149,5 +150,5 @@ export const HIDDEN_FROM_SEARCH = [
   '/space/all', '/space/analytics', '/space/core', '/space/course-v2', '/space/demo', '/space/dev-tools', '/space/engine-pro', '/space/experience', '/space/experience-v2',
   '/space/graph', '/space/halfspace', '/space/health', '/space/hub', '/space/home', '/space/knowledge-hub', '/space/lab-master', '/space/landing', '/space/map', '/space/observatory2',
   '/space/packager', '/space/play', '/space/r3f-demo', '/space/reading-list', '/space/recorder', '/space/sandbox', '/space/showcase', '/space/status', '/space/studio',
-  '/space/swim-pro', '/space/twin', '/space/ui-kit-demo', '/space/universe-experience-cinematic', '/space/why-us', '/space/encyclopedia/intro', '/space/encyclopedia/first-article',
+  '/space/swim-pro', '/space/twin', '/space/ui-kit-demo', '/space/universe-experience-cinematic', '/space/why-us',
 ]

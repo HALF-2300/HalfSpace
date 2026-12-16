@@ -1,1 +1,1 @@
-export { default as LiveUniverse, MissionsTimeline, LiveUniverseWidget } from './LiveUniverse'
+export { default as LiveUniverse, MissionsTimeline } from './LiveUniverse'

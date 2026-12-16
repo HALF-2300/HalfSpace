@@ -6,6 +6,18 @@ import { pageMetadata } from '@/utils/pageMetadata'
 export const metadata = pageMetadata('/space/core')
 
 /**
+ * صفحة العقل الكوني - /space/core
+ * نظام فهم وترابط ورحلة شخصية داخل الموقع
+ */
+export default function CosmicCorePage() {
+  return (
+    <Suspense fallback={<CoreLoadingFallback />}>
+      <CoreClient />
+    </Suspense>
+  );
+}
+
+/**
  * Fallback أثناء التحميل
  */
 function CoreLoadingFallback() {

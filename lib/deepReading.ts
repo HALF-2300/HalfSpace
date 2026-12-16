@@ -332,7 +332,7 @@ export const CHAPTERS: Chapter[] = [
   {
     id: 'mars-exploration',
     title: 'Mars: Past, Present, and Future',
-    description: 'From ancient observations to the 2026 missions — the complete story of humanity\'s journey to Mars.',
+    description: 'From ancient observations to the rovers of today, and what comes next.',
     icon: '🔴',
     difficulty: 'beginner',
     estimatedMinutes: 50,
@@ -375,15 +375,14 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'mars-2026',
-        title: 'Mars 2026: What\'s Coming',
-        estimatedMinutes: 10,
+        title: 'What Comes Next at Mars',
+        estimatedMinutes: 5,
         content: [
-          { type: 'text', content: 'The year 2026 marks a crucial launch window for Mars missions. Several space agencies and private companies are planning ambitious ventures.' },
-          { type: 'text', content: '**Mars Sample Return (NASA/ESA)**: The most ambitious robotic mission ever attempted. A spacecraft will land on Mars, rendezvous with the samples Perseverance collected, launch them into orbit, then return them to Earth by 2033.' },
-          { type: 'fact', content: 'Mars Sample Return will be the first mission to ever launch from another planet and return material to Earth. The samples could contain evidence of ancient Martian life.' },
-          { type: 'text', content: '**SpaceX Starship**: SpaceX aims to launch uncrewed Starship missions to Mars around 2026-2028. These missions would test landing technologies and potentially deliver supplies for future human missions.' },
-          { type: 'text', content: '**International Mars Ice Mapper**: A proposed orbiter mission (NASA, ESA, JAXA, CSA) to map water ice deposits near the Martian surface — crucial information for selecting human landing sites.' },
-          { type: 'text', content: '**China\'s Mars Sample Return**: China is developing its own sample return mission, potentially launching around 2028-2030, which could return samples before the NASA/ESA mission.' }
+          { type: 'text', content: 'Earth and Mars line up for a short trip only about every 26 months, so missions leave in waves. Plans for Mars change often, and this is how they stood in December 2026.' },
+          { type: 'text', content: '**Bringing rocks home**: The Perseverance rover has been collecting samples, including one with a possible sign of ancient microbes. The plan by NASA and ESA to fetch them lost its funding in January 2026, so there is no settled way to bring them back yet.' },
+          { type: 'text', content: '**China\'s Tianwen-3**: China plans to launch its own mission in 2028 and to bring samples to Earth around 2031. It could be the first to do so.' },
+          { type: 'text', content: '**SpaceX Starship**: SpaceX had hoped to send Starships to Mars without a crew in late 2026. Early in the year it put those plans on hold to work on landing people on the Moon for NASA.' },
+          { type: 'fact', content: 'Nothing has ever been launched from the surface of Mars. Any mission that brings samples home will have to do it for the first time.' }
         ]
       },
       {

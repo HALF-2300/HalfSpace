@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const TOOLS = {
+  landing: ['/journeys/earth-and-moon', 'Land on the Moon', 'A journey: fly it, then design it better'],
   tonight: ['/tonight', 'See what’s up tonight', 'Planets, Moon and stars from your city'],
   calendar: ['/calendar', 'Astronomy calendar', 'Eclipses, meteor showers and planets at their best'],
   moons: ['/calendar/full-moons', 'Full Moon dates', 'Every full and new Moon, with supermoons'],
@@ -24,9 +25,9 @@ type Tool = keyof typeof TOOLS
 /** The tools that let a reader try what an article describes. */
 const FOR: [RegExp, Tool[]][] = [
   [/^\/(mercury|venus|mars|jupiter|saturn|uranus|neptune|planets|planet-comparison)$/, ['age', 'weight', 'tonight']],
-  [/^\/(moon|moon-phases)$/, ['birthday', 'moons', 'tonight']],
+  [/^\/(moon|moon-phases)$/, ['landing', 'birthday', 'tonight']],
   [/^\/(sun|solar-flares|coronal-mass-ejections|solar-wind|space-weather)$/, ['eclipse', 'calendar', 'explorer']],
-  [/^\/(earth|solar-system|pluto|asteroid-belt|kuiper-belt|oort-cloud|space-stations|space-debris|missions|future-missions)$/, ['orbit', 'explorer', 'tonight']],
+  [/^\/(earth|solar-system|pluto|asteroid-belt|kuiper-belt|oort-cloud|space-stations|space-debris|missions|future-missions)$/, ['landing', 'orbit', 'explorer']],
   [/^\/(comets|asteroids)$/, ['perseids', 'orbit', 'calendar']],
   [/^\/(stars|protostars|red-giants|white-dwarfs|brown-dwarfs|supernovae|star-clusters|nebulae|distant-stars)$/, ['sim', 'tonight', 'explorer']],
   [/^\/(black-holes|neutron-stars|pulsars|wormholes|gravitational-waves)$/, ['hole', 'dilation', 'orbit']],

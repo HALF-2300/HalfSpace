@@ -1,24 +1,15 @@
 import { DeepReader } from '@/components/reading'
+import { CHAPTERS } from '@/lib/deepReading'
 import { pageMetadata } from '@/utils/pageMetadata'
-import spaceLibrary from '@/data/spaceLibrary.json'
 
-type SpaceLibrary = {
-  items?: Array<{ id: string; title?: string; summary?: string; description?: string }>
-}
+export const dynamicParams = false
 
 export function generateMetadata({ params }: { params: { chapterId: string } }) {
-  const item = (spaceLibrary as unknown as SpaceLibrary).items?.find((entry) => entry.id === params.chapterId)
-  return pageMetadata(`/library/${params.chapterId}`, {
-    title: item?.title ?? 'Space Reading Library',
-    description: (item?.summary ?? item?.description ?? '').slice(0, 155),
-  })
+  const chapter = CHAPTERS.find(({ id }) => id === params.chapterId)
+  return chapter ? pageMetadata(`/library/${chapter.id}`, { title: chapter.title, description: chapter.description }) : {}
 }
 
-export function generateStaticParams(): Array<{ chapterId: string }> {
-  const lib = spaceLibrary as unknown as SpaceLibrary
-  const ids = (lib.items || []).map((item) => item.id).filter(Boolean)
-  return ids.map((chapterId) => ({ chapterId }))
-}
+export const generateStaticParams = () => CHAPTERS.map(({ id }) => ({ chapterId: id }))
 
 export default function ChapterPage({ params }: { params: { chapterId: string } }) {
   return (

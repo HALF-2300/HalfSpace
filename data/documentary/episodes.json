@@ -11,7 +11,7 @@
     ],
     "pauseQuestion": "لو رأيت السماء الأولى بلا نجوم ولا عناصر ثقيلة، كيف سيغيّر ذلك طريقة تخيّلنا للقصص العلمية اليوم؟",
     "attachments": [
-      { "label": "Encyclopedia: Beginnings", "href": "/space/encyclopedia/beginnings" },
+      { "label": "Encyclopedia: Beginnings", "href": "/space/encyclopedia" },
       { "label": "Lab: Early Universe sims", "href": "/space/lab-pro" },
       { "label": "Atlas: Microwave sky", "href": "/space/atlas" }
     ]
@@ -28,7 +28,7 @@
     ],
     "pauseQuestion": "ما تأثير أن تكون أول النجوم قصيرة العمر على تنوع الكواكب الممكنة لاحقاً؟",
     "attachments": [
-      { "label": "Encyclopedia: Stars", "href": "/space/encyclopedia/stars" },
+      { "label": "Encyclopedia: Stars", "href": "/space/encyclopedia" },
       { "label": "Lab: Stellar feedback", "href": "/space/lab-pro" },
       { "label": "Atlas: Pop III fields", "href": "/space/atlas" }
     ]
@@ -45,7 +45,7 @@
     ],
     "pauseQuestion": "كيف يغيّر موقع مجرة داخل خيط كوني احتمالات ظهور حياة داخلها؟",
     "attachments": [
-      { "label": "Encyclopedia: Galaxies", "href": "/space/encyclopedia/galaxies" },
+      { "label": "Encyclopedia: Galaxies", "href": "/space/encyclopedia" },
       { "label": "Lab: Merger sandbox", "href": "/space/lab-pro" },
       { "label": "Atlas: Cosmic web", "href": "/space/atlas" }
     ]
@@ -62,7 +62,7 @@
     ],
     "pauseQuestion": "لو أطفأنا نفثات الثقوب السوداء، هل ستتحول المجرات سريعاً إلى مصانع نجوم مزدحمة؟",
     "attachments": [
-      { "label": "Encyclopedia: Black holes", "href": "/space/encyclopedia/black-holes" },
+      { "label": "Encyclopedia: Black holes", "href": "/space/encyclopedia" },
       { "label": "Lab: Jet feedback", "href": "/space/lab-pro" },
       { "label": "Atlas: Active nuclei", "href": "/space/atlas" }
     ]
@@ -79,7 +79,7 @@
     ],
     "pauseQuestion": "أي العناصر النادرة لو اختفت ستغيّر جذرياً شكل التكنولوجيا التي نستخدمها؟",
     "attachments": [
-      { "label": "Encyclopedia: Nucleosynthesis", "href": "/space/encyclopedia/stars" },
+      { "label": "Encyclopedia: Nucleosynthesis", "href": "/space/encyclopedia" },
       { "label": "Lab: Supernova mixer", "href": "/space/lab-pro" },
       { "label": "Atlas: Heavy-element maps", "href": "/space/atlas" }
     ]
@@ -96,7 +96,7 @@
     ],
     "pauseQuestion": "كيف كان سيتغير تاريخ الأرض لو وُضع كوكب عملاق أقرب للشمس بقليل؟",
     "attachments": [
-      { "label": "Encyclopedia: Planets", "href": "/space/encyclopedia/planets" },
+      { "label": "Encyclopedia: Planets", "href": "/space/encyclopedia" },
       { "label": "Lab: Disk builder", "href": "/space/lab-pro" },
       { "label": "Atlas: Exoplanet atlas", "href": "/space/atlas" }
     ]
@@ -113,7 +113,7 @@
     ],
     "pauseQuestion": "ما هو المتغير الأهم لظهور الحياة: وفرة الماء أم طول فترات الاستقرار الحراري؟",
     "attachments": [
-      { "label": "Encyclopedia: Life markers", "href": "/space/encyclopedia/planets" },
+      { "label": "Encyclopedia: Life markers", "href": "/space/encyclopedia" },
       { "label": "Lab: Prebiotic soup", "href": "/space/lab-pro" },
       { "label": "Atlas: Habitability map", "href": "/space/atlas" }
     ]
@@ -130,7 +130,7 @@
     ],
     "pauseQuestion": "أي طول موجي نهمله اليوم قد يكشف لنا في المستقبل طبقات جديدة من الكون؟",
     "attachments": [
-      { "label": "Encyclopedia: Telescopes", "href": "/space/encyclopedia/telescopes" },
+      { "label": "Encyclopedia: Telescopes", "href": "/space/encyclopedia" },
       { "label": "Lab: Instrument tuning", "href": "/space/lab-pro" },
       { "label": "Atlas: Observatory map", "href": "/space/atlas" }
     ]

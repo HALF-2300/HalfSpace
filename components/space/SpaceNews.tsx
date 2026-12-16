@@ -1,52 +1,22 @@
-'use client'
+import Link from 'next/link'
+import { DISCOVERIES } from '@/lib/liveUniverse'
 
-import newsData from '@/data/news.json'
-
-interface NewsItem {
-  id: string
-  title_ar: string
-  title_en: string
-  date: string
-  category: string
-  summary_ar: string
-  summary_en: string
-  icon: string
-}
-
+/** The latest real milestones, each linked to its source. */
 export default function SpaceNews() {
-  const news: NewsItem[] = newsData.news as NewsItem[]
-
   return (
-    <div className="glass rounded-3xl border-2 border-purple-500/30 p-6">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="text-4xl">📰</div>
-        <h3 className="text-3xl font-bold text-gradient space-heading-glow">
-          Space News
-        </h3>
-      </div>
-
-      <div className="space-y-4">
-        {news.map((item) => (
-          <div
-            key={item.id}
-            className="glass rounded-xl p-4 border border-purple-500/20 hover:border-purple-500/40 transition-all hover:bg-purple-500/5"
-          >
-            <div className="flex items-start gap-4">
-              <div className="text-3xl flex-shrink-0">{item.icon}</div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs px-2 py-1 rounded glass border border-purple-500/30 text-purple-300">
-                    {item.category}
-                  </span>
-                  <span className="text-xs text-gray-400">{item.date}</span>
-                </div>
-                <h4 className="text-lg font-bold text-white mb-1">{item.title_en}</h4>
-                <p className="text-sm text-gray-300">{item.summary_en}</p>
-              </div>
-            </div>
-          </div>
+    <section className="rounded-3xl border border-purple-500/30 bg-white/5 p-6">
+      <h2 className="text-2xl font-bold text-white">Recent discoveries and milestones</h2>
+      <ul className="mt-5 grid gap-4 md:grid-cols-3">
+        {DISCOVERIES.slice(0, 3).map((item) => (
+          <li key={item.id} className="rounded-xl border border-white/10 p-4">
+            <span className="text-sm text-white/70">{item.date}</span>
+            <h3 className="mt-1 font-bold text-white">{item.title}</h3>
+            <p className="mt-2 text-sm text-gray-300">{item.description}</p>
+            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-purple-300 underline underline-offset-4">Source: {item.source}</a>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+      <p className="mt-5"><Link href="/live" className="text-purple-300 underline underline-offset-4">More news and missions</Link></p>
+    </section>
   )
 }

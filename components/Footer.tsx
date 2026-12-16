@@ -11,7 +11,7 @@ const COPY: Record<'en' | 'ar', { about: string; credit: string; sources: string
     credit: '© 2026 HalfSPACE. Data and image credits are on the',
     sources: 'sources page',
     groups: [
-      ['Play and look up', [['Today’s challenge', '/play/daily'], ['Space games', '/play'], ['Tonight’s sky', '/tonight'], ['Astronomy calendar', '/calendar'], ['Full Moon dates', '/calendar/full-moons'], ['The universe in 3D', '/universe']]],
+      ['Play and look up', [['Land on the Moon', '/journeys/earth-and-moon'], ['Today’s challenge', '/play/daily'], ['Space games', '/play'], ['Tonight’s sky', '/tonight'], ['Astronomy calendar', '/calendar'], ['Full Moon dates', '/calendar/full-moons'], ['The universe in 3D', '/universe']]],
       ['Tools', [['The Moon on your birthday', '/tools/birthday-moon'], ['Your age on other planets', '/tools/age-on-other-planets'], ['Your weight on other planets', '/tools/weight-on-other-planets'], ['Orbit calculator', '/tools/orbit-calculator'], ['All tools', '/tools']]],
       ['Learn', [['Space questions, answered', '/questions'], ['The Solar System', '/solar-system'], ['Planets', '/planets'], ['Stars', '/stars'], ['Galaxies', '/galaxies'], ['Black holes', '/black-holes'], ['All pages', '/all-pages']]],
     ],
@@ -21,7 +21,7 @@ const COPY: Record<'en' | 'ar', { about: string; credit: string; sources: string
     credit: '© 2026 HalfSPACE. مصادر البيانات والصور في',
     sources: 'صفحة المصادر',
     groups: [
-      ['العب وشاهد', [['تحدي اليوم', '/ar/play/daily'], ['سماء الليلة', '/tonight'], ['التقويم الفلكي', '/calendar'], ['الكون بالأبعاد الثلاثية', '/universe']]],
+      ['العب وشاهد', [['اهبط على القمر', '/ar/journeys/earth-and-moon'], ['تحدي اليوم', '/ar/play/daily'], ['سماء الليلة', '/tonight'], ['التقويم الفلكي', '/calendar'], ['الكون بالأبعاد الثلاثية', '/universe']]],
       ['أدوات', [['القمر يوم ولادتك', '/ar/tools/birthday-moon'], ['عمرك على الكواكب', '/ar/tools/age-on-other-planets'], ['وزنك على الكواكب', '/ar/tools/weight-on-other-planets']]],
       ['تعلّم', [['أسئلة الفضاء وإجاباتها', '/ar/questions'], ['النظام الشمسي', '/ar/solar-system'], ['الكواكب', '/ar/planets'], ['النجوم', '/ar/stars'], ['المجرات', '/ar/galaxies'], ['الثقوب السوداء', '/ar/black-holes'], ['كل الصفحات', '/ar/all-pages']]],
     ],

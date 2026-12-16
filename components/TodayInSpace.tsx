@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import spaceContent from '@/data/spaceContent.json'
-import todayData from '@/data/today.json'
 
 // Type assertion for the imported JSON
 const spaceContentData = spaceContent as {

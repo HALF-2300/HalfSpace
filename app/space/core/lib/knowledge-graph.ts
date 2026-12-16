@@ -81,7 +81,7 @@ export const cosmicKnowledgeGraph: KnowledgeGraph = {
       icon: '💥',
       difficulty: 3,
       importance: 5,
-      link: '/space/encyclopedia/beginnings'
+      link: '/space/encyclopedia'
     },
     {
       id: 'cosmic-inflation',
@@ -168,7 +168,7 @@ export const cosmicKnowledgeGraph: KnowledgeGraph = {
       icon: '⭐',
       difficulty: 3,
       importance: 4,
-      link: '/space/encyclopedia/stars'
+      link: '/space/encyclopedia'
     },
     {
       id: 'main-sequence',
@@ -255,7 +255,7 @@ export const cosmicKnowledgeGraph: KnowledgeGraph = {
       icon: '🕳️',
       difficulty: 3,
       importance: 5,
-      link: '/space/encyclopedia/black-holes'
+      link: '/space/encyclopedia'
     },
     {
       id: 'event-horizon',
@@ -330,7 +330,7 @@ export const cosmicKnowledgeGraph: KnowledgeGraph = {
       icon: '🌌',
       difficulty: 2,
       importance: 5,
-      link: '/space/encyclopedia/galaxies'
+      link: '/space/encyclopedia'
     },
     {
       id: 'milky-way',

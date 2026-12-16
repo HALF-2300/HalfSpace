@@ -38,6 +38,7 @@ const COPY = {
     allPages: 'All pages →',
     moreTitle: 'More ways to explore',
     more: [
+      ['/journeys/earth-and-moon', 'Land on the Moon', 'A guided journey: fly the lander yourself, then design a better landing.'],
       ['/play/daily', 'Today’s challenge', 'Put five worlds, stars or discoveries in order. One new puzzle a day.'],
       ['/play', 'Space games', 'Sling a probe around planets, or ride a beam of light to Neptune.'],
       ['/tools/birthday-moon', 'The Moon on your birthday', 'See it as it was the day you were born, and keep the picture.'],
@@ -75,6 +76,7 @@ const COPY = {
     allPages: '← كل الصفحات',
     moreTitle: 'طرق أخرى للاستكشاف',
     more: [
+      ['/journeys/earth-and-moon', 'اهبط على القمر', 'رحلة مرشدة: قُد المركبة بنفسك ثم صمّم هبوطًا أفضل.'],
       ['/play/daily', 'تحدي اليوم', 'رتّب خمسة عوالم أو نجوم أو اكتشافات. لغز جديد كل يوم.'],
       ['/tools/birthday-moon', 'القمر يوم ولادتك', 'شاهده كما كان يوم ولدت، واحفظ صورته.'],
       ['/tools/age-on-other-planets', 'عمرك على الكواكب', 'كم عمرك على المريخ أو عطارد؟'],

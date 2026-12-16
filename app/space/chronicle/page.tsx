@@ -3,9 +3,6 @@
 
 import { chronicleSeries, ChronicleRecord } from '@/data/chronicleRecords'
 import { useMemo, useState } from 'react'
-import { pageMetadata } from '@/utils/pageMetadata'
-
-export const metadata = pageMetadata('/space/chronicle')
 
 type DepthMode = 'surface' | 'deep' | 'math'
 

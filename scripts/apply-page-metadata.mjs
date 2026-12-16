@@ -31,6 +31,7 @@ const ARABIC_FALLBACK = {
   '/ar/tools/age-on-other-planets': ['كم عمرك على الكواكب الأخرى؟ احسبه الآن', 'كم عمرك على المريخ أو عطارد؟ أدخل تاريخ ميلادك لترى عمرك على كل كوكب وموعد عيد ميلادك القادم هناك.'],
   '/ar/tools/weight-on-other-planets': ['كم وزنك على الكواكب الأخرى؟ احسبه الآن', 'كم سيكون وزنك على القمر أو المريخ أو المشتري؟ أدخل وزنك واعرف أيضًا إلى أي ارتفاع تستطيع القفز.'],
   '/ar/tools/birthday-moon': ['كيف كان شكل القمر يوم ولادتك؟', 'شاهد القمر كما كان يوم ولدت، واحفظ صورته، واعرف متى يوافق عيد ميلادك بدرًا. لأي تاريخ منذ عام 1900.'],
+  '/ar/journeys': ['رحلات فضائية تفاعلية: تعلّم بالتجربة', 'دروس فضائية تفاعلية تبدأ بسؤال وتدعك تجرّب بنفسك: اهبط على القمر، واشعر بجاذبيته، وصمّم هبوطًا أفضل.'],
   '/ar/questions': ['أسئلة الفضاء وإجاباتها', 'كم يستغرق السفر إلى المريخ؟ وماذا يوجد داخل الثقب الأسود؟ إجابات قصيرة وواضحة عن أكثر أسئلة الفضاء شيوعًا، مع المصادر.'],
   '/ar/play/daily': ['ترتيب الكون: تحدٍّ فضائي يومي', 'لغز فضائي جديد كل يوم: رتّب خمسة كواكب أو نجوم أو اكتشافات، وحافظ على سلسلتك وشارك نتيجتك.'],
   '/ar/nebulae': ['السدم: أنواعها وأشهرها', 'سحب تولد فيها النجوم أو تموت: أنواع السدم، وكيف تضيء، وأشهرها مثل سديم الجبار.'],
@@ -63,7 +64,7 @@ const short = (text) => {
 
 for (const dir of routes) {
   const route = dir === 'app' ? '/' : dir.slice(3)
-  if (route.endsWith('/questions/[slug]')) continue
+  if (/\/(questions|journeys)\/\[slug\]$/.test(route)) continue
   if ([...skip].some((s) => route.endsWith(s)) || route === '/calendar/[slug]' || /\/(sign-in|sign-up|test-entry)$/.test(route) && route.startsWith('/ar')) continue
   const file = `${dir}/page.tsx`
   const source = read(file)
@@ -86,7 +87,8 @@ for (const dir of routes) {
 
   const own = /export (const metadata|(async )?function generateMetadata)/
   if (/^import \{ redirect \}/m.test(source)) continue
-  if (/^['"]use client['"]/.test(source.trimStart())) {
+  // The directive may come after comments.
+  if (/^(\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*['"]use client['"]/.test(source)) {
     const layout = `${dir}/layout.tsx`
     if (existsSync(layout) && !read(layout).includes('pageMetadata(')) {
       console.log(`Has its own layout, left alone: ${route}`)
@@ -97,14 +99,15 @@ for (const dir of routes) {
     changed.layout++
   } else if (!source.includes('pageMetadata(')) {
     // An older hand-written title is replaced, so that every page follows the same pattern.
-    let next = source.replace(/export const metadata(: Metadata)? = (\{[\s\S]*?\n\}|generateMetadata\(\{[\s\S]*?\n\}\))\s*;?\n/, '')
+    // Line endings first: with \r\n the pattern once ran past the end of the metadata and took code with it.
+    let next = source.replace(/\r\n/g, '\n').replace(/export const metadata(: Metadata)? = (\{[\s\S]*?\n\}|generateMetadata\(\{[\s\S]*?\n\}\))\s*;?\n/, '')
     if (own.test(next)) {
       console.log(`Builds its own metadata, left alone: ${route}`)
       changed.kept++
       continue
     }
-    const eol = next.includes('\r\n') ? '\r\n' : '\n'
-    next = next.replace(/\r\n/g, '\n')
+    const eol = source.includes('\r\n') ? '\r\n' : '\n'
+    if (!/export default/.test(next)) throw new Error(`Refusing to save ${file}: its code would be lost`)
     const imports = [...next.matchAll(/^import[\s\S]*?from ['"][^'"]+['"];?\n|^import ['"][^'"]+['"];?\n/gm)]
     const at = imports.length ? imports[imports.length - 1].index + imports[imports.length - 1][0].length : 0
     next = `${next.slice(0, at)}${IMPORT}\nexport const metadata = pageMetadata('${route}')\n${next.slice(at).replace(/^\n*/, '\n')}`

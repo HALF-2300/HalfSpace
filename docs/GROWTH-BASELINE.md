@@ -55,4 +55,4 @@ compared with.
 - New page: add its title and description to `data/pageMeta.ts`, then run `node scripts/apply-page-metadata.mjs`.
 - The calendar is worked out when the site is built, so rebuild at least twice a year. Eclipses are listed up
   to December 2028 in `lib/sky/events.ts`.
-- Tests: `npm run test:sky`, `npm run test:play`, `npm run test:os`, `npm run test:explorer`.
+- Tests: `npm run test:journeys`, `npm run test:sky`, `npm run test:play`, `npm run test:os`, `npm run test:explorer`.

@@ -18,6 +18,7 @@
     "test:sky": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/sky.test.ts",
     "test:play": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/play.test.ts",
     "test:personal": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/personal.test.ts",
+    "test:journeys": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/lander.test.ts",
     "heavy-job": "node scripts/run-heavy-job-and-restart.mjs",
     "pm2:start": "pm2 start ecosystem.config.cjs",
     "pm2:stop": "pm2 stop space-explorer",

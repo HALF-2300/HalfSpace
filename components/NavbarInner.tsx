@@ -30,8 +30,8 @@ export default function NavbarInner(props: NavbarInnerProps) {
   const { navClass, isAr, navLinks, desktopLinks, moreLinks, moreOpen, setMoreOpen, isOpen, setIsOpen, toLocaleHref, isActive } = props
   const exploreActive = isActive('/universe')
   const t = isAr
-    ? { explore: 'استكشف بالأبعاد الثلاثية', more: 'المزيد', home: 'الصفحة الرئيسية لـ HalfSPACE', open: 'فتح القائمة', close: 'إغلاق القائمة', map: 'خريطة HalfMap', play: 'تحدي اليوم', questions: 'أسئلة', tonight: 'سماء الليلة', calendar: '🗓️ التقويم الفلكي', tools: '🧮 الأدوات' }
-    : { explore: 'Explore in 3D', more: 'More', home: 'HalfSPACE home', open: 'Open menu', close: 'Close menu', map: 'HalfMap', play: 'Play', questions: 'Questions', tonight: 'Tonight', calendar: '🗓️ Astronomy calendar', tools: '🧮 Tools' }
+    ? { explore: 'استكشف بالأبعاد الثلاثية', more: 'المزيد', home: 'الصفحة الرئيسية لـ HalfSPACE', open: 'فتح القائمة', close: 'إغلاق القائمة', map: 'خريطة HalfMap', journeys: 'رحلات', play: 'تحدي اليوم', questions: 'أسئلة', tonight: 'سماء الليلة', calendar: '🗓️ التقويم الفلكي', tools: '🧮 الأدوات' }
+    : { explore: 'Explore in 3D', more: 'More', home: 'HalfSPACE home', open: 'Open menu', close: 'Close menu', map: 'HalfMap', journeys: 'Journeys', play: 'Play', questions: 'Questions', tonight: 'Tonight', calendar: '🗓️ Astronomy calendar', tools: '🧮 Tools' }
 
   return (
     <nav className={navClass}>
@@ -62,6 +62,9 @@ export default function NavbarInner(props: NavbarInnerProps) {
               <span aria-hidden="true">✦</span>
               {t.explore}
             </Link>
+            <Link href={isAr ? '/ar/journeys' : '/journeys'} className={linkClass(isActive('/journeys'))}>
+              {t.journeys}
+            </Link>
             <Link href={isAr ? '/ar/play/daily' : '/play'} className={linkClass(isActive(isAr ? '/play/daily' : '/play'))}>
               {t.play}
             </Link>
@@ -72,7 +75,7 @@ export default function NavbarInner(props: NavbarInnerProps) {
               {t.tonight}
             </Link>
             {desktopLinks.map((link) => (
-              <Link key={link.href} href={toLocaleHref(link.href)} aria-current={isActive(link.href) ? 'page' : undefined} className={linkClass(isActive(link.href))}>
+              <Link key={link.href} href={toLocaleHref(link.href)} aria-current={isActive(link.href) ? 'page' : undefined} className={`hidden xl:block ${linkClass(isActive(link.href))}`}>
                 {link.name}
               </Link>
             ))}
@@ -98,6 +101,12 @@ export default function NavbarInner(props: NavbarInnerProps) {
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="grid max-h-96 grid-cols-1 gap-0.5 overflow-y-auto">
+                      {/* Shown in the bar itself on wide screens. */}
+                      {desktopLinks.map((link) => (
+                        <Link key={link.href} href={toLocaleHref(link.href)} onClick={() => setMoreOpen(false)} className={`block xl:hidden ${linkClass(isActive(link.href))}`}>
+                          {link.name}
+                        </Link>
+                      ))}
                       {moreLinks.map((link) => (
                         <Link
                           key={link.href}
@@ -177,7 +186,10 @@ export default function NavbarInner(props: NavbarInnerProps) {
                 {link.name}
               </Link>
             ))}
-            <Link href={isAr ? '/ar/play/daily' : '/play'} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
+            <Link href={isAr ? '/ar/journeys' : '/journeys'} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
+{t.journeys}
+</Link>
+<Link href={isAr ? '/ar/play/daily' : '/play'} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
 {t.play}
 </Link>
 <Link href={isAr ? '/ar/questions' : '/questions'} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">

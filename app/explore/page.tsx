@@ -95,9 +95,9 @@ const spaceTopics = [
     borderColor: "border-pink-500/20",
     topics: [
       { name: "Galaxies", url: "/galaxies", icon: "🌌", description: "Island universes of stars" },
-      { name: "Milky Way", url: "/milky-way", icon: "🌀", description: "Our home galaxy" },
-      { name: "Andromeda", url: "/andromeda", icon: "🌌", description: "Our nearest major neighbor" },
-      { name: "Galaxy Clusters", url: "/galaxy-clusters", icon: "✨", description: "Groups of galaxies" },
+      { name: "Milky Way", url: "/space/encyclopedia/milky-way", icon: "🌀", description: "Our home galaxy" },
+      { name: "Andromeda", url: "/space/encyclopedia/andromeda", icon: "🌌", description: "Our nearest major neighbor" },
+      { name: "Galaxy Clusters", url: "/space/encyclopedia/galaxy-clusters", icon: "✨", description: "Groups of galaxies" },
       { name: "Interstellar Space", url: "/interstellar-space", icon: "🌌", description: "Between the stars" },
     ]
   },

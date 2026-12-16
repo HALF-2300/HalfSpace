@@ -106,7 +106,7 @@ export default function MindBlowingFactWidget({
           
           {/* The Hook */}
           <h3 className={`text-lg font-bold bg-gradient-to-r ${gradientClass} bg-clip-text text-transparent leading-tight`}>
-            {lang === 'ar' ? fact.hook_ar : fact.hook}
+            {(lang === 'ar' && fact.hook_ar) || fact.hook}
           </h3>
         </div>
       </div>
@@ -119,7 +119,7 @@ export default function MindBlowingFactWidget({
               isExpanded ? '' : 'line-clamp-3'
             }`}
           >
-            {lang === 'ar' ? fact.explanation_ar : fact.explanation}
+            {(lang === 'ar' && fact.explanation_ar) || fact.explanation}
           </div>
           
           <div className="flex items-center justify-between mt-3 pt-3 border-t border-purple-500/20">

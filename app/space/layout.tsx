@@ -4,11 +4,9 @@ import { usePathname } from 'next/navigation'
 import SubscribeCTA from '@/components/space/SubscribeCTA'
 import SpaceNews from '@/components/space/SpaceNews'
 import SitemapQuickNav from '@/components/space/SitemapQuickNav'
-import ChangelogPanel from '@/components/space/ChangelogPanel'
 import SpaceErrorBoundary from '@/components/space/SpaceErrorBoundary'
 import SpaceChromeOverlay from '@/components/space/SpaceChromeOverlay'
 import SpaceDataGuard from '@/components/space/SpaceDataGuard'
-import SpaceSitemapGuard from '@/components/space/SpaceSitemapGuard'
 import QuickAccessPanel from '@/components/space/QuickAccessPanel'
 // Space Theme System
 import '@/app/space/theme/space-theme.css'
@@ -33,7 +31,7 @@ export default function SpaceLayout({
       )}
       <SpaceErrorBoundary>
         <SpaceDataGuard>
-          <SpaceSitemapGuard>{children}</SpaceSitemapGuard>
+          {children}
         </SpaceDataGuard>
       </SpaceErrorBoundary>
       
@@ -59,8 +57,6 @@ export default function SpaceLayout({
           {/* Quick Access Panel - Bookmarks & Quick Links */}
           <QuickAccessPanel />
 
-          {/* Changelog Panel - Latest 6 updates */}
-          <ChangelogPanel />
         </div>
       )}
     </>

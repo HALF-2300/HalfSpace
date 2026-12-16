@@ -5,6 +5,7 @@ import { pageMetadata } from '@/utils/pageMetadata'
 export const metadata = pageMetadata('/play')
 
 const MORE: [href: string, icon: string, name: string, text: string][] = [
+  ['/journeys/earth-and-moon', '🌕', 'Land on the Moon', 'Fly a lander down by hand, then design a better landing.'],
   ['/play/gravity', '🛰️', 'Gravity Shot', 'One launch, no engines. Bend your path around planets, moons and a black hole.'],
   ['/play/light-speed', '⚡', 'Ride a beam of light', 'Leave the Sun at light speed and find out how big the Solar System really is.'],
   ['/tools/birthday-moon', '🌙', 'The Moon on your birthday', 'See it as it was the day you were born, and keep the picture.'],
