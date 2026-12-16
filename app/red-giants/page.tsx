@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/red-giants')
 
 export default function RedGiantsPage() {
   return (
@@ -16,7 +19,7 @@ export default function RedGiantsPage() {
       sections={[
         {
           title: "What Are Red Giants?",
-          content: "Red giants are large, cool stars in a late stage of stellar evolution. When a star like our Sun exhausts the hydrogen fuel in its core, the core contracts and heats up, while the outer layers expand and cool. This creates a red giant - a star that's much larger and brighter than it was on the main sequence, but with a cooler, redder surface. Red giants are among the largest stars in the universe.",
+          content: "Red giants are large, cool stars in a late stage of stellar evolution. When a star like our Sun exhausts the hydrogen fuel in its core, the core contracts and heats up, while the outer layers expand and cool. This creates a red giant - a star that's much larger and brighter than it was on the main sequence, but with a cooler, redder surface. Only supergiants grow larger.",
           image: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800",
           imageAlt: "Red Giant"
         },

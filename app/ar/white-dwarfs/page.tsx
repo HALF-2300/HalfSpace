@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/white-dwarfs')
 
 export default function WhiteDwarfsPage() {
   return (
     <PageTemplate
-      title="White Dwarfs"
-      subtitle="Stellar Remnants"
+      title="الأقزام البيضاء"
+      subtitle="بقايا النجوم"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="White Dwarfs"
+      heroImageAlt="الأقزام البيضاء"
       didYouKnow={[
-        "White dwarfs are Earth-sized but as massive as the Sun!",
-        "A teaspoon of white dwarf material would weigh 5.5 tons on Earth!",
-        "White dwarfs are the final stage of most stars!",
-        "White dwarfs will eventually cool and become black dwarfs over trillions of years!",
+        "القزم الأبيض بحجم الأرض، لكن كتلته عادةً أكثر من نصف كتلة الشمس!",
+        "ملعقة صغيرة من مادة القزم الأبيض تزن 5.5 أطنان على الأرض!",
+        "القزم الأبيض هو المرحلة الأخيرة لمعظم النجوم!",
+        "ستبرد الأقزام البيضاء مع الوقت وتصبح أقزامًا سوداء بعد تريليونات السنين!",
       ]}
       sections={[
         {
-          title: "What Are White Dwarfs?",
-          content: "White dwarfs are the dense, Earth-sized remnants of stars like our Sun. When medium-mass stars exhaust their nuclear fuel, they expel their outer layers, leaving behind a hot, dense core. White dwarfs are supported by electron degeneracy pressure - a quantum mechanical effect that prevents further collapse. They're incredibly dense, with a white dwarf the size of Earth having the mass of the Sun.",
+          title: "ما الأقزام البيضاء؟",
+          content: "الأقزام البيضاء بقايا كثيفة بحجم الأرض لنجوم مثل شمسنا. حين تستنفد النجوم متوسطة الكتلة وقودها النووي، تطرد طبقاتها الخارجية، ويبقى قلب ساخن وكثيف. ويدعم القزم الأبيض ضغط الانحلال الإلكتروني، وهو أثر كمومي يمنع انهياره أكثر. وكثافته هائلة، إذ تتركز كتلة تعادل نحو 0.6 من كتلة الشمس في جرم بحجم الأرض.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "White Dwarf"
+          imageAlt: "قزم أبيض"
         },
         {
-          title: "Formation",
-          content: "White dwarfs form when stars up to 8 solar masses reach the end of their lives. After the red giant phase, these stars expel their outer layers, creating beautiful planetary nebulae. The remaining core, no longer producing energy through fusion, cools and contracts to become a white dwarf. Over billions of years, white dwarfs will cool and fade, eventually becoming black dwarfs.",
+          title: "التكوّن",
+          content: "تتكوّن الأقزام البيضاء حين تصل النجوم التي تبلغ كتلتها حتى 8 كتل شمسية إلى نهاية حياتها. فبعد مرحلة العملاق الأحمر، يطرد النجم طبقاته الخارجية، فيصنع سديمًا كوكبيًا جميلًا. أما القلب الباقي فلا ينتج طاقة بالاندماج، فيبرد ويتقلص ويصبح قزمًا أبيض. وعلى مدى مليارات السنين يبرد القزم الأبيض ويخفت، ثم يصبح قزمًا أسود.",
         },
         {
-          title: "Fate of Our Sun",
-          content: "In about 5 billion years, our Sun will become a white dwarf. After expanding into a red giant and consuming the inner planets, the Sun will expel its outer layers, leaving behind a white dwarf core. This white dwarf will be about the size of Earth but contain half the Sun's current mass. It will slowly cool over trillions of years.",
+          title: "مصير شمسنا",
+          content: "بعد نحو 5 مليارات سنة ستصبح شمسنا قزمًا أبيض. فبعد أن تتمدد إلى عملاق أحمر وتبتلع الكواكب الداخلية، ستطرد طبقاتها الخارجية، ويبقى قلبها قزمًا أبيض. سيكون حجمه بحجم الأرض تقريبًا، لكنه سيحتوي على نصف كتلة الشمس الحالية. وسيبرد ببطء على مدى تريليونات السنين.",
         }
       ]}
       facts={[
-        { fact: "White dwarfs are 100,000 times denser than the Sun", icon: "⚖️" },
-        { fact: "White dwarfs have surface temperatures of 8,000-40,000°C", icon: "🔥" },
-        { fact: "97% of all stars will become white dwarfs", icon: "⭐" },
-        { fact: "White dwarfs can explode as Type Ia supernovae", icon: "💥" },
+        { fact: "كثافة القزم الأبيض أكبر من كثافة الشمس بمئات آلاف المرات", icon: "⚖️" },
+        { fact: "تتراوح درجة حرارة سطح القزم الأبيض بين 8,000 و40,000 درجة مئوية", icon: "🔥" },
+        { fact: "97% من النجوم ستصبح أقزامًا بيضاء", icon: "⭐" },
+        { fact: "قد ينفجر القزم الأبيض في صورة مستعر أعظم من النوع Ia", icon: "💥" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "Nebulae", href: "/ar/nebulae" },
-        { name: "Supernovae", href: "/ar/supernovae" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "السدم", href: "/ar/nebulae" },
+        { name: "المستعرات العظمى", href: "/ar/supernovae" }
       ]}
     />
   )

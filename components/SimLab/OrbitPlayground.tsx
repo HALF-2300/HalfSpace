@@ -80,8 +80,8 @@ export function OrbitPlayground() {
           <p className="text-xs uppercase tracking-[0.2em] text-purple-300">Orbit Playground</p>
           <h3 className="text-2xl font-semibold text-white">Kepler-like orbital scaler</h3>
           <p className="text-sm text-gray-400 max-w-2xl">
-            كيف يفكر: يفترض مدار دائري حول نجم ثابت، يستخدم مقياس كبلر (v ∝ √(M/r)) لفترة وسرعة مدار تقريبية،
-            ويعرض مساراً دائرياً مع نقطة كوكب.
+            How it works: assumes a circular orbit around a fixed star and uses Kepler’s scaling (v ∝ √(M/r)) for the
+            approximate period and speed, then draws the planet on its circle.
           </p>
         </div>
         <button

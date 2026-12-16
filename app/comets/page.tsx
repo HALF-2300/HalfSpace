@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/comets')
 
 export default function CometsPage() {
   return (
@@ -10,7 +13,7 @@ export default function CometsPage() {
       didYouKnow={[
         "Comets are called 'dirty snowballs' because they're made of ice, dust, and rock!",
         "Halley's Comet returns every 76 years - next appearance: 2061!",
-        "A comet's tail always points away from the Sun due to solar wind.",
+        "A comet's ion tail always points away from the Sun due to solar wind.",
         "Comets may have brought water and organic molecules to early Earth.",
       ]}
       sections={[

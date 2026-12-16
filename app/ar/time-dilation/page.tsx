@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/time-dilation')
 
 export default function TimeDilationPage() {
   return (
     <PageTemplate
-      title="Time Dilation"
-      subtitle="Einstein's Relativity"
+      title="تمدد الزمن"
+      subtitle="نسبية أينشتاين"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Time Dilation"
+      heroImageAlt="تمدد الزمن"
       didYouKnow={[
-        "Time moves slower near massive objects like black holes!",
-        "Time moves slower for objects traveling at high speeds!",
-        "GPS satellites must account for time dilation!",
-        "Time dilation is a real effect, not just theory!",
+        "يمر الزمن أبطأ قرب الأجرام الضخمة مثل الثقوب السوداء!",
+        "يمر الزمن أبطأ على الأجسام التي تتحرك بسرعات عالية!",
+        "يجب أن تراعي أقمار النظام العالمي لتحديد المواقع (GPS) تمدد الزمن!",
+        "تمدد الزمن ظاهرة حقيقية وليس مجرد نظرية!",
       ]}
       sections={[
         {
-          title: "What is Time Dilation?",
-          content: "Time dilation is a phenomenon predicted by Einstein's theory of relativity where time passes at different rates depending on gravity and velocity. According to special relativity, time moves slower for objects moving at high speeds relative to an observer. According to general relativity, time moves slower in stronger gravitational fields. These effects are real and have been experimentally verified.",
+          title: "ما تمدد الزمن؟",
+          content: "تمدد الزمن ظاهرة تنبأت بها نظرية النسبية لأينشتاين، ومعناها أن الزمن يمر بمعدلات مختلفة بحسب الجاذبية والسرعة. فبحسب النسبية الخاصة، يمر الزمن أبطأ على الأجسام التي تتحرك بسرعة عالية بالنسبة إلى مراقب. وبحسب النسبية العامة، يمر الزمن أبطأ في مجالات الجاذبية الأقوى. وهذه التأثيرات حقيقية، وقد تحققت منها التجارب.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Time Dilation"
+          imageAlt: "تمدد الزمن"
         },
         {
-          title: "Special Relativity",
-          content: "Special relativity shows that time is relative - it depends on the observer's motion. The faster you move relative to someone else, the slower time passes for you from their perspective. This effect becomes significant only at speeds approaching the speed of light. For everyday speeds, the effect is negligible but measurable with precise instruments.",
+          title: "النسبية الخاصة",
+          content: "تبيّن النسبية الخاصة أن الزمن نسبي، أي يتوقف على حركة المراقب. فكلما تحركت أسرع بالنسبة إلى شخص آخر، مرّ الزمن عليك أبطأ من وجهة نظره. ولا يصبح هذا التأثير كبيرًا إلا عند سرعات قريبة من سرعة الضوء. أما في السرعات اليومية فهو ضئيل جدًا، لكن الأجهزة الدقيقة تستطيع قياسه.",
         },
         {
-          title: "General Relativity",
-          content: "General relativity shows that gravity affects time. The stronger the gravitational field, the slower time passes. This means time moves slower near massive objects like black holes or even on Earth's surface compared to space. GPS satellites must account for this effect - their clocks run slightly faster in orbit than on Earth's surface.",
+          title: "النسبية العامة",
+          content: "تبيّن النسبية العامة أن الجاذبية تؤثر في الزمن. فكلما قوي مجال الجاذبية، مرّ الزمن أبطأ. أي أن الزمن يمر أبطأ قرب الأجرام الضخمة مثل الثقوب السوداء، وحتى على سطح الأرض مقارنة بالفضاء. ولهذا يجب أن تراعي أقمار النظام العالمي لتحديد المواقع (GPS) هذا التأثير، فساعاتها تعمل أسرع قليلًا في المدار منها على سطح الأرض.",
         }
       ]}
       facts={[
-        { fact: "Time dilation is used in GPS systems", icon: "📡" },
-        { fact: "Time moves slower near black holes", icon: "🕳️" },
-        { fact: "Astronauts age slightly slower in space", icon: "👨‍🚀" },
-        { fact: "Time dilation has been experimentally verified", icon: "✅" },
+        { fact: "يُستخدم تصحيح تمدد الزمن في أنظمة GPS", icon: "📡" },
+        { fact: "يمر الزمن أبطأ قرب الثقوب السوداء", icon: "🕳️" },
+        { fact: "يتقدم رواد الفضاء في العمر أبطأ قليلًا في الفضاء", icon: "👨‍🚀" },
+        { fact: "تحققت التجارب من تمدد الزمن", icon: "✅" },
       ]}
       relatedLinks={[
-        { name: "Black Holes", href: "/ar/black-holes" },
-        { name: "Cosmology", href: "/ar/cosmology" },
-        { name: "Gravitational Waves", href: "/ar/gravitational-waves" }
+        { name: "الثقوب السوداء", href: "/ar/black-holes" },
+        { name: "علم الكون", href: "/ar/cosmology" },
+        { name: "موجات الجاذبية", href: "/ar/gravitational-waves" }
       ]}
     />
   )

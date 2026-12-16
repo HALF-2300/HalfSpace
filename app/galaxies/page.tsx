@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/galaxies')
 
 export default function GalaxiesPage() {
   return (

@@ -1,25 +1,28 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/space-weather')
 
 export default function SpaceWeatherPage() {
   return (
     <PageTemplate
-      title="Space Weather"
-      subtitle="The Sun's Impact on Space"
+      title="طقس الفضاء"
+      subtitle="تأثير الشمس في الفضاء"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Space Weather"
+      heroImageAlt="طقس الفضاء"
       didYouKnow={[
-        "Solar flares can release energy equivalent to millions of nuclear bombs!",
-        "The Carrington Event of 1859 caused telegraph systems to fail worldwide!",
-        "Auroras occur when solar particles interact with Earth's magnetic field!",
-        "Space weather can disrupt satellites, power grids, and communications!",
+        "قد تُطلق التوهجات الشمسية طاقة تعادل ملايين القنابل النووية!",
+        "عطّل حدث كارينغتون عام 1859 أنظمة التلغراف في أنحاء العالم!",
+        "يظهر الشفق القطبي حين تتفاعل جسيمات الشمس مع المجال المغناطيسي للأرض!",
+        "قد يعطّل طقس الفضاء الأقمار الاصطناعية وشبكات الكهرباء والاتصالات!",
       ]}
       sections={[
         {
-          title: "What is Space Weather?",
-          content: "Space weather refers to conditions in space that can affect Earth and space-based technology. It's driven by the Sun's activity, including solar flares, coronal mass ejections, and solar wind. These phenomena can disrupt satellites, power grids, communications, and pose radiation risks to astronauts. Understanding and predicting space weather is crucial for protecting our technology and space missions.",
+          title: "ما طقس الفضاء؟",
+          content: "طقس الفضاء هو الظروف في الفضاء التي قد تؤثر في الأرض وفي التقنيات الموجودة في الفضاء. يحركه نشاط الشمس، ومنه التوهجات الشمسية والانبعاثات الكتلية الإكليلية والرياح الشمسية. وقد تعطّل هذه الظواهر الأقمار الاصطناعية وشبكات الكهرباء والاتصالات، وتشكّل خطر إشعاع على رواد الفضاء. ولذلك فإن فهم طقس الفضاء والتنبؤ به أمر حيوي لحماية تقنياتنا ومهماتنا الفضائية.",
         },
         {
-          title: "Solar Activity",
+          title: "النشاط الشمسي",
           content: (
             <div className="space-y-4">
               <p>The Sun's activity varies in an 11-year cycle:</p>
@@ -33,20 +36,20 @@ export default function SpaceWeatherPage() {
           ),
         },
         {
-          title: "Effects on Earth",
-          content: "When space weather reaches Earth, it can cause auroras (Northern and Southern Lights), disrupt radio communications, damage satellites, and cause power grid failures. The most severe space weather events can cause widespread blackouts and satellite failures. In 1859, the Carrington Event caused telegraph systems to fail worldwide—a similar event today would cause catastrophic damage to our technology-dependent society.",
+          title: "تأثيرها في الأرض",
+          content: "حين يصل طقس الفضاء إلى الأرض، قد يُحدث الشفق القطبي (الشمالي والجنوبي)، ويعطّل الاتصالات الراديوية، ويُتلف الأقمار الاصطناعية، ويتسبب في أعطال في شبكات الكهرباء. وقد تسبب أشد أحداث طقس الفضاء انقطاعًا واسعًا للكهرباء وأعطالًا في الأقمار الاصطناعية. ففي عام 1859 عطّل حدث كارينغتون أنظمة التلغراف في أنحاء العالم. ولو وقع حدث مماثل اليوم لألحق أضرارًا كارثية بمجتمعنا الذي يعتمد على التقنية.",
         }
       ]}
       facts={[
-        { fact: "Solar cycles last 11 years", icon: "☀️" },
-        { fact: "Auroras are caused by space weather", icon: "🌌" },
-        { fact: "Space weather can damage satellites", icon: "🛰️" },
-        { fact: "The Sun's activity affects Earth's climate", icon: "🌍" },
+        { fact: "تدوم الدورة الشمسية 11 عامًا", icon: "☀️" },
+        { fact: "يسبب طقس الفضاء الشفق القطبي", icon: "🌌" },
+        { fact: "قد يُتلف طقس الفضاء الأقمار الاصطناعية", icon: "🛰️" },
+        { fact: "يزداد نشاط الشمس ويقل كل 11 سنة تقريبًا", icon: "🌍" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "Solar System", href: "/ar/solar-system" },
-        { name: "Astronauts", href: "/ar/astronauts" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "المجموعة الشمسية", href: "/ar/solar-system" },
+        { name: "رواد الفضاء", href: "/ar/astronauts" }
       ]}
     />
   )

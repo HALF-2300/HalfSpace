@@ -262,12 +262,12 @@ export default function PageTemplate({
 
       {/* Next Jump Module */}
       {relatedLinks && relatedLinks.length > 0 && (
-        <NextJump
+        <NextJump lang="ar"
           currentPage={title}
           recommendations={relatedLinks.map((link, index) => ({
             name: link.name,
             href: link.href,
-            description: `Explore ${link.name.toLowerCase()} and discover more cosmic wonders`,
+            description: `تعرّف على ${link.name} واكتشف المزيد من عجائب الكون`,
             icon: index === 0 ? '⭐' : index === 1 ? '🚀' : '🌌'
           }))}
         />

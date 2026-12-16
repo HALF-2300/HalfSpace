@@ -1,25 +1,28 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/dark-matter')
 
 export default function DarkMatterPage() {
   return (
     <PageTemplate
-      title="Dark Matter"
-      subtitle="The Invisible Universe"
+      title="المادة المظلمة"
+      subtitle="الكون الخفي"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Dark Matter"
+      heroImageAlt="المادة المظلمة"
       didYouKnow={[
-        "Dark matter makes up 27% of the universe - 5 times more than ordinary matter!",
-        "We can't see dark matter, but we know it exists from its gravitational effects!",
-        "Dark matter doesn't interact with light at all - it's completely invisible!",
-        "Without dark matter, galaxies wouldn't have enough mass to hold together!",
+        "المادة المظلمة تشكل 27% من الكون، أي 5 أضعاف المادة العادية!",
+        "لا نراها، لكننا نعرف أنها موجودة من أثرها الجذبوي!",
+        "المادة المظلمة لا تتفاعل مع الضوء إطلاقًا، فهي خفية تمامًا!",
+        "لولا المادة المظلمة لما كانت كتلة المجرات كافية لتبقى متماسكة!",
       ]}
       sections={[
         {
-          title: "What is Dark Matter?",
-          content: "Dark matter is a mysterious substance that makes up about 27% of the universe. It doesn't emit, absorb, or reflect light, making it invisible to telescopes. We know it exists because of its gravitational effects on visible matter, light, and the structure of the universe. Without dark matter, galaxies wouldn't have enough mass to hold together, and the universe wouldn't have the structure we observe. It's one of the greatest mysteries in physics.",
+          title: "ما هي المادة المظلمة؟",
+          content: "المادة المظلمة مادة غامضة تشكل نحو 27% من الكون. لا تصدر الضوء ولا تمتصه ولا تعكسه، ولهذا لا تراها التلسكوبات. نعرف أنها موجودة من أثر جاذبيتها في المادة المرئية وفي الضوء وفي بنية الكون. فلولاها لما كانت كتلة المجرات كافية لتبقى متماسكة، ولما كانت للكون البنية التي نراها. وهي من أكبر ألغاز الفيزياء.",
         },
         {
-          title: "Evidence for Dark Matter",
+          title: "أدلة وجود المادة المظلمة",
           content: (
             <div className="space-y-4">
               <p>Multiple lines of evidence point to dark matter's existence:</p>
@@ -33,20 +36,20 @@ export default function DarkMatterPage() {
           ),
         },
         {
-          title: "The Search Continues",
-          content: "Detecting dark matter directly is extremely challenging because it barely interacts with normal matter. Experiments in deep underground laboratories search for rare interactions. Particle accelerators try to create dark matter particles. Space telescopes map dark matter's distribution. Solving the dark matter mystery could revolutionize our understanding of physics and the universe.",
+          title: "البحث مستمر",
+          content: "رصد المادة المظلمة مباشرة صعب جدًا لأنها بالكاد تتفاعل مع المادة العادية. تبحث تجارب في مختبرات عميقة تحت الأرض عن تفاعلات نادرة. وتحاول مسرّعات الجسيمات صنع جسيمات المادة المظلمة. وترسم التلسكوبات الفضائية خرائط لتوزعها. وقد يغير حل لغز المادة المظلمة فهمنا للفيزياء وللكون.",
         }
       ]}
       facts={[
-        { fact: "Dark matter is 27% of the universe", icon: "🌑" },
-        { fact: "We can't see or detect it directly", icon: "👻" },
-        { fact: "It holds galaxies together", icon: "🌌" },
-        { fact: "Dark matter doesn't interact with light", icon: "🚫" },
+        { fact: "المادة المظلمة 27% من الكون", icon: "🌑" },
+        { fact: "لا يمكن رؤيتها ولا رصدها مباشرة", icon: "👻" },
+        { fact: "هي التي تُبقي المجرات متماسكة", icon: "🌌" },
+        { fact: "المادة المظلمة لا تتفاعل مع الضوء", icon: "🚫" },
       ]}
       relatedLinks={[
-        { name: "Cosmology", href: "/ar/cosmology" },
-        { name: "Galaxies", href: "/ar/galaxies" },
-        { name: "Black Holes", href: "/ar/black-holes" }
+        { name: "علم الكونيات", href: "/ar/cosmology" },
+        { name: "المجرات", href: "/ar/galaxies" },
+        { name: "الثقوب السوداء", href: "/ar/black-holes" }
       ]}
     />
   )

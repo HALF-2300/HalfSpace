@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/pulsars')
 
 export default function PulsarsPage() {
   return (
     <PageTemplate
-      title="Pulsars"
-      subtitle="Cosmic Lighthouses"
+      title="النجوم النابضة"
+      subtitle="منارات كونية"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Pulsars"
+      heroImageAlt="النجوم النابضة"
       didYouKnow={[
-        "Pulsars are rapidly rotating neutron stars that emit beams of radiation!",
-        "Some pulsars rotate hundreds of times per second!",
-        "Pulsars are incredibly precise cosmic clocks!",
-        "The first pulsar was discovered in 1967 and nicknamed 'Little Green Men'!",
+        "النجوم النابضة نجوم نيوترونية سريعة الدوران تطلق حزماً من الإشعاع!",
+        "بعض النجوم النابضة تدور مئات المرات في الثانية!",
+        "النجوم النابضة ساعات كونية بالغة الدقة!",
+        "اكتُشف أول نجم نابض عام 1967، ولُقّب بـ«الرجال الخضر الصغار»!",
       ]}
       sections={[
         {
-          title: "What Are Pulsars?",
-          content: "Pulsars are rapidly rotating neutron stars that emit beams of electromagnetic radiation from their magnetic poles. As the star rotates, these beams sweep across space like a cosmic lighthouse. When the beam points toward Earth, we detect a pulse of radiation. Pulsars are the collapsed cores of massive stars that exploded as supernovae, compressed to the size of a city but with more mass than the Sun.",
+          title: "ما هي النجوم النابضة؟",
+          content: "النجوم النابضة نجوم نيوترونية سريعة الدوران، تطلق حزماً من الإشعاع الكهرومغناطيسي من قطبيها المغناطيسيين. ومع دوران النجم تمسح هذه الحزم الفضاء مثل منارة كونية. وحين تتجه الحزمة نحو الأرض نرصد نبضة إشعاع. والنجوم النابضة هي أنوية منهارة لنجوم ضخمة انفجرت كمستعرات عظمى، مضغوطة إلى حجم مدينة لكن كتلتها أكبر من كتلة الشمس.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Pulsar"
+          imageAlt: "نجم نابض"
         },
         {
-          title: "Discovery",
-          content: "Pulsars were discovered in 1967 by Jocelyn Bell Burnell and Antony Hewish. The first pulsar's regular pulses were so precise that they initially considered the possibility of an artificial signal from an alien civilization, earning it the nickname 'Little Green Men 1' (LGM-1). However, they soon realized it was a natural phenomenon - a rapidly rotating neutron star.",
+          title: "الاكتشاف",
+          content: "اكتشفت جوسلين بيل بورنيل وأنتوني هيويش النجوم النابضة عام 1967. كانت نبضات أول نجم نابض منتظمة ودقيقة جداً، فاحتمل الباحثان في البداية أن تكون إشارة صناعية من حضارة فضائية، ولهذا لُقّب بـ«الرجال الخضر الصغار 1» (LGM-1). لكنهما أدركا سريعاً أنها ظاهرة طبيعية، وأنها نجم نيوتروني سريع الدوران.",
         },
         {
-          title: "Millisecond Pulsars",
-          content: "The fastest pulsars, called millisecond pulsars, rotate hundreds of times per second. These are incredibly precise cosmic clocks, with timing accuracy better than atomic clocks. Scientists use pulsars to test Einstein's theory of general relativity and to search for gravitational waves. The precision of pulsar timing makes them valuable tools for fundamental physics.",
+          title: "النجوم النابضة ذات الملّي ثانية",
+          content: "أسرع النجوم النابضة، وتسمى نجوماً نابضة ملّي ثانية، تدور مئات المرات في الثانية. وهي ساعات كونية بالغة الدقة، وتفوق دقة توقيتها دقة الساعات الذرية. يستخدم العلماء هذه النجوم لاختبار نظرية النسبية العامة لأينشتاين وللبحث عن الموجات الثقالية. ودقة نبضاتها تجعلها أداة ثمينة لدراسة الفيزياء الأساسية.",
         }
       ]}
       facts={[
-        { fact: "Pulsars can rotate up to 716 times per second", icon: "🌀" },
-        { fact: "Pulsars are only 20-30 km in diameter", icon: "📏" },
-        { fact: "A teaspoon of pulsar material weighs billions of tons", icon: "⚖️" },
-        { fact: "Over 3,000 pulsars have been discovered", icon: "🔭" },
+        { fact: "قد يدور النجم النابض حتى 716 دورة في الثانية", icon: "🌀" },
+        { fact: "قطر النجم النابض 20 إلى 30 كم فقط", icon: "📏" },
+        { fact: "ملعقة صغيرة من مادة نجم نابض تزن مليارات الأطنان", icon: "⚖️" },
+        { fact: "اكتُشف أكثر من 3,000 نجم نابض", icon: "🔭" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "Neutron Stars", href: "/ar/neutron-stars" },
-        { name: "Supernovae", href: "/ar/supernovae" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "النجوم النيوترونية", href: "/ar/neutron-stars" },
+        { name: "المستعرات العظمى", href: "/ar/supernovae" }
       ]}
     />
   )

@@ -1,11 +1,9 @@
 import React from 'react'
 import SimplePageLayout from '@/components/SimplePageLayout'
 import distantStarsData from '@/data/distantStars.json'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'Distant Stars: Beacons Across the Cosmos | Space Explorer',
-  description: 'Explore stars from our nearest neighbors to the most distant and extreme stars in the universe.',
-}
+export const metadata = pageMetadata('/distant-stars')
 
 export default function DistantStarsPage() {
   return (

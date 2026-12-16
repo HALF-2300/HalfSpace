@@ -1,5 +1,7 @@
-export const dynamic = 'force-dynamic'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export default function SignInLayout({ children }: { children: React.ReactNode }) {
+export const metadata = pageMetadata('/sign-in')
+
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children
 }

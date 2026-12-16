@@ -1,5 +1,11 @@
+const path = require('path')
+
+// `npm run build:cloudflare` sets this: a fully static site in dist-cloudflare/ for Cloudflare Pages.
+const isStatic = process.env.STATIC_EXPORT === '1'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(isStatic ? { output: 'export', distDir: 'dist-cloudflare' } : {}),
   // output: 'export' removed so Server Actions (e.g. Clerk) work
   eslint: {
     // This project has many legacy ESLint findings across the codebase.
@@ -41,10 +47,19 @@ const nextConfig = {
     domains: [],
   },
   // HalfMap is a separate Vite app, built into public/halfmap by `npm run build:halfmap`.
-  async rewrites() {
-    return [{ source: '/halfmap', destination: '/halfmap/index.html' }]
-  },
+  // A static host serves that folder by itself.
+  ...(isStatic
+    ? {}
+    : {
+        async rewrites() {
+          return [{ source: '/halfmap', destination: '/halfmap/index.html' }]
+        },
+      }),
   webpack: (config) => {
+    if (isStatic) {
+      // Clerk ships Server Actions, which a static site can't have, and accounts aren't configured.
+      config.resolve.alias['@clerk/nextjs$'] = path.join(__dirname, 'lib/clerkStub.tsx')
+    }
     config.watchOptions = {
       ignored: [
         '**/node_modules/**',

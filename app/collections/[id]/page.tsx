@@ -1,4 +1,7 @@
+import { pageMetadata } from '@/utils/pageMetadata'
 import { CollectionViewer } from '@/components/collections'
+
+export const generateMetadata = ({ params }: Props) => pageMetadata(`/collections/${params.id}`)
 
 interface Props {
   params: { id: string }

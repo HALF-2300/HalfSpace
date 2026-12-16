@@ -1,73 +1,57 @@
+'use client'
+
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+type Group = [title: string, links: [name: string, href: string][]]
+
+const COPY: Record<'en' | 'ar', { about: string; credit: string; sources: string; groups: Group[] }> = {
+  en: {
+    about: 'Fly through the universe in 3D, see what is in tonight’s sky, play, and find clear answers to your questions about space.',
+    credit: '© 2026 HalfSPACE. Data and image credits are on the',
+    sources: 'sources page',
+    groups: [
+      ['Play and look up', [['Today’s challenge', '/play/daily'], ['Space games', '/play'], ['Tonight’s sky', '/tonight'], ['Astronomy calendar', '/calendar'], ['Full Moon dates', '/calendar/full-moons'], ['The universe in 3D', '/universe']]],
+      ['Tools', [['The Moon on your birthday', '/tools/birthday-moon'], ['Your age on other planets', '/tools/age-on-other-planets'], ['Your weight on other planets', '/tools/weight-on-other-planets'], ['Orbit calculator', '/tools/orbit-calculator'], ['All tools', '/tools']]],
+      ['Learn', [['Space questions, answered', '/questions'], ['The Solar System', '/solar-system'], ['Planets', '/planets'], ['Stars', '/stars'], ['Galaxies', '/galaxies'], ['Black holes', '/black-holes'], ['All pages', '/all-pages']]],
+    ],
+  },
+  ar: {
+    about: 'حلّق في الكون بالأبعاد الثلاثية، وشاهد سماء الليلة، والعب، واعثر على إجابات واضحة عن أسئلتك حول الفضاء.',
+    credit: '© 2026 HalfSPACE. مصادر البيانات والصور في',
+    sources: 'صفحة المصادر',
+    groups: [
+      ['العب وشاهد', [['تحدي اليوم', '/ar/play/daily'], ['سماء الليلة', '/tonight'], ['التقويم الفلكي', '/calendar'], ['الكون بالأبعاد الثلاثية', '/universe']]],
+      ['أدوات', [['القمر يوم ولادتك', '/ar/tools/birthday-moon'], ['عمرك على الكواكب', '/ar/tools/age-on-other-planets'], ['وزنك على الكواكب', '/ar/tools/weight-on-other-planets']]],
+      ['تعلّم', [['أسئلة الفضاء وإجاباتها', '/ar/questions'], ['النظام الشمسي', '/ar/solar-system'], ['الكواكب', '/ar/planets'], ['النجوم', '/ar/stars'], ['المجرات', '/ar/galaxies'], ['الثقوب السوداء', '/ar/black-holes'], ['كل الصفحات', '/ar/all-pages']]],
+    ],
+  },
+}
 
 export default function Footer() {
+  const copy = COPY[/^\/ar(\/|$)/.test(usePathname() ?? '') ? 'ar' : 'en']
+  const link = 'inline-block py-1.5 text-gray-300 transition-colors hover:text-white'
   return (
-    <footer className="relative mt-20 glass border-t border-purple-500/20 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 via-transparent to-blue-500/5" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
-            <div className="flex items-center space-x-3 mb-4">
-              <span className="text-3xl">🚀</span>
-              <h3 className="text-2xl font-bold text-gradient">
-                HalfSPACE
-              </h3>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-md">
-              Your ultimate portal to the cosmos. Explore planets, stars, galaxies, and the mysteries of the universe. 
-              Built for students, teachers, and space enthusiasts worldwide.
-            </p>
-            <div className="mt-6 flex space-x-4">
-              <a href="https://www.nasa.gov" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                🌌 NASA
-              </a>
-              <a href="https://www.esa.int" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                🛰️ ESA
-              </a>
-              <a href="https://apod.nasa.gov" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                📸 APOD
-              </a>
-            </div>
+    <footer className="relative mt-20 border-t border-purple-500/20 bg-[#0a0e27]/80">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <p className="text-2xl font-bold text-gradient">HalfSPACE</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-300">{copy.about}</p>
           </div>
-          <div>
-            <h4 className="text-white font-semibold mb-4">Explore</h4>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="/solar-system" className="text-gray-400 hover:text-white transition-colors">Solar System</Link></li>
-              <li><Link href="/planets" className="text-gray-400 hover:text-white transition-colors">Planets</Link></li>
-              <li><Link href="/stars" className="text-gray-400 hover:text-white transition-colors">Stars</Link></li>
-              <li><Link href="/galaxies" className="text-gray-400 hover:text-white transition-colors">Galaxies</Link></li>
-              <li><Link href="/missions" className="text-gray-400 hover:text-white transition-colors">Missions</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-white font-semibold mb-4">Learn</h4>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="/space-history" className="text-gray-400 hover:text-white transition-colors">Space History</Link></li>
-              <li><Link href="/astronauts" className="text-gray-400 hover:text-white transition-colors">Astronauts</Link></li>
-              <li><Link href="/telescopes" className="text-gray-400 hover:text-white transition-colors">Telescopes</Link></li>
-              <li><Link href="/future-missions" className="text-gray-400 hover:text-white transition-colors">Future Missions</Link></li>
-              <li><Link href="/cosmology" className="text-gray-400 hover:text-white transition-colors">Cosmology</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-white font-semibold mb-4">Resources</h4>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="/all-pages" className="text-gray-400 hover:text-white transition-colors">All Pages</Link></li>
-              <li><Link href="/sources" className="text-gray-400 hover:text-white transition-colors">Sources</Link></li>
-            </ul>
-          </div>
+          {copy.groups.map(([title, links]) => (
+            <nav key={title} aria-label={title}>
+              <h2 className="font-semibold text-white">{title}</h2>
+              <ul className="mt-2 text-sm">
+                {links.map(([name, href]) => <li key={href}><Link href={href} className={link}>{name}</Link></li>)}
+              </ul>
+            </nav>
+          ))}
         </div>
-        <div className="mt-12 pt-8 border-t border-purple-500/20 text-center">
-          <p className="text-sm text-gray-400">
-            © 2026 HalfSPACE. Created with passion for space exploration. 
-            All images from NASA, ESA, and other public domain sources.
-          </p>
-          <p className="text-xs text-gray-500 mt-2">
-            The greatest space website on Earth 🌍 → 🚀 → 🌌
-          </p>
-        </div>
+        <p className="mt-10 border-t border-white/10 pt-6 text-sm text-gray-400">
+          {copy.credit} <Link href="/sources" className="underline underline-offset-4 hover:text-white">{copy.sources}</Link>.
+        </p>
       </div>
     </footer>
   )
 }
-

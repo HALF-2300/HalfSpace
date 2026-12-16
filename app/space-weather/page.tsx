@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/space-weather')
 
 export default function SpaceWeatherPage() {
   return (
@@ -41,7 +44,7 @@ export default function SpaceWeatherPage() {
         { fact: "Solar cycles last 11 years", icon: "☀️" },
         { fact: "Auroras are caused by space weather", icon: "🌌" },
         { fact: "Space weather can damage satellites", icon: "🛰️" },
-        { fact: "The Sun's activity affects Earth's climate", icon: "🌍" },
+        { fact: "The Sun's activity rises and falls about every 11 years", icon: "🌍" },
       ]}
       relatedLinks={[
         { name: "Stars", href: "/stars" },

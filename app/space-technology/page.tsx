@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/space-technology')
 
 export default function SpaceTechnologyPage() {
   return (
@@ -8,10 +11,10 @@ export default function SpaceTechnologyPage() {
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
       heroImageAlt="Space Technology"
       didYouKnow={[
-        "Ion propulsion is 10 times more efficient than chemical rockets!",
+        "Ion propulsion uses fuel up to 10 times more efficiently than chemical rockets!",
         "3D printing in space could build structures on Mars!",
         "Solar sails use light pressure for propulsion - no fuel needed!",
-        "Reusable rockets have reduced launch costs by 90%!",
+        "Reusable rockets have made launches much cheaper!",
       ]}
       sections={[
         {
@@ -34,7 +37,7 @@ export default function SpaceTechnologyPage() {
         },
         {
           title: "Future Technologies",
-          content: "Emerging technologies promise to revolutionize space travel. Solar sails use light pressure for propulsion. Space elevators could provide cheap access to orbit. Fusion rockets could enable fast travel throughout the Solar System. Quantum communication could provide secure, instant communication across vast distances. These technologies may make space travel as routine as air travel is today.",
+          content: "Emerging technologies promise to revolutionize space travel. Solar sails use light pressure for propulsion. Space elevators could provide cheap access to orbit. Fusion rockets could enable fast travel throughout the Solar System. Quantum communication could provide secure communication across vast distances. These technologies may make space travel as routine as air travel is today.",
         }
       ]}
       facts={[

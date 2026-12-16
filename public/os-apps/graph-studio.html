@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- No network access at all: this app only draws what the platform sends it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Graph Studio</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: #070b1c; color: #fff; font: 14px/1.5 system-ui, sans-serif; padding: 16px; gap: 12px; }
+  [hidden] { display: none !important; }
+  h1 { font-size: 15px; margin: 0; }
+  p { margin: 0; color: rgb(255 255 255 / .65); }
+  .small { font-size: 12px; }
+  #empty { margin: auto; max-width: 34ch; text-align: center; }
+  form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  label { font-size: 12px; color: rgb(255 255 255 / .7); }
+  select, button { display: block; height: 36px; margin-top: 4px; padding: 0 10px; border: 1px solid rgb(255 255 255 / .2); border-radius: 8px; background: #0f1530; color: #fff; font: inherit; max-width: 46vw; }
+  button:hover { background: #1a2348; }
+  :focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+  #main { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+  #plot { position: relative; flex: 1; min-height: 200px; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="empty">
+  <h1>No data yet</h1>
+  <p>In Physics Lab or Cosmology Tools, choose “Send results…” and pick Graph Studio.</p>
+</div>
+<div id="main" hidden>
+  <div>
+    <h1 id="title" dir="auto"></h1>
+    <p id="source" class="small"></p>
+  </div>
+  <form id="controls">
+    <label>Across<select id="x"></select></label>
+    <label>Up<select id="y"></select></label>
+    <label>Scale
+      <select id="scale">
+        <option value="linear">Normal</option>
+        <option value="equal">Same on both axes</option>
+        <option value="log">Logarithmic (up)</option>
+      </select>
+    </label>
+    <button type="button" id="send">Send these two columns…</button>
+  </form>
+  <div id="plot"><canvas id="canvas" role="img"></canvas></div>
+  <p id="readout" class="small" role="status"></p>
+</div>
+<script>
+'use strict'
+const $ = (id) => document.getElementById(id)
+const platform = window.parent
+const post = (message) => platform.postMessage({ halfspace: 1, ...message }, '*')
+let item = null
+let pointer = null
+
+const columnLabel = (column) => column.unit ? `${column.name} (${column.unit})` : column.name
+const short = (n) => n !== 0 && (Math.abs(n) >= 1e6 || Math.abs(n) < 1e-3) ? n.toExponential(2) : Number(n.toPrecision(5)).toLocaleString('en-US', { maximumFractionDigits: 6 })
+
+// The platform has already checked this data; text is only ever set as text, never as HTML.
+function show(next, view = {}) {
+  item = next
+  $('empty').hidden = true
+  $('main').hidden = false
+  $('title').textContent = item.title
+  $('source').textContent = `From ${item.from}, ${item.rows.length} rows. ${item.notes || ''}`
+  for (const id of ['x', 'y']) {
+    $(id).replaceChildren(...item.columns.map((column, i) => new Option(columnLabel(column), i)))
+  }
+  const valid = (n) => Number.isInteger(n) && n >= 0 && n < item.columns.length
+  $('x').value = valid(view.x) ? view.x : 0
+  $('y').value = valid(view.y) ? view.y : Math.min(1, item.columns.length - 1)
+  $('scale').value = ['linear', 'equal', 'log'].includes(view.scale) ? view.scale : 'linear'
+  draw()
+}
+
+const view = () => ({ x: Number($('x').value), y: Number($('y').value), scale: $('scale').value })
+const save = () => post({ type: 'save', state: { item, view: view() } })
+
+/** Round steps of 1, 2 or 5 covering a range. */
+function ticks(min, max, count) {
+  const rough = (max - min) / Math.max(1, count)
+  const power = 10 ** Math.floor(Math.log10(rough))
+  const step = [1, 2, 5, 10].find((m) => m * power >= rough) * power
+  const out = []
+  for (let i = Math.ceil(min / step); i * step <= max + step * 1e-9; i++) out.push(i * step)
+  return out
+}
+
+function range(values) {
+  let min = Infinity, max = -Infinity
+  for (const v of values) { if (v < min) min = v; if (v > max) max = v }
+  if (min === max) { const pad = Math.abs(min) / 10 || 1; min -= pad; max += pad }
+  return [min, max]
+}
+
+function draw() {
+  const canvas = $('canvas')
+  const width = canvas.clientWidth, height = canvas.clientHeight
+  if (!item || !width || !height) return
+  const ratio = Math.min(2, window.devicePixelRatio || 1)
+  canvas.width = width * ratio
+  canvas.height = height * ratio
+  const c = canvas.getContext('2d')
+  c.scale(ratio, ratio)
+
+  const { x, y, scale } = view()
+  const log = scale === 'log'
+  const points = item.rows.map((row) => [row[x], row[y]]).filter((p) => !log || p[1] > 0)
+  const xName = columnLabel(item.columns[x]), yName = columnLabel(item.columns[y])
+  canvas.setAttribute('aria-label', `${yName} against ${xName}`)
+  if (!points.length) {
+    $('readout').textContent = 'A logarithmic scale needs values above zero.'
+    return
+  }
+  const f = log ? Math.log10 : (v) => v
+  const box = { left: 78, right: width - 16, top: 26, bottom: height - 44 }
+  let [x0, x1] = range(points.map((p) => p[0]))
+  let [y0, y1] = range(points.map((p) => f(p[1])))
+  if (scale === 'equal') {
+    const perPixel = Math.max((x1 - x0) / (box.right - box.left), (y1 - y0) / (box.bottom - box.top)) * 1.06
+    const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2]
+    const [hw, hh] = [(box.right - box.left) / 2 * perPixel, (box.bottom - box.top) / 2 * perPixel];
+    [x0, x1, y0, y1] = [cx - hw, cx + hw, cy - hh, cy + hh]
+  } else {
+    const pad = (y1 - y0) * 0.05
+    y0 -= pad; y1 += pad
+  }
+  const px = (v) => box.left + (v - x0) / (x1 - x0) * (box.right - box.left)
+  const py = (v) => box.bottom - (f(v) - y0) / (y1 - y0) * (box.bottom - box.top)
+
+  c.font = '12px system-ui, sans-serif'
+  c.lineWidth = 1
+  c.strokeStyle = 'rgb(255 255 255 / .1)'
+  c.fillStyle = 'rgb(255 255 255 / .7)'
+  c.textAlign = 'center'
+  for (const t of ticks(x0, x1, width / 130)) {
+    const at = px(t)
+    c.beginPath(); c.moveTo(at, box.top); c.lineTo(at, box.bottom); c.stroke()
+    c.fillText(short(t), at, box.bottom + 18)
+  }
+  c.textAlign = 'right'
+  for (const t of ticks(y0, y1, height / 70)) {
+    const value = log ? 10 ** t : t
+    const at = py(value)
+    c.beginPath(); c.moveTo(box.left, at); c.lineTo(box.right, at); c.stroke()
+    c.fillText(short(value), box.left - 8, at + 4)
+  }
+  c.fillStyle = '#fff'
+  c.textAlign = 'center'
+  c.fillText(xName, (box.left + box.right) / 2, height - 6)
+  c.textAlign = 'left'
+  c.fillText(yName, 4, 14)
+
+  c.strokeStyle = '#67e8f9'
+  c.lineWidth = 2
+  c.lineJoin = 'round'
+  c.beginPath()
+  points.forEach((p, i) => i ? c.lineTo(px(p[0]), py(p[1])) : c.moveTo(px(p[0]), py(p[1])))
+  c.stroke()
+
+  let readout = 'Move over the line to read values.'
+  if (pointer) {
+    let best = points[0], distance = Infinity
+    for (const p of points) {
+      const d = Math.hypot(px(p[0]) - pointer.x, (py(p[1]) - pointer.y) / 3)
+      if (d < distance) { distance = d; best = p }
+    }
+    c.fillStyle = '#fff'
+    c.beginPath(); c.arc(px(best[0]), py(best[1]), 5, 0, 2 * Math.PI); c.fill()
+    readout = `${xName}: ${short(best[0])}, ${yName}: ${short(best[1])}`
+  }
+  $('readout').textContent = readout
+}
+
+for (const id of ['x', 'y', 'scale']) $(id).addEventListener('change', () => { draw(); save() })
+$('canvas').addEventListener('pointermove', (e) => { pointer = { x: e.offsetX, y: e.offsetY }; draw() })
+$('canvas').addEventListener('pointerleave', () => { pointer = null; draw() })
+$('send').addEventListener('click', () => {
+  const { x, y } = view()
+  post({ type: 'share', dataset: {
+    title: `${item.columns[y].name} against ${item.columns[x].name}`,
+    columns: [item.columns[x], item.columns[y]],
+    rows: item.rows.map((row) => [row[x], row[y]]),
+    notes: `From “${item.title}”`,
+  } })
+})
+new ResizeObserver(draw).observe($('plot'))
+
+window.addEventListener('message', (event) => {
+  if (event.source !== platform || event.data?.halfspace !== 1) return
+  if (event.data.type === 'init' && event.data.state?.item && !item) show(event.data.state.item, event.data.state.view)
+  if (event.data.type === 'data') { show(event.data.item); save() }
+})
+post({ type: 'ready' })
+</script>
+</body>
+</html>

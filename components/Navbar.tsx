@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import NavbarInner from './NavbarInner'
+import { arabicHref } from '@/lib/arabicHref'
 import { getNavbarEntries, type Locale } from '@/data/sitemap'
 
 export default function Navbar() {
@@ -41,8 +42,7 @@ export default function Navbar() {
   const moreLinks = navLinks.filter((l) => !l.featured)
 
   const toLocaleHref = (href: string) => {
-    if (isAr) return `/ar${href === '/' ? '' : href}`
-    return href
+    return isAr ? arabicHref(href) : href
   }
 
   const isActive = (href: string) => {

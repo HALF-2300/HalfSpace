@@ -1,4 +1,7 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/black-holes')
 
 export default function BlackHolesPage() {
   return (

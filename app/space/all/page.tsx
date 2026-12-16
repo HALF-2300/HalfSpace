@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import sitemapData from '@/data/space/sitemap.json'
 import { validateSpaceSitemap } from '@/components/space/sitemap/validate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/space/all')
 
 export default function SpaceAllPage() {
   const { ok, errors, warnings, pages } = validateSpaceSitemap(sitemapData)

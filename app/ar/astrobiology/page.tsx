@@ -1,11 +1,9 @@
 import React from 'react'
 import SimplePageLayout from '@/components/SimplePageLayout'
 import astrobiologyData from '@/data/astrobiology.json'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'علم الأحياء الفلكي: البحث عن الحياة في الكون | بوابة الفضاء',
-  description: 'استكشف البحث العلمي عن الحياة خارج الأرض — من الميكروبات على المريخ إلى حضارات ذكية بين النجوم.',
-}
+export const metadata = pageMetadata('/ar/astrobiology')
 
 export default function AstrobiologyPageAr() {
   return (

@@ -2,11 +2,9 @@ import CanvasStarfield from '@/components/space/CanvasStarfield'
 import DeepUniverseInsightWidget from '@/components/space/widgets/DeepUniverseInsightWidget'
 import deepInsights from '@/data/deepUniverseInsights.json'
 import '@/app/space/space-page.css'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'Deep Universe',
-  description: 'Fresh insights about space and the universe — with exciting descriptions.',
-}
+export const metadata = pageMetadata('/space/deep-universe')
 
 export default function DeepUniversePage() {
   const insights = deepInsights.insights || []

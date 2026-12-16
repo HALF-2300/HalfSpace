@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef } from 'react'
-import type { PerfMode } from '../windowing/types'
+import type { PerfMode } from '../engine/types'
 
 type Star = { x: number; y: number; z: number; r: number; tw: number }
 

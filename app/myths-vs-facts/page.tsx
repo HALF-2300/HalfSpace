@@ -1,5 +1,8 @@
 import PageTemplate from '@/components/PageTemplate'
 import Link from 'next/link'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/myths-vs-facts')
 
 export default function MythsVsFactsPage() {
   const mythsAndFacts = [

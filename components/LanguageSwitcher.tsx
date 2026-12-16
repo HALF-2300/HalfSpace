@@ -3,107 +3,93 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useRef, useEffect } from 'react'
+import { hasArabic } from '@/lib/arabicHref'
 
-export default function LanguageSwitcher() {
+/**
+ * The site's one language selector: a compact menu in the navigation bar. Only the languages
+ * that are live are offered; /es and /zh redirect to English for now (see middleware.ts).
+ */
+const LOCALES = [
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'ar', label: 'العربية', short: 'ع' },
+] as const
+
+export default function LanguageSwitcher({ fullWidth = false }: { fullWidth?: boolean }) {
   const pathname = usePathname() ?? '/'
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
-  // Detect current locale based on leading path segment
-  const knownLocales = [
-    { code: 'ar', label: 'العربية' },
-    { code: 'en', label: 'English' },
-    { code: 'es', label: 'Español' },
-    { code: 'zh', label: '中文' },
-  ] as const
-
-  const currentLocale =
-    knownLocales.find(locale => pathname === `/${locale.code}` || pathname.startsWith(`/${locale.code}/`))?.code ??
-    'en'
-
-  const pathWithoutLocale =
-    currentLocale === 'en' ? pathname : pathname.replace(new RegExp(`^/${currentLocale}`), '') || '/'
+  const currentLocale = LOCALES.find((l) => l.code !== 'en' && (pathname === `/${l.code}` || pathname.startsWith(`/${l.code}/`)))?.code ?? 'en'
+  const pathWithoutLocale = currentLocale === 'en' ? pathname : pathname.replace(new RegExp(`^/${currentLocale}`), '') || '/'
   const pathSuffix = pathWithoutLocale === '/' ? '' : pathWithoutLocale
-
-  const options = knownLocales.map(locale => ({
-    label: locale.label,
-    href: locale.code === 'en' ? pathWithoutLocale : `/${locale.code}${pathSuffix}`,
-    current: currentLocale === locale.code,
+  const options = LOCALES.map((l) => ({
+    ...l,
+    // A page with no Arabic version leads to the Arabic home page.
+    href: l.code === 'en' ? pathWithoutLocale : hasArabic(pathWithoutLocale) ? `/ar${pathSuffix}` : '/ar',
+    current: currentLocale === l.code,
   }))
+  const current = options.find((o) => o.current) ?? options[0]
+  const isAr = currentLocale === 'ar'
 
   useEffect(() => {
+    if (!open) return
     const close = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
     }
-    if (open) document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
+    const escape = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('mousedown', close)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('mousedown', close)
+      document.removeEventListener('keydown', escape)
+    }
   }, [open])
 
-  const currentLabel = options.find(o => o.current)?.label ?? 'English'
-
-  const languageLabel = currentLocale === 'ar' ? 'اللغة' : 'Language'
-  const chooseLanguageAria = currentLocale === 'ar' ? 'اختر اللغة' : 'Choose language'
-
   return (
-    <div ref={ref} className="relative flex items-center">
-      <span className="text-gray-400 text-sm mr-2 inline" aria-hidden="true">
-        {languageLabel}
-      </span>
-      {/* Desktop: inline links, all clickable */}
-      <div className="hidden sm:flex items-center gap-1" role="group" aria-label={chooseLanguageAria}>
-        {options.map(({ label, href, current }) => (
-          <Link
-            key={label}
-            href={href}
-            className={`px-3 py-2 rounded-lg text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-space-dark ${
-              current
-                ? 'text-white bg-purple-500/30 cursor-default'
-                : 'text-gray-300 hover:text-white hover:bg-purple-500/20'
-            }`}
-            aria-label={current ? `Current language: ${label}` : `Switch to ${label}`}
-            aria-current={current ? 'true' : undefined}
-          >
-            {label}
-          </Link>
-        ))}
-      </div>
-      {/* Mobile: dropdown so "Language" is clickable to open */}
-      <div className="sm:hidden">
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          className="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-purple-500/20 border border-white/10 flex items-center gap-1"
-          aria-haspopup="listbox"
-          aria-expanded={open}
-          aria-label={chooseLanguageAria}
+    <div ref={ref} className={`relative ${fullWidth ? 'w-full' : ''}`}>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`${isAr ? 'اللغة' : 'Language'}: ${current.label}`}
+        className={`flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-purple-400/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${fullWidth ? 'w-full justify-between' : ''}`}
+      >
+        <span className="flex items-center gap-1.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+          </svg>
+          <span>{fullWidth ? current.label : current.short}</span>
+        </span>
+        <span className="text-[10px]" aria-hidden="true">
+          ▾
+        </span>
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className={`absolute top-full z-[100] mt-1 min-w-[150px] rounded-lg border border-purple-500/30 py-1 shadow-2xl ${isAr ? 'left-0' : 'right-0'} ${fullWidth ? 'left-0 right-0' : ''}`}
+          style={{ background: 'rgba(10, 14, 39, 0.98)', backdropFilter: 'blur(12px)' }}
         >
-          <span>{currentLabel}</span>
-          <span className="text-xs" aria-hidden="true">{open ? '▲' : '▼'}</span>
-        </button>
-        {open && (
-          <div
-            className="absolute right-0 top-full mt-1 py-1 rounded-lg border border-purple-500/30 min-w-[140px] z-[100]"
-            style={{ background: 'rgba(10, 14, 39, 0.98)', backdropFilter: 'blur(12px)' }}
-            role="listbox"
-            aria-label="Language options"
-          >
-            {options.map(({ label, href, current }) => (
-              <Link
-                key={label}
-                href={href}
-                onClick={() => setOpen(false)}
-                className={`block px-4 py-2 text-sm font-medium transition-colors ${
-                  current ? 'text-white bg-purple-500/30' : 'text-gray-300 hover:bg-purple-500/20 hover:text-white'
-                }`}
-                role="option"
-                aria-selected={current}
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
+          {options.map((option) => (
+            <Link
+              key={option.code}
+              href={option.href}
+              role="menuitemradio"
+              aria-checked={option.current}
+              lang={option.code}
+              onClick={() => setOpen(false)}
+              className={`flex items-center justify-between gap-3 px-4 py-2 text-sm transition-colors ${
+                option.current ? 'bg-purple-500/25 text-white' : 'text-gray-300 hover:bg-purple-500/20 hover:text-white'
+              }`}
+            >
+              {option.label}
+              {option.current && <span aria-hidden="true">✓</span>}
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

@@ -1,42 +1,45 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/cosmology')
 
 export default function CosmologyPage() {
   return (
     <PageTemplate
-      title="Cosmology"
-      subtitle="The Study of the Universe"
+      title="علم الكونيات"
+      subtitle="دراسة الكون"
       heroImage="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920"
-      heroImageAlt="Cosmology"
+      heroImageAlt="علم الكونيات"
       didYouKnow={[
-        "The universe is 13.8 billion years old!",
-        "The observable universe is 93 billion light-years across!",
-        "Dark energy makes up 68% of the universe!",
-        "The universe is expanding faster and faster due to dark energy!",
+        "عمر الكون 13.8 مليار سنة!",
+        "قطر الكون المرصود 93 مليار سنة ضوئية!",
+        "الطاقة المظلمة تشكل 68% من الكون!",
+        "يتمدد الكون بسرعة متزايدة بسبب الطاقة المظلمة!",
       ]}
       sections={[
         {
-          title: "The Big Bang",
-          content: "The Big Bang theory describes the origin and evolution of the universe. About 13.8 billion years ago, the universe began as an extremely hot, dense point and has been expanding ever since. Evidence includes the cosmic microwave background radiation, the redshift of distant galaxies, and the abundance of light elements. The universe continues to expand, with distant galaxies moving away from us faster than nearby ones.",
+          title: "الانفجار العظيم",
+          content: "تصف نظرية الانفجار العظيم أصل الكون وتطوره. قبل نحو 13.8 مليار سنة بدأ الكون نقطةً شديدة الحرارة والكثافة، وما زال يتمدد منذ ذلك الحين. ومن الأدلة على ذلك إشعاع الخلفية الكونية الميكروي، والانزياح نحو الأحمر في المجرات البعيدة، ووفرة العناصر الخفيفة. ويستمر الكون في التمدد، والمجرات البعيدة تبتعد عنا أسرع من القريبة.",
         },
         {
-          title: "Dark Energy and Dark Matter",
-          content: "Observations reveal that ordinary matter makes up only about 5% of the universe. Dark matter (about 27%) doesn't emit light but exerts gravitational effects. Dark energy (about 68%) is causing the universe's expansion to accelerate. These mysterious components dominate the universe, but we don't yet understand what they are. Solving these mysteries is one of cosmology's greatest challenges.",
+          title: "الطاقة المظلمة والمادة المظلمة",
+          content: "تكشف الرصدات أن المادة العادية لا تشكل سوى نحو 5% من الكون. أما المادة المظلمة (نحو 27%) فلا تصدر ضوءًا لكن لها أثرًا جذبويًا. والطاقة المظلمة (نحو 68%) تجعل تمدد الكون يتسارع. تهيمن هذه المكونات الغامضة على الكون، لكننا لا نعرف بعد ما هي. وحل هذه الألغاز من أكبر تحديات علم الكونيات.",
         },
         {
-          title: "The Future of the Universe",
-          content: "Cosmologists study how the universe will evolve. Current evidence suggests the universe will continue expanding forever, driven by dark energy. Galaxies will move farther apart, stars will burn out, and the universe will become increasingly dark and cold—a scenario called the 'heat death' of the universe. However, our understanding continues to evolve as we make new discoveries.",
+          title: "مستقبل الكون",
+          content: "يدرس علماء الكونيات كيف سيتطور الكون. تشير الأدلة الحالية إلى أنه سيواصل التمدد إلى الأبد بدفع من الطاقة المظلمة. ستبتعد المجرات أكثر، وستنطفئ النجوم، ويزداد الكون ظلامًا وبرودة، وهو سيناريو يسمى «الموت الحراري» للكون. لكن فهمنا يتطور مع كل اكتشاف جديد.",
         }
       ]}
       facts={[
-        { fact: "Universe is 13.8 billion years old", icon: "⏰" },
-        { fact: "Dark energy is 68% of the universe", icon: "🌑" },
-        { fact: "Observable universe is 93 billion light-years", icon: "📏" },
-        { fact: "Universe is expanding faster", icon: "📈" },
+        { fact: "عمر الكون 13.8 مليار سنة", icon: "⏰" },
+        { fact: "الطاقة المظلمة 68% من الكون", icon: "🌑" },
+        { fact: "الكون المرصود 93 مليار سنة ضوئية", icon: "📏" },
+        { fact: "الكون يتمدد بسرعة متزايدة", icon: "📈" },
       ]}
       relatedLinks={[
-        { name: "Dark Matter", href: "/ar/dark-matter" },
-        { name: "Galaxies", href: "/ar/galaxies" },
-        { name: "Black Holes", href: "/ar/black-holes" }
+        { name: "المادة المظلمة", href: "/ar/dark-matter" },
+        { name: "المجرات", href: "/ar/galaxies" },
+        { name: "الثقوب السوداء", href: "/ar/black-holes" }
       ]}
     />
   )

@@ -1,54 +1,21 @@
 import type { MetadataRoute } from 'next'
-import contentIndex from '@/data/contentIndex.json'
+import arabicRoutes from '@/data/arabicRoutes.json'
+import { PAGE_META } from '@/data/pageMeta'
+import { QUESTIONS } from '@/data/questions'
+import spaceLibrary from '@/data/spaceLibrary.json'
+import { ECLIPSES, SHOWERS } from '@/lib/sky/events'
+import { isHidden } from '@/utils/pageMetadata'
+import { getSiteUrl } from '@/utils/seo'
 
-type ContentIndex = {
-  items: Array<{ url: string }>
-}
-
+/** Every page worth finding in a search engine, and nothing else. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ||
-    'https://example.com'
-
-  const index = contentIndex as unknown as ContentIndex
-  const now = new Date()
-
-  const urls = new Set<string>()
-  
-  // High priority pages
-  const highPriorityPages = [
-    '/',
-    '/explore',
-    '/exoplanets',
-    '/astrobiology',
-    '/distant-stars',
-    '/space-discoveries',
+  const chapters = (spaceLibrary as { items?: { id: string }[] }).items ?? []
+  const paths = [
+    ...Object.keys(PAGE_META),
+    ...[...SHOWERS, ...ECLIPSES].map((event) => `/calendar/${event.slug}`),
+    ...chapters.map((chapter) => `/library/${chapter.id}`),
+    ...QUESTIONS.flatMap(({ slug }) => [`/questions/${slug}`, `/ar/questions/${slug}`]),
+    ...arabicRoutes.filter((path) => !/(sign-in|sign-up|test-entry|all-pages|journey\/play)$/.test(path)),
   ]
-  
-  // Add all content index pages
-  for (const item of index.items || []) {
-    if (item?.url) urls.add(item.url)
-  }
-  
-  // Add new comprehensive pages
-  const newPages = [
-    '/deep-space-phenomena',
-    '/solar-system-moons',
-    '/nebulae',
-    '/space-weather',
-    '/cosmology',
-    '/space-exploration-history',
-    '/interstellar-space',
-  ]
-  
-  newPages.forEach(page => urls.add(page))
-
-  return [...urls].map((path) => ({
-    url: `${siteUrl}${path}`,
-    lastModified: now,
-    changeFrequency: path === '/' ? 'daily' : 'weekly',
-    priority: highPriorityPages.includes(path) ? 1.0 : 0.8,
-  }))
+  return [...new Set(paths)].filter((path) => !isHidden(path)).map((path) => ({ url: `${getSiteUrl()}${path === '/' ? '' : path}` }))
 }
-

@@ -1,49 +1,85 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { BODIES, GALILEAN } from './catalog'
+import { disposeOrbitControls } from './controls'
+import { BODIES, GALILEAN, SOLAR_DESTINATIONS } from './catalog'
+import { COSMIC_LEVELS, KM_PER_LY, type CosmicLevel } from './cosmic'
+import { CosmicView, LABEL_TOP_INSET, type CosmicSelection, type CosmicSnapshot, type DatasetId } from './cosmicView'
 import {
   bodyBasis,
   GALILEAN_MOONS,
   galileanMoons,
   heliocentricPositions,
   julianDateTT,
+  KM_PER_AU,
   moonGeocentric,
-  planetHeliocentric,
+  ORBITING_PLANETS,
+  orbitPoint,
+  planetElements,
   skyDirection,
   toWorld,
   type BodyId,
   type GalileanMoon,
-  type PlanetId,
   type Vec3,
 } from './ephemeris'
 import { easeInOut, flightDuration, zoomPath, type ZoomPath } from './flight'
 import { createAtmosphereMaterial, createEarthMaterial, createGlowTexture, createStarMaterial, starColor } from './materials'
-import { fallbackTexture, loadTexture, TEXTURES, type ImageryStatus } from './textures'
+import { createPlanetMaterial, createRingMaterial, createRingTexture, createSunMaterial, SATURN_RINGS } from './planetMaterials'
+import { bandedTexture, fallbackTexture, loadTexture, TEXTURES, type BandedBody, type ImageryStatus } from './textures'
 
 /**
  * The exploration engine: a true-scale Solar System (1 world unit = 1 km) with the bodies at
  * their computed positions for the displayed time, an orbit camera that follows the body in
- * focus, and smooth flights between bodies.
+ * focus, and smooth flights between bodies. Beyond the planets it hands the camera to the
+ * cosmic view (cosmicView.ts), which shares the renderer and works in light-years.
  *
  * Precision: three.js composes model-view matrices in double precision on the CPU, so objects
  * near the camera stay exact even ~10⁹ km from the origin; shaders work in view space; and a
  * logarithmic depth buffer covers the range from the surface to the outer planets.
  */
 
-export type Destination = Exclude<BodyId, 'sun'>
-export const DESTINATIONS: Destination[] = ['earth', 'moon', 'mars', 'jupiter']
+export type Destination = BodyId
+export const DESTINATIONS: Destination[] = SOLAR_DESTINATIONS
+
+/** A place on the journey: a body, the whole Solar System, or a scale beyond it. */
+export type Stop = Destination | 'solar-system' | CosmicLevel
+
+/** The journey outwards, in order (the Sun, Mercury and Venus are side trips). */
+export const JOURNEY: Stop[] = [
+  'earth',
+  'moon',
+  'mars',
+  'jupiter',
+  'saturn',
+  'uranus',
+  'neptune',
+  'solar-system',
+  'stars',
+  'milky-way',
+  'local-group',
+  'cosmic-web',
+  'observable-universe',
+]
+
+export const isCosmicLevel = (stop: Stop): stop is CosmicLevel => (COSMIC_LEVELS as string[]).includes(stop)
+
+export function isStop(value: unknown): value is Stop {
+  return typeof value === 'string' && ((DESTINATIONS as string[]).includes(value) || value === 'solar-system' || (COSMIC_LEVELS as string[]).includes(value))
+}
 
 export interface SavedView {
-  focus: Destination
-  /** Camera position relative to the focus body, world frame, km. */
+  stop: Stop
+  /** Solar System: camera position relative to the body in focus (the Sun for the overview), world frame, km. */
   offset?: Vec3
+  /** Beyond: the point orbited and the camera's offset from it, light-years. */
+  cosmic?: { target: Vec3; offset: Vec3 }
 }
 
 export interface FlightState {
-  from: Destination
-  to: Destination
+  from: Stop
+  to: Stop
   progress: number
-  distanceKm: number
+  /** Distance between the two bodies, for trips within the Solar System. */
+  distanceKm: number | null
 }
 
 export interface EngineSnapshot {
@@ -54,6 +90,9 @@ export interface EngineSnapshot {
   /** Current render resolution multiplier and recent frame rate (for diagnostics). */
   pixelRatio: number
   fps: number
+  mode: 'solar' | 'cosmic'
+  stop: Stop
+  /** The body the Solar System camera orbits. */
   focus: Destination
   flight: FlightState | null
   /** Heliocentric, J2000 ecliptic, km. */
@@ -62,12 +101,15 @@ export interface EngineSnapshot {
   moons: Record<GalileanMoon, Vec3>
   cameraDistanceKm: number
   altitudeKm: number
+  cosmic: CosmicSnapshot | null
 }
 
 export interface EngineCallbacks {
-  onArrive?(id: Destination): void
+  onArrive?(stop: Stop): void
   onDepart?(flight: FlightState): void
   onImagery?(id: Destination, status: ImageryStatus): void
+  onSelect?(selection: CosmicSelection | null): void
+  onData?(id: DatasetId, status: 'ready' | 'failed'): void
   onContextLost?(): void
   onContextRestored?(): void
 }
@@ -87,6 +129,8 @@ interface BodyObject {
   group: THREE.Group
   mesh: THREE.Mesh
   atmosphere?: THREE.Mesh
+  atmosphereScale?: number
+  rings?: THREE.Mesh
   label: HTMLElement
 }
 
@@ -99,11 +143,37 @@ interface Flight {
   elapsed: number
   dir0: THREE.Vector3
   dir1: THREE.Vector3
+  onDone?: () => void
 }
 
-const ORBIT_PERIOD_DAYS: Record<PlanetId, number> = { emb: 365.256, mars: 686.98, jupiter: 4332.59 }
+interface Journey {
+  id: number
+  from: Stop
+  to: Stop
+  legs: number
+  leg: number
+}
+
 const SIDEREAL_MONTH_DAYS = 27.3217
 const UP = new THREE.Vector3(0, 1, 0)
+/** Zooming out from the Sun past this distance hands over to the cosmic view… */
+const LEAVE_SOLAR_KM = 3.2e10
+/** …and zooming back in past this one returns to the Solar System (a gap, so it never flickers). */
+const RETURN_SOLAR_KM = 1.15e10
+/** Neptune's aphelion: the overview frames this. */
+const OUTER_ORBIT_KM = 4.56e9
+
+const ATMOSPHERES: Partial<Record<BodyId, [color: string, strength: number, scale: number]>> = {
+  earth: ['#5c9dff', 1.15, 1.025],
+  venus: ['#f3e3b5', 0.6, 1.02],
+  mars: ['#d9a07a', 0.35, 1.012],
+  jupiter: ['#e8dcc8', 0.25, 1.01],
+  saturn: ['#eadbb5', 0.22, 1.01],
+  uranus: ['#c3f2f6', 0.4, 1.014],
+  neptune: ['#86a8ff', 0.45, 1.014],
+}
+
+const BANDED: BandedBody[] = ['venus', 'saturn', 'uranus', 'neptune']
 
 const v3 = (v: Vec3) => new THREE.Vector3(v[0], v[1], v[2])
 
@@ -125,7 +195,8 @@ export class ExplorerEngine {
   private sunGlow: THREE.Sprite
   private stars: THREE.Points | null = null
   private earthMaterial: THREE.ShaderMaterial
-  private atmospheres: THREE.ShaderMaterial[] = []
+  private saturnMaterial: THREE.ShaderMaterial
+  private ringMaterial: THREE.ShaderMaterial
   private readonly abort = new AbortController()
   private readonly resizeObserver: ResizeObserver
   private readonly visibilityObserver: IntersectionObserver
@@ -147,10 +218,17 @@ export class ExplorerEngine {
   private live = true
   private maxPixelRatio = 2
   private frameStats = { total: 0, count: 0, calmWindows: 0, fps: 0 }
+  private mode: 'solar' | 'cosmic' = 'solar'
+  private cosmic: CosmicView | null = null
+  private stop: Stop
   private focus: Destination
   private flight: Flight | null = null
+  private journey: Journey | null = null
+  private journeyCount = 0
   private positions: Record<BodyId, Vec3>
   private pointerDown: { x: number; y: number; t: number } | null = null
+  /** True while the constructor runs: callbacks then wait until the caller holds the engine. */
+  private starting = true
 
   constructor(private readonly options: EngineOptions) {
     const { container } = options
@@ -174,7 +252,9 @@ export class ExplorerEngine {
     container.appendChild(canvas)
 
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1e12)
-    this.focus = options.initial.focus
+    const initialStop = options.initial.stop
+    this.stop = initialStop
+    this.focus = isCosmicLevel(initialStop) || initialStop === 'solar-system' ? 'sun' : initialStop
     this.positions = heliocentricPositions(julianDateTT(this.simTime))
     this.moonPositions = galileanMoons(julianDateTT(this.simTime))
 
@@ -193,6 +273,9 @@ export class ExplorerEngine {
     this.scene.add(sunlight)
 
     this.earthMaterial = createEarthMaterial(fallbackTexture(BODIES.earth.color), null)
+    const ringTexture = createRingTexture()
+    this.saturnMaterial = createPlanetMaterial(fallbackTexture(BODIES.saturn.color, true), ringTexture)
+    this.ringMaterial = createRingMaterial(ringTexture)
     this.sunGlow = this.createSun()
     this.createBodies()
     this.createSatellites()
@@ -219,18 +302,76 @@ export class ExplorerEngine {
     this.placeInitialCamera(options.initial)
     this.precompile()
     this.frame = requestAnimationFrame(this.loop)
+    this.starting = false
+  }
+
+  /** Runs a callback now, or just after construction if the engine is still being built. */
+  private emit(callback: () => void) {
+    if (this.starting) queueMicrotask(callback)
+    else callback()
   }
 
   // ---------------------------------------------------------------- public API
 
-  travelTo(to: Destination) {
+  /** Travels to any stop: a body, the Solar System overview or a scale beyond it. */
+  go(to: Stop) {
     if (this.disposed) return
-    if (this.flight) this.finishFlight()
-    if (to === this.focus) {
-      this.startFlight(to, to, this.arrivalDistance(to), this.arrivalDirection(to))
+    this.interrupt()
+    const from = this.stop
+    const id = ++this.journeyCount
+    const current = () => this.journey?.id === id
+
+    if (isCosmicLevel(to)) {
+      const cosmic = this.ensureCosmic()
+      if (this.mode === 'cosmic') {
+        this.beginJourney(id, from, to, 1)
+        cosmic.flyToLevel(to, () => current() && this.endJourney())
+        return
+      }
+      this.beginJourney(id, from, to, 2)
+      this.flySolar('sun', this.overviewDistance(), this.overviewDirection(), () => {
+        if (!current()) return
+        this.switchToCosmic()
+        this.journey!.leg = 1
+        cosmic.flyToLevel(to, () => current() && this.endJourney())
+      })
       return
     }
-    this.startFlight(this.focus, to, this.arrivalDistance(to), this.arrivalDirection(to))
+
+    if (this.mode === 'cosmic') {
+      this.beginJourney(id, from, to, 2)
+      const handoff = this.overviewDirection().multiplyScalar(this.overviewDistance())
+      this.cosmic!.flyToSolarHandoff([handoff.x, handoff.y, handoff.z], () => {
+        if (!current()) return
+        this.switchToSolar([handoff.x, handoff.y, handoff.z])
+        this.journey!.leg = 1
+        this.flySolarTo(to, () => current() && this.endJourney())
+      })
+      return
+    }
+    this.beginJourney(id, from, to, 1)
+    this.flySolarTo(to, () => current() && this.endJourney())
+  }
+
+  /** Kept for labels and older callers: travel to a body. */
+  travelTo(to: Destination) {
+    this.go(to)
+  }
+
+  /** Flies to a star, galaxy or other object selected beyond the Solar System. */
+  flyToSelection(selection: CosmicSelection) {
+    if (this.mode !== 'cosmic' || !this.cosmic) return
+    if (selection.kind === 'sun') {
+      this.cosmic.flyToSelection(selection)
+      return
+    }
+    this.interrupt()
+    this.cosmic.flyToSelection(selection)
+  }
+
+  select(selection: CosmicSelection | null) {
+    this.cosmic?.select(selection)
+    this.dirty = true
   }
 
   /** Simulation speed in seconds per second; 0 pauses. Choosing 1× while following the clock stays live. */
@@ -250,22 +391,30 @@ export class ExplorerEngine {
 
   /** Rotates the view around the focus (radians). */
   orbit(dTheta: number, dPhi: number) {
+    this.dirty = true
+    if (this.mode === 'cosmic') {
+      this.cosmic?.orbit(dTheta, dPhi)
+      return
+    }
     if (this.flight) return
     const offset = this.camera.position.clone().sub(this.controls.target)
     const s = new THREE.Spherical().setFromVector3(offset)
     s.theta += dTheta
     s.phi = Math.min(Math.PI - 0.05, Math.max(0.05, s.phi + dPhi))
     this.camera.position.copy(this.controls.target).add(offset.setFromSpherical(s))
-    this.dirty = true
   }
 
   /** Moves the camera towards (factor < 1) or away from the focus. */
   zoom(factor: number) {
+    this.dirty = true
+    if (this.mode === 'cosmic') {
+      this.cosmic?.zoom(factor)
+      return
+    }
     if (this.flight) return
     const offset = this.camera.position.clone().sub(this.controls.target)
     const length = Math.min(this.controls.maxDistance, Math.max(this.controls.minDistance, offset.length() * factor))
     this.camera.position.copy(this.controls.target).add(offset.setLength(length))
-    this.dirty = true
   }
 
   /** Shifts the picture left by `px` (to keep the focus clear of a side panel). */
@@ -277,30 +426,30 @@ export class ExplorerEngine {
   snapshot(): EngineSnapshot {
     const target = this.controls.target
     const cameraDistanceKm = this.camera.position.distanceTo(target)
-    const flight = this.flight
     return {
       time: this.simTime,
       rate: this.rate,
       live: this.live,
       pixelRatio: this.renderer.getPixelRatio(),
       fps: this.frameStats.fps,
+      mode: this.mode,
+      stop: this.stop,
       focus: this.focus,
-      flight: flight ? this.flightState(flight) : null,
+      flight: this.flightState(),
       positions: this.positions,
       moons: this.moonPositions,
       cameraDistanceKm,
       altitudeKm: cameraDistanceKm - BODIES[this.focus].radiusKm.mean,
+      cosmic: this.mode === 'cosmic' && this.cosmic ? this.cosmic.snapshot() : null,
     }
   }
 
   savedView(): SavedView {
-    // Mid-flight, remember where the flight is going rather than a point in empty space.
-    if (this.flight) {
-      const arrival = this.flight.dir1.clone().multiplyScalar(this.flight.path.at(this.flight.path.length).w)
-      return { focus: this.flight.to, offset: [arrival.x, arrival.y, arrival.z] }
-    }
+    // Mid-journey, remember where it is going rather than a point in empty space.
+    if (this.journey) return { stop: this.journey.to }
+    if (this.mode === 'cosmic' && this.cosmic) return { stop: this.stop, cosmic: this.cosmic.savedView() }
     const offset = this.camera.position.clone().sub(this.controls.target)
-    return { focus: this.focus, offset: [offset.x, offset.y, offset.z] }
+    return { stop: this.stop, offset: [offset.x, offset.y, offset.z] }
   }
 
   /**
@@ -308,7 +457,7 @@ export class ExplorerEngine {
    * area, or null when Earth is not in focus.
    */
   earthSurfaceView(): { lat: number; lng: number; zoom: number } | null {
-    if (this.focus !== 'earth' || this.flight) return null
+    if (this.mode !== 'solar' || this.focus !== 'earth' || this.flight) return null
     const earth = this.bodies.get('earth')!
     const toCamera = this.camera.position.clone().sub(earth.group.position)
     const distanceKm = toCamera.length()
@@ -332,6 +481,19 @@ export class ExplorerEngine {
     }
   }
 
+  /** Pulls back from Jupiter to frame the orbits of its four large moons, from above their plane. */
+  viewJupiterMoons() {
+    if (this.disposed || this.mode !== 'solar' || this.focus !== 'jupiter') return
+    this.interrupt()
+    const halfV = THREE.MathUtils.degToRad(this.camera.fov / 2)
+    const halfH = Math.atan(Math.tan(halfV) * ((this.width - this.viewShift) / this.height))
+    const distance = (GALILEAN.callisto.orbitKm * 1.15) / Math.tan(Math.min(halfV, halfH))
+    const [, pole] = bodyBasis('jupiter', julianDateTT(this.simTime)).map(v3)
+    const toSun = this.bodyPosition('sun').clone().sub(this.bodyPosition('jupiter')).normalize()
+    const direction = toSun.applyAxisAngle(pole, THREE.MathUtils.degToRad(-40)).multiplyScalar(0.55).add(pole).normalize()
+    this.flySolar('jupiter', distance, direction)
+  }
+
   dispose() {
     this.disposed = true
     cancelAnimationFrame(this.frame)
@@ -343,7 +505,8 @@ export class ExplorerEngine {
     canvas.removeEventListener('pointerup', this.onPointerUp)
     canvas.removeEventListener('webglcontextlost', this.onContextLost)
     canvas.removeEventListener('webglcontextrestored', this.onContextRestored)
-    this.controls.dispose()
+    disposeOrbitControls(this.controls)
+    this.cosmic?.dispose()
     this.scene.traverse((object) => {
       const mesh = object as THREE.Mesh
       mesh.geometry?.dispose()
@@ -367,10 +530,7 @@ export class ExplorerEngine {
   private createSun(): THREE.Sprite {
     const info = BODIES.sun
     const group = new THREE.Group()
-    const mesh = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 64, 32),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.96, 0.88), toneMapped: false }),
-    )
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 48), createSunMaterial())
     mesh.scale.setScalar(info.radiusKm.mean)
     group.add(mesh)
     const glow = new THREE.Sprite(
@@ -391,39 +551,49 @@ export class ExplorerEngine {
   private createBodies() {
     const sphere = (w: number, h: number) => new THREE.SphereGeometry(1, w, h)
     for (const id of DESTINATIONS) {
+      if (id === 'sun') continue
       const info = BODIES[id]
       const group = new THREE.Group()
       const material =
         id === 'earth'
           ? this.earthMaterial
-          : new THREE.MeshStandardMaterial({
-              map: fallbackTexture(info.color, id === 'jupiter'),
-              roughness: 1,
-              metalness: 0,
-            })
+          : id === 'saturn'
+            ? this.saturnMaterial
+            : new THREE.MeshStandardMaterial({
+                map: fallbackTexture(info.color, id === 'jupiter' || BANDED.includes(id as BandedBody)),
+                roughness: 1,
+                metalness: 0,
+              })
       const mesh = new THREE.Mesh(id === 'earth' ? sphere(192, 96) : sphere(128, 64), material)
       mesh.matrixAutoUpdate = false
       group.add(mesh)
 
       let atmosphere: THREE.Mesh | undefined
-      const atmosphereSpec = { earth: ['#5c9dff', 1.15, 1.025], mars: ['#d9a07a', 0.35, 1.012], jupiter: ['#e8dcc8', 0.25, 1.01] } as const
-      if (id in atmosphereSpec) {
-        const [color, strength, scale] = atmosphereSpec[id as keyof typeof atmosphereSpec]
-        const material = createAtmosphereMaterial(color, strength, 1 / scale)
-        this.atmospheres.push(material)
-        atmosphere = new THREE.Mesh(sphere(96, 48), material)
-        atmosphere.scale.setScalar(info.radiusKm.equatorial * scale)
+      const spec = ATMOSPHERES[id]
+      if (spec) {
+        const [color, strength, scale] = spec
+        atmosphere = new THREE.Mesh(sphere(96, 48), createAtmosphereMaterial(color, strength, 1 / scale))
+        atmosphere.matrixAutoUpdate = false
         group.add(atmosphere)
       }
+
+      let rings: THREE.Mesh | undefined
+      if (id === 'saturn') {
+        const geometry = new THREE.RingGeometry(SATURN_RINGS.innerKm, SATURN_RINGS.outerKm, 384, 1).rotateX(-Math.PI / 2)
+        rings = new THREE.Mesh(geometry, this.ringMaterial)
+        rings.matrixAutoUpdate = false
+        rings.renderOrder = 1
+        group.add(rings)
+      }
       this.scene.add(group)
-      this.bodies.set(id, { id, group, mesh, atmosphere, label: this.createLabel(id) })
+      this.bodies.set(id, { id, group, mesh, atmosphere, atmosphereScale: spec?.[2], rings, label: this.createLabel(id) })
     }
   }
 
   /** A destination's label is a button that travels there; other labels are decorative. */
   private createLabel(id: BodyId): HTMLElement {
     const info = BODIES[id]
-    return this.makeLabel(id, info.name, info.color, id === 'sun' ? undefined : (id as Destination))
+    return this.makeLabel(id, info.name, info.color, id)
   }
 
   private makeLabel(key: string, text: string, color: string, destination?: Destination): HTMLElement {
@@ -435,7 +605,7 @@ export class ExplorerEngine {
     if (label instanceof HTMLButtonElement && destination) {
       label.type = 'button'
       label.setAttribute('aria-label', `Travel to ${text}`)
-      label.addEventListener('click', () => this.travelTo(destination))
+      label.addEventListener('click', () => this.go(destination))
     } else {
       label.setAttribute('aria-hidden', 'true')
     }
@@ -478,32 +648,16 @@ export class ExplorerEngine {
     this.scene.add(this.satelliteOrbits)
   }
 
-  /** Pulls back from Jupiter to frame the orbits of its four large moons, from above their plane. */
-  viewJupiterMoons() {
-    if (this.disposed || this.focus !== 'jupiter') return
-    if (this.flight) this.finishFlight()
-    const halfV = THREE.MathUtils.degToRad(this.camera.fov / 2)
-    const halfH = Math.atan(Math.tan(halfV) * ((this.width - this.viewShift) / this.height))
-    const distance = (GALILEAN.callisto.orbitKm * 1.15) / Math.tan(Math.min(halfV, halfH))
-    const [, pole] = bodyBasis('jupiter', julianDateTT(this.simTime)).map(v3)
-    const toSun = this.bodyPosition('sun').clone().sub(this.bodyPosition('jupiter')).normalize()
-    const direction = toSun.applyAxisAngle(pole, THREE.MathUtils.degToRad(-40)).multiplyScalar(0.55).add(pole).normalize()
-    this.startFlight('jupiter', 'jupiter', distance, direction)
-  }
-
+  /** Each planet's orbit: the ellipse of its JPL elements at the displayed date. */
   private createOrbits() {
     const jd = julianDateTT(this.simTime)
-    const planets: [PlanetId, Destination][] = [
-      ['emb', 'earth'],
-      ['mars', 'mars'],
-      ['jupiter', 'jupiter'],
-    ]
-    for (const [planet, body] of planets) {
-      const n = 720
+    for (const body of ['earth', ...ORBITING_PLANETS] as Destination[]) {
+      const elements = planetElements(body === 'earth' ? 'emb' : (body as (typeof ORBITING_PLANETS)[number]), jd)
+      const n = body === 'mercury' ? 720 : 1024
       const points = new Float32Array((n + 1) * 3)
       for (let i = 0; i <= n; i++) {
-        const p = toWorld(planetHeliocentric(planet, jd + (ORBIT_PERIOD_DAYS[planet] * i) / n))
-        points.set(p, i * 3)
+        const [x, y, z] = orbitPoint(elements, (i / n) * 2 * Math.PI)
+        points.set(toWorld([x * KM_PER_AU, y * KM_PER_AU, z * KM_PER_AU]), i * 3)
       }
       const geometry = new THREE.BufferGeometry()
       geometry.setAttribute('position', new THREE.BufferAttribute(points, 3))
@@ -562,7 +716,7 @@ export class ExplorerEngine {
       return true
     }
 
-    for (const id of DESTINATIONS) report(id, 'loading')
+    for (const id of ['earth', 'mercury', 'moon', 'mars', 'jupiter'] as const) report(id, 'loading')
 
     const earthUniforms = this.earthMaterial.uniforms
     const setDay = (texture: THREE.Texture) => {
@@ -585,7 +739,7 @@ export class ExplorerEngine {
         report('earth', 'fallback')
       })
 
-    for (const id of ['moon', 'mars', 'jupiter'] as const) {
+    for (const id of ['mercury', 'moon', 'mars', 'jupiter'] as const) {
       const material = this.bodies.get(id)!.mesh.material as THREE.MeshStandardMaterial
       loadTexture(TEXTURES[id], { maxWidth, anisotropy, signal })
         .then((texture) => {
@@ -600,6 +754,22 @@ export class ExplorerEngine {
           report(id, 'fallback')
         })
     }
+
+    // The banded renderings take a few tens of milliseconds each: one per frame, after the first.
+    let next = 0
+    const paintBands = () => {
+      if (this.disposed || next >= BANDED.length) return
+      const id = BANDED[next++]
+      const texture = bandedTexture(id, anisotropy)
+      if (id === 'saturn') {
+        if (swap(this.saturnMaterial.uniforms.map.value, texture)) this.saturnMaterial.uniforms.map.value = texture
+      } else {
+        const material = this.bodies.get(id)!.mesh.material as THREE.MeshStandardMaterial
+        if (swap(material.map, texture)) material.map = texture
+      }
+      requestAnimationFrame(paintBands)
+    }
+    requestAnimationFrame(paintBands)
   }
 
   private async loadStars() {
@@ -651,7 +821,128 @@ export class ExplorerEngine {
     }
   }
 
-  // ---------------------------------------------------------------- camera and flights
+  // ---------------------------------------------------------------- the cosmic view
+
+  /** Creates the view beyond the Solar System (and starts loading its catalogues) on first use. */
+  private ensureCosmic(): CosmicView {
+    if (!this.cosmic) {
+      this.cosmic = new CosmicView({
+        renderer: this.renderer,
+        labelLayer: this.options.labelLayer,
+        reducedMotion: this.options.reducedMotion,
+        onSelect: (selection) => {
+          this.dirty = true
+          this.options.callbacks.onSelect?.(selection)
+        },
+        onArrive: () => (this.dirty = true),
+        onData: (id, status) => {
+          this.dirty = true
+          this.options.callbacks.onData?.(id, status)
+        },
+        isObstructed: (x, y) => this.obstacles.some((o) => x > o.left && x < o.right && y > o.top && y < o.bottom),
+      })
+      this.cosmic.resize(this.width, this.height, this.viewShift)
+    }
+    return this.cosmic
+  }
+
+  /** Hands the camera to the cosmic view, keeping its offset from the Sun. */
+  private switchToCosmic() {
+    const cosmic = this.ensureCosmic()
+    const offset = this.camera.position.clone().sub(this.bodyPosition('sun'))
+    cosmic.enterFromSolar([offset.x, offset.y, offset.z])
+    this.mode = 'cosmic'
+    this.controls.enabled = false
+    this.hideSolarLabels()
+    cosmic.setActive(true)
+    this.dirty = true
+  }
+
+  /** Takes the camera back from the cosmic view, orbiting the Sun at `offsetKm`. */
+  private switchToSolar(offsetKm: Vec3) {
+    this.cosmic?.setActive(false)
+    this.mode = 'solar'
+    this.focus = 'sun'
+    const sun = this.bodyPosition('sun')
+    this.controls.target.copy(sun)
+    this.camera.up.copy(UP)
+    this.camera.position.copy(sun).add(v3(offsetKm))
+    this.camera.lookAt(sun)
+    this.applyLimits()
+    this.controls.enabled = true
+    this.controls.update()
+    this.dirty = true
+  }
+
+  private hideSolarLabels() {
+    for (const body of this.bodies.values()) body.label.hidden = true
+    for (const satellite of this.satellites.values()) satellite.label.hidden = true
+  }
+
+  /** Zoomed out past the planets: carry on into the cosmic view without stopping. */
+  private checkAutoHandover() {
+    if (this.journey || this.flight) return
+    if (this.mode === 'solar') {
+      if (this.focus !== 'sun' || this.interacting) return
+      if (this.camera.position.distanceTo(this.bodyPosition('sun')) < LEAVE_SOLAR_KM) return
+      const id = ++this.journeyCount
+      this.beginJourney(id, this.stop, 'stars', 1)
+      this.switchToCosmic()
+      this.cosmic!.continueOutward(() => this.journey?.id === id && this.endJourney())
+    } else if (this.cosmic && !this.cosmic.flying && this.cosmic.orbitingSun) {
+      if (this.cosmic.camera.position.length() * KM_PER_LY > RETURN_SOLAR_KM) return
+      const offset = this.cosmic.solarOffsetKm()
+      const id = ++this.journeyCount
+      this.beginJourney(id, this.stop, 'solar-system', 1)
+      this.cosmic.flyToSolarHandoff(offset, () => {
+        if (this.journey?.id !== id) return
+        this.switchToSolar(offset)
+        this.endJourney()
+      })
+    }
+  }
+
+  // ---------------------------------------------------------------- journeys and flights
+
+  private beginJourney(id: number, from: Stop, to: Stop, legs: number) {
+    this.journey = { id, from, to, legs, leg: 0 }
+    if (from !== to) {
+      const state = this.flightState()!
+      this.emit(() => this.options.callbacks.onDepart?.(state))
+    }
+    if (to === 'solar-system' || to === 'neptune' || to === 'uranus') this.ensureCosmic() // fetch ahead of the next step
+    this.dirty = true
+  }
+
+  private endJourney() {
+    const journey = this.journey
+    if (!journey) return
+    this.journey = null
+    this.stop = journey.to
+    this.dirty = true
+    this.emit(() => this.options.callbacks.onArrive?.(journey.to))
+  }
+
+  /** Stops whatever journey is under way, leaving the camera where its current leg was heading. */
+  private interrupt() {
+    this.journey = null
+    if (this.flight) this.finishFlight(false)
+    this.cosmic?.cancelFlight()
+  }
+
+  private flightState(): FlightState | null {
+    const journey = this.journey
+    if (!journey) return null
+    const legProgress =
+      this.mode === 'cosmic' && this.cosmic ? this.cosmic.flightProgress : this.flight && this.flight.duration > 0 ? Math.min(1, this.flight.elapsed / this.flight.duration) : 0
+    const bodies = !isCosmicLevel(journey.from) && journey.from !== 'solar-system' && !isCosmicLevel(journey.to) && journey.to !== 'solar-system'
+    return {
+      from: journey.from,
+      to: journey.to,
+      progress: Math.min(1, (journey.leg + legProgress) / journey.legs),
+      distanceKm: bodies ? this.bodyPosition(journey.from as BodyId).distanceTo(this.bodyPosition(journey.to as BodyId)) : null,
+    }
+  }
 
   private bodyPosition(id: BodyId): THREE.Vector3 {
     return this.bodies.get(id)!.group.position
@@ -659,39 +950,103 @@ export class ExplorerEngine {
 
   /** Distance at which a body fills a comfortable part of the screen. */
   private arrivalDistance(id: BodyId): number {
-    const radius = BODIES[id].radiusKm.equatorial
+    const radius = BODIES[id].frameRadiusKm ?? BODIES[id].radiusKm.equatorial
     const halfV = THREE.MathUtils.degToRad(this.camera.fov / 2)
     const halfH = Math.atan(Math.tan(halfV) * ((this.width - this.viewShift) / this.height))
     const angular = Math.min(halfV, halfH) * 0.62
-    return Math.max(radius * 1.2, radius / Math.sin(angular))
+    return Math.max(BODIES[id].radiusKm.equatorial * 1.2, radius / Math.sin(angular))
   }
 
   /** Looks at the body from part-way round towards its sunlit side, slightly from the north. */
   private arrivalDirection(id: BodyId): THREE.Vector3 {
+    if (id === 'sun') {
+      const toEarth = this.bodyPosition('earth').clone().setY(0).normalize()
+      return toEarth.add(new THREE.Vector3(0, 0.25, 0)).normalize()
+    }
     const toSun = this.bodyPosition('sun').clone().sub(this.bodyPosition(id)).normalize()
-    return toSun.applyAxisAngle(UP, THREE.MathUtils.degToRad(-55)).add(new THREE.Vector3(0, 0.28, 0)).normalize()
+    const direction = toSun.clone().applyAxisAngle(UP, THREE.MathUtils.degToRad(-55))
+    if (id === 'saturn') {
+      // From well above or below the ring plane, on the side the Sun lights, so the rings open up.
+      const [, pole] = bodyBasis('saturn', julianDateTT(this.simTime)).map(v3)
+      return direction.addScaledVector(pole, toSun.dot(pole) >= 0 ? 0.5 : -0.5).normalize()
+    }
+    return direction.add(new THREE.Vector3(0, 0.28, 0)).normalize()
+  }
+
+  /** Distance from the Sun that frames every planet's orbit. */
+  private overviewDistance(): number {
+    const halfV = THREE.MathUtils.degToRad(this.camera.fov / 2)
+    const halfH = Math.atan(Math.tan(halfV) * ((this.width - this.viewShift) / this.height))
+    return Math.min(LEAVE_SOLAR_KM * 0.85, (OUTER_ORBIT_KM * 1.22) / Math.sin(Math.min(halfV, halfH)))
+  }
+
+  /** The overview looks down on the planets from 50° above the ecliptic, from Earth's side of the Sun. */
+  private overviewDirection(): THREE.Vector3 {
+    const toEarth = this.bodyPosition('earth').clone().setY(0).normalize()
+    const elevation = THREE.MathUtils.degToRad(50)
+    return toEarth.multiplyScalar(Math.cos(elevation)).add(new THREE.Vector3(0, Math.sin(elevation), 0)).normalize()
+  }
+
+  private flySolarTo(stop: Destination | 'solar-system', onDone?: () => void) {
+    if (stop === 'solar-system') this.flySolar('sun', this.overviewDistance(), this.overviewDirection(), onDone)
+    else this.flySolar(stop, this.arrivalDistance(stop), this.arrivalDirection(stop), onDone)
   }
 
   private placeInitialCamera(initial: SavedView) {
-    const target = this.bodyPosition(initial.focus)
+    if (isCosmicLevel(initial.stop)) {
+      this.placeInitialCosmic(initial)
+      return
+    }
+    const overview = initial.stop === 'solar-system'
+    const target = this.bodyPosition(this.focus)
     this.controls.target.copy(target)
     this.applyLimits()
     // Resume a saved view only if it is plausible (not inside the body or lost far away).
     const saved = initial.offset && initial.offset.every(Number.isFinite) ? v3(initial.offset) : null
-    if (saved && saved.length() >= this.controls.minDistance && saved.length() <= this.arrivalDistance(initial.focus) * 400) {
+    const maxSaved = overview ? LEAVE_SOLAR_KM * 0.9 : this.arrivalDistance(this.focus) * 400
+    if (saved && saved.length() >= this.controls.minDistance && saved.length() <= maxSaved) {
       this.camera.position.copy(target).add(saved)
       this.camera.lookAt(target)
       this.controls.update()
       return
     }
-    const direction = this.arrivalDirection(initial.focus)
-    const distance = this.arrivalDistance(initial.focus)
+    const direction = overview ? this.overviewDirection() : this.arrivalDirection(this.focus)
+    const distance = overview ? this.overviewDistance() : this.arrivalDistance(this.focus)
     // A short approach on first arrival, unless the visitor prefers reduced motion.
-    const start = this.options.reducedMotion ? distance : distance * 4
+    const start = this.options.reducedMotion ? distance : distance * (overview ? 1.6 : 4)
     this.camera.position.copy(target).addScaledVector(direction, start)
     this.camera.lookAt(target)
     this.controls.update()
-    if (!this.options.reducedMotion) this.startFlight(initial.focus, initial.focus, distance, direction, 2.6)
+    const id = ++this.journeyCount
+    this.beginJourney(id, initial.stop, initial.stop, 1)
+    this.flySolar(this.focus, distance, direction, () => this.journey?.id === id && this.endJourney(), this.options.reducedMotion ? undefined : 2.6)
+  }
+
+  /** Opening directly on a scale beyond the Solar System (a saved view or a #milky-way link). */
+  private placeInitialCosmic(initial: SavedView) {
+    const level = initial.stop as CosmicLevel
+    const cosmic = this.ensureCosmic()
+    // The Solar System camera waits at the overview, ready for the trip back.
+    const sun = this.bodyPosition('sun')
+    this.controls.target.copy(sun)
+    this.camera.position.copy(sun).addScaledVector(this.overviewDirection(), this.overviewDistance())
+    this.camera.lookAt(sun)
+    this.applyLimits()
+    this.controls.update()
+    this.mode = 'cosmic'
+    this.controls.enabled = false
+    cosmic.setActive(true)
+    const saved = initial.cosmic
+    if (saved && saved.target.every(Number.isFinite) && saved.offset.every(Number.isFinite) && Math.hypot(...saved.offset) > 0) {
+      cosmic.restoreView(saved)
+      this.emit(() => this.options.callbacks.onArrive?.(level))
+      return
+    }
+    const offset = this.camera.position.clone().sub(sun)
+    cosmic.enterFromSolar([offset.x, offset.y, offset.z])
+    const id = ++this.journeyCount
+    this.beginJourney(id, level, level, 1)
+    cosmic.flyToLevel(level, () => this.journey?.id === id && this.endJourney())
   }
 
   private applyLimits() {
@@ -699,27 +1054,18 @@ export class ExplorerEngine {
     this.controls.minDistance = info.radiusKm.equatorial * 1.012
   }
 
-  private startFlight(from: Destination, to: Destination, w1: number, dir1: THREE.Vector3, fixedDuration?: number) {
+  private flySolar(to: Destination, w1: number, dir1: THREE.Vector3, onDone?: () => void, fixedDuration?: number) {
+    if (this.flight) this.finishFlight(false)
     const target = this.controls.target
     const u1 = target.distanceTo(this.bodyPosition(to))
     const offset = this.camera.position.clone().sub(target)
     const w0 = Math.max(1, offset.length())
     const path = zoomPath(u1, w0, w1)
     const duration = this.options.reducedMotion ? 0 : fixedDuration ?? flightDuration(path)
-    this.flight = { from, to, path, u1, duration, elapsed: 0, dir0: offset.normalize(), dir1: dir1.clone() }
+    this.flight = { from: this.focus, to, path, u1, duration, elapsed: 0, dir0: offset.normalize(), dir1: dir1.clone(), onDone }
     this.controls.enabled = false
-    if (from !== to) this.options.callbacks.onDepart?.(this.flightState(this.flight))
     if (duration === 0) this.finishFlight()
     this.dirty = true
-  }
-
-  private flightState(flight: Flight): FlightState {
-    return {
-      from: flight.from,
-      to: flight.to,
-      progress: flight.duration > 0 ? Math.min(1, flight.elapsed / flight.duration) : 1,
-      distanceKm: this.bodyPosition(flight.from).distanceTo(this.bodyPosition(flight.to)),
-    }
   }
 
   private updateFlight(dt: number) {
@@ -741,7 +1087,7 @@ export class ExplorerEngine {
     this.camera.lookAt(focusPoint)
   }
 
-  private finishFlight() {
+  private finishFlight(runCallback = true) {
     const flight = this.flight
     if (!flight) return
     this.flight = null
@@ -751,10 +1097,10 @@ export class ExplorerEngine {
     this.controls.target.copy(target)
     this.camera.lookAt(target)
     this.applyLimits()
-    this.controls.enabled = true
+    this.controls.enabled = this.mode === 'solar'
     this.controls.update()
     this.dirty = true
-    this.options.callbacks.onArrive?.(flight.to)
+    if (runCallback) flight.onDone?.()
   }
 
   // ---------------------------------------------------------------- per frame
@@ -768,9 +1114,19 @@ export class ExplorerEngine {
       if (id === 'sun') continue
       const info = BODIES[id]
       const [x, y, z] = bodyBasis(id, jd).map(v3)
-      m.makeBasis(x, y, z).scale(new THREE.Vector3(info.radiusKm.equatorial, info.radiusKm.polar, info.radiusKm.equatorial))
+      const basis = new THREE.Matrix4().makeBasis(x, y, z)
+      m.copy(basis).scale(new THREE.Vector3(info.radiusKm.equatorial, info.radiusKm.polar, info.radiusKm.equatorial))
       body.mesh.matrix.copy(m)
       body.mesh.matrixWorldNeedsUpdate = true
+      if (body.atmosphere && body.atmosphereScale) {
+        const s = body.atmosphereScale
+        body.atmosphere.matrix.copy(basis).scale(new THREE.Vector3(info.radiusKm.equatorial * s, info.radiusKm.polar * s, info.radiusKm.equatorial * s))
+        body.atmosphere.matrixWorldNeedsUpdate = true
+      }
+      if (body.rings) {
+        body.rings.matrix.copy(basis)
+        body.rings.matrixWorldNeedsUpdate = true
+      }
     }
     this.moonOrbitGroup.position.copy(this.bodyPosition('earth'))
     if (Math.abs(jd - this.moonOrbitJd) > 1) this.updateMoonOrbit(jd)
@@ -797,9 +1153,18 @@ export class ExplorerEngine {
     const sun = this.bodyPosition('sun')
     const sunDirection = (id: BodyId) => sun.clone().sub(this.bodyPosition(id)).normalize().transformDirection(view)
     this.earthMaterial.uniforms.sunDirection.value.copy(sunDirection('earth'))
-    for (const id of ['earth', 'mars', 'jupiter'] as const) {
-      const atmosphere = this.bodies.get(id)?.atmosphere
-      if (atmosphere) (atmosphere.material as THREE.ShaderMaterial).uniforms.sunDirection.value.copy(sunDirection(id))
+    for (const [id, body] of this.bodies) {
+      if (body.atmosphere) (body.atmosphere.material as THREE.ShaderMaterial).uniforms.sunDirection.value.copy(sunDirection(id))
+    }
+    // Saturn and its rings: light, ring plane and centre in view space.
+    const saturn = this.bodies.get('saturn')!
+    const [, pole] = bodyBasis('saturn', julianDateTT(this.simTime)).map(v3)
+    const ringNormal = pole.transformDirection(view)
+    const centre = saturn.group.position.clone().applyMatrix4(view)
+    for (const material of [this.saturnMaterial, this.ringMaterial]) {
+      material.uniforms.sunDirection.value.copy(sunDirection('saturn'))
+      material.uniforms.ringNormal.value.copy(ringNormal)
+      material.uniforms.planetCentre.value.copy(centre)
     }
     const sunDistance = this.camera.position.distanceTo(sun)
     this.sunGlow.scale.setScalar(Math.max(BODIES.sun.radiusKm.mean * 12, sunDistance * 0.055))
@@ -843,7 +1208,9 @@ export class ExplorerEngine {
   }
 
   private updateLabels() {
-    const order: BodyId[] = [this.focus, ...(['sun', 'earth', 'jupiter', 'mars', 'moon'] as BodyId[]).filter((id) => id !== this.focus)]
+    // The focus first, then the Sun, then larger bodies before smaller ones.
+    const bySize = [...DESTINATIONS].filter((id) => id !== 'sun').sort((a, b) => BODIES[b].radiusKm.mean - BODIES[a].radiusKm.mean)
+    const order: BodyId[] = [this.focus, ...(['sun', ...bySize] as BodyId[]).filter((id) => id !== this.focus)]
     const entries: { label: HTMLElement; position: THREE.Vector3; radius: number; focus: boolean; enabled: boolean }[] = order.map((id) => ({
       label: this.bodies.get(id)!.label,
       position: this.bodies.get(id)!.group.position,
@@ -886,6 +1253,7 @@ export class ExplorerEngine {
       if (visible && shown.some((p) => Math.abs(p.x - x) < 70 && Math.abs(p.y - y) < 18)) visible = false
       const offset = Math.min(screenRadius, 60)
       const labelY = y - offset - 8
+      if (labelY < LABEL_TOP_INSET) visible = false
       if (visible && this.obstacles.some((o) => x > o.left && x < o.right && labelY > o.top && labelY < o.bottom)) visible = false
       if (visible) {
         shown.push({ x, y })
@@ -908,10 +1276,27 @@ export class ExplorerEngine {
     if (this.live) this.simTime = Date.now()
     else this.simTime += dt * 1000 * this.rate
 
+    if (this.mode === 'cosmic' && this.cosmic) {
+      const moved = this.cosmic.update(dt)
+      this.checkAutoHandover()
+      if (this.mode !== 'cosmic') return // handed back to the Solar System this frame
+      const busy = moved || this.journey !== null || this.dirty
+      if (!this.onScreen && !this.cosmic.flying) return
+      if (!busy && now - this.lastRender < 120) return
+      if (busy && now - this.lastRender < 100) this.adaptQuality(now - this.lastRender)
+      this.lastRender = now
+      this.dirty = false
+      this.measureObstacles(now)
+      this.cosmic.render(this.renderer)
+      return
+    }
+
     this.updateBodies()
     if (this.flight) this.updateFlight(dt)
     else this.followFocus()
     const moved = !this.flight && this.controls.update(dt)
+    this.checkAutoHandover()
+    if (this.mode !== 'solar') return
 
     // Full frame rate while something moves; otherwise a few frames a second keep the clock,
     // labels and slow rotation current without keeping the GPU busy.
@@ -939,6 +1324,7 @@ export class ExplorerEngine {
     if (shift > 0) this.camera.setViewOffset(this.width + 2 * shift, this.height, 2 * shift, 0, this.width, this.height)
     else this.camera.clearViewOffset()
     this.camera.updateProjectionMatrix()
+    this.cosmic?.resize(this.width, this.height, this.viewShift)
     if (this.stars) (this.stars.material as THREE.ShaderMaterial).uniforms.pixelRatio.value = this.renderer.getPixelRatio()
     this.dirty = true
   }
@@ -952,17 +1338,22 @@ export class ExplorerEngine {
   private onPointerUp = (event: PointerEvent) => {
     const down = this.pointerDown
     this.pointerDown = null
-    if (!down || this.flight) return
+    if (!down) return
     if (Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6 || performance.now() - down.t > 500) return
-    const hit = this.pick(event.clientX, event.clientY)
-    if (hit && hit !== this.focus) this.travelTo(hit)
+    const rect = this.renderer.domElement.getBoundingClientRect()
+    if (this.mode === 'cosmic') {
+      if (!this.cosmic || this.cosmic.flying) return
+      const hit = this.cosmic.pick(event.clientX - rect.left, event.clientY - rect.top)
+      if (hit) this.select(hit)
+      return
+    }
+    if (this.flight) return
+    const hit = this.pick(event.clientX - rect.left, event.clientY - rect.top)
+    if (hit && hit !== this.focus) this.go(hit)
   }
 
   /** The destination under a screen point: the body itself, or within a few pixels of a small one. */
-  private pick(clientX: number, clientY: number): Destination | null {
-    const rect = this.renderer.domElement.getBoundingClientRect()
-    const x = clientX - rect.left
-    const y = clientY - rect.top
+  private pick(x: number, y: number): Destination | null {
     const tanHalf = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))
     let best: { id: Destination; distance: number } | null = null
     for (const id of DESTINATIONS) {

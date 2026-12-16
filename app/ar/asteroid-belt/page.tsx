@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/asteroid-belt')
 
 export default function AsteroidBeltPage() {
   return (
     <PageTemplate
-      title="Asteroid Belt"
-      subtitle="Between Mars and Jupiter"
+      title="حزام الكويكبات"
+      subtitle="بين المريخ والمشتري"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Asteroid Belt"
+      heroImageAlt="حزام الكويكبات"
       didYouKnow={[
-        "The asteroid belt is mostly empty space!",
-        "Asteroids are typically millions of kilometers apart!",
-        "The total mass of the asteroid belt is less than Earth's Moon!",
-        "Jupiter's gravity prevented the asteroid belt from forming a planet!",
+        "حزام الكويكبات في معظمه فضاء فارغ!",
+        "تفصل بين الكويكبات عادةً ملايين الكيلومترات!",
+        "الكتلة الكلية لحزام الكويكبات أقل من كتلة قمر الأرض!",
+        "جاذبية المشتري منعت حزام الكويكبات من تكوين كوكب!",
       ]}
       sections={[
         {
-          title: "What is the Asteroid Belt?",
-          content: "The asteroid belt is a region of space between the orbits of Mars and Jupiter, populated by millions of rocky objects called asteroids. Despite popular depictions showing a dense field of rocks, the belt is mostly empty space with asteroids typically millions of kilometers apart. The largest asteroid, Ceres, is also classified as a dwarf planet and contains about a third of the belt's total mass.",
+          title: "ما هو حزام الكويكبات؟",
+          content: "حزام الكويكبات منطقة من الفضاء تقع بين مداري المريخ والمشتري. فيها ملايين الأجرام الصخرية التي تسمى الكويكبات. تصوره الرسوم عادةً حقلًا مزدحمًا بالصخور، لكنه في الحقيقة فضاء فارغ في معظمه، وتفصل بين كويكباته عادةً ملايين الكيلومترات. أكبر كويكب فيه هو سيريس، وهو أيضًا كوكب قزم، ويحوي نحو ثلث كتلة الحزام.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Asteroid Belt"
+          imageAlt: "حزام الكويكبات"
         },
         {
-          title: "Formation",
-          content: "The asteroid belt formed from the early Solar System's protoplanetary disk. Jupiter's massive gravity prevented the material in this region from coalescing into a planet. Instead, the material remained as small bodies. Over billions of years, collisions have broken larger asteroids into smaller pieces, creating the diverse population we see today.",
+          title: "التكوّن",
+          content: "تكوّن حزام الكويكبات من القرص الكوكبي الأولي الذي نشأ منه النظام الشمسي. منعت جاذبية المشتري الضخمة مادة هذه المنطقة من التجمع في كوكب، فبقيت أجرامًا صغيرة. وعلى مدى مليارات السنين، حطمت التصادمات الكويكبات الكبيرة إلى قطع أصغر، فنشأت المجموعة المتنوعة التي نراها اليوم.",
         },
         {
-          title: "Composition",
-          content: "Asteroids in the belt are primarily composed of rock and metal. They're classified into different types based on their composition: C-type (carbonaceous, most common), S-type (silicaceous), and M-type (metallic). These different types formed at different distances from the Sun and provide clues about the early Solar System's composition.",
+          title: "التركيب",
+          content: "تتألف كويكبات الحزام في الغالب من الصخور والمعادن. وتصنف إلى أنواع بحسب تركيبها: النوع C (الكربوني، وهو الأكثر شيوعًا)، والنوع S (السيليكاتي)، والنوع M (المعدني). تكونت هذه الأنواع على مسافات مختلفة من الشمس، وتعطينا أدلة عن تركيب النظام الشمسي في بداياته.",
         }
       ]}
       facts={[
-        { fact: "The asteroid belt is 2-4 AU wide", icon: "📏" },
-        { fact: "Ceres is the largest object in the belt", icon: "🪨" },
-        { fact: "Asteroids are remnants from planet formation", icon: "⏰" },
-        { fact: "Spacecraft have successfully navigated through the belt", icon: "🚀" },
+        { fact: "عرض حزام الكويكبات من 2 إلى 4 وحدات فلكية", icon: "📏" },
+        { fact: "سيريس أكبر جرم في الحزام", icon: "🪨" },
+        { fact: "الكويكبات بقايا من تكوّن الكواكب", icon: "⏰" },
+        { fact: "عبرت مركبات فضائية الحزام بنجاح", icon: "🚀" },
       ]}
       relatedLinks={[
-        { name: "Asteroids", href: "/ar/asteroids" },
-        { name: "Solar System", href: "/ar/solar-system" },
-        { name: "Jupiter", href: "/ar/jupiter" }
+        { name: "الكويكبات", href: "/ar/asteroids" },
+        { name: "النظام الشمسي", href: "/ar/solar-system" },
+        { name: "المشتري", href: "/ar/jupiter" }
       ]}
     />
   )

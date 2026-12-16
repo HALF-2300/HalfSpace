@@ -1,23 +1,9 @@
 import { Suspense } from 'react';
 import { Metadata } from 'next';
 import CoreClient from './CoreClient';
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata: Metadata = {
-  title: 'العقل الكوني | Cosmic Mind',
-  description: 'نظام المعرفة الكونية المترابط - استكشف، تعلم، وابنِ رحلتك الشخصية عبر الكون',
-};
-
-/**
- * صفحة العقل الكوني - /space/core
- * نظام فهم وترابط ورحلة شخصية داخل الموقع
- */
-export default function CosmicCorePage() {
-  return (
-    <Suspense fallback={<CoreLoadingFallback />}>
-      <CoreClient />
-    </Suspense>
-  );
-}
+export const metadata = pageMetadata('/space/core')
 
 /**
  * Fallback أثناء التحميل

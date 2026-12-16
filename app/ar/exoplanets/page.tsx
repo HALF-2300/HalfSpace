@@ -1,11 +1,9 @@
 import React from 'react'
 import SimplePageLayout from '@/components/SimplePageLayout'
 import exoplanetsData from '@/data/exoplanets.json'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'الكواكب الخارجية: عوالم وراء نظامنا الشمسي | بوابة الفضاء',
-  description: 'اكتشف آلاف الكواكب الخارجية حول نجوم بعيدة، منها عوالم قد تكون قابلة للحياة.',
-}
+export const metadata = pageMetadata('/ar/exoplanets')
 
 export default function ExoplanetsPageAr() {
   return (

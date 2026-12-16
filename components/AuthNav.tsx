@@ -29,24 +29,8 @@ export default function AuthNav() {
   const signUpHref = base ? `${base}/sign-up` : '/sign-up'
   const profileHref = base ? `${base}/profile` : '/profile'
 
-  if (!hasClerk) {
-    return (
-      <div className="flex items-center gap-2">
-        <Link
-          href={signInHref}
-          className="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-purple-500/20"
-        >
-          {labels.signIn}
-        </Link>
-        <Link
-          href={signUpHref}
-          className="px-3 py-2 rounded-lg text-sm font-medium bg-purple-500/30 text-white hover:bg-purple-500/50"
-        >
-          {labels.signUp}
-        </Link>
-      </div>
-    )
-  }
+  // Without accounts configured, sign-in links would only lead to a dead end.
+  if (!hasClerk) return null
 
   return (
     <>

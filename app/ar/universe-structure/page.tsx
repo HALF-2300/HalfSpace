@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/universe-structure')
 
 export default function UniverseStructurePage() {
   return (
     <PageTemplate
-      title="Universe Structure"
-      subtitle="The Cosmic Web"
+      title="بنية الكون"
+      subtitle="الشبكة الكونية"
       heroImage="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920"
-      heroImageAlt="Universe Structure"
+      heroImageAlt="بنية الكون"
       didYouKnow={[
-        "The universe has a web-like structure called the cosmic web!",
-        "Galaxies form clusters, which form superclusters!",
-        "The largest structures are hundreds of millions of light-years across!",
-        "Vast cosmic voids separate the filaments of the cosmic web!",
+        "للكون بنية تشبه الشبكة تُسمى الشبكة الكونية!",
+        "تتجمع المجرات في عناقيد، وتتجمع العناقيد في عناقيد عملاقة!",
+        "يتجاوز عرض أكبر البنى مليار سنة ضوئية!",
+        "فراغات كونية هائلة تفصل بين خيوط الشبكة الكونية!",
       ]}
       sections={[
         {
-          title: "The Cosmic Web",
-          content: "The universe has a hierarchical structure that forms a cosmic web. At the smallest scale are stars, which form galaxies. Galaxies group into clusters, clusters into superclusters, and superclusters form filaments that span hundreds of millions of light-years. Between these filaments are vast cosmic voids, regions nearly empty of matter. This structure formed from tiny density fluctuations in the early universe.",
+          title: "الشبكة الكونية",
+          content: "للكون بنية هرمية تشكّل الشبكة الكونية. في أصغر المقاييس توجد النجوم، وهي تكوّن المجرات. وتتجمع المجرات في عناقيد، والعناقيد في عناقيد عملاقة، وتشكّل العناقيد العملاقة خيوطًا تمتد مئات ملايين السنين الضوئية. وبين هذه الخيوط فراغات كونية هائلة، تكاد تخلو من المادة. وقد تكوّنت هذه البنية من تقلبات صغيرة في الكثافة في الكون المبكر.",
           image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800",
-          imageAlt: "Cosmic Web"
+          imageAlt: "الشبكة الكونية"
         },
         {
-          title: "Formation",
-          content: "The cosmic web structure formed from quantum fluctuations in the early universe, amplified by gravity over billions of years. Dark matter played a crucial role, providing the gravitational scaffolding around which normal matter collected. As the universe expanded, gravity pulled matter into dense regions (filaments and clusters) while leaving voids nearly empty.",
+          title: "التكوّن",
+          content: "تكوّنت بنية الشبكة الكونية من تقلبات كمومية في الكون المبكر، ضخّمتها الجاذبية على مدى مليارات السنين. وأدت المادة المظلمة دورًا حاسمًا، إذ وفّرت هيكلًا من الجاذبية تجمعت حوله المادة العادية. ومع تمدد الكون، سحبت الجاذبية المادة إلى مناطق كثيفة (الخيوط والعناقيد)، وتركت الفراغات شبه خالية.",
         },
         {
-          title: "Scale",
-          content: "The cosmic web spans the observable universe. Filaments can be hundreds of millions of light-years long, while voids can be hundreds of millions of light-years across. The largest known structure, the Hercules-Corona Borealis Great Wall, is about 10 billion light-years across. Understanding this structure helps us understand the universe's evolution and composition.",
+          title: "المقياس",
+          content: "تمتد الشبكة الكونية عبر الكون المرصود كله. وقد يبلغ طول الخيوط مئات ملايين السنين الضوئية، ويبلغ عرض الفراغات مئات ملايين السنين الضوئية. وأكبر بنية أُعلن عنها هي «جدار هرقل والإكليل الشمالي العظيم»، وعرضها المفترض نحو 10 مليارات سنة ضوئية، لكن الفلكيين يختلفون على وجودها فعلًا. وفهم هذه البنية يساعدنا على فهم تطور الكون وتركيبه.",
         }
       ]}
       facts={[
-        { fact: "The cosmic web is the largest known structure", icon: "🌌" },
-        { fact: "Voids are nearly empty of matter", icon: "🕳️" },
-        { fact: "Filaments contain most of the universe's galaxies", icon: "⭐" },
-        { fact: "Dark matter shapes the cosmic web", icon: "🌑" },
+        { fact: "تمتد الشبكة الكونية عبر الكون المرصود كله", icon: "🌌" },
+        { fact: "الفراغات شبه خالية من المادة", icon: "🕳️" },
+        { fact: "تحوي الخيوط معظم مجرات الكون", icon: "⭐" },
+        { fact: "المادة المظلمة ترسم شكل الشبكة الكونية", icon: "🌑" },
       ]}
       relatedLinks={[
-        { name: "Galaxies", href: "/ar/galaxies" },
-        { name: "Cosmology", href: "/ar/cosmology" },
-        { name: "Dark Matter", href: "/ar/dark-matter" }
+        { name: "المجرات", href: "/ar/galaxies" },
+        { name: "علم الكون", href: "/ar/cosmology" },
+        { name: "المادة المظلمة", href: "/ar/dark-matter" }
       ]}
     />
   )

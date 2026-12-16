@@ -3,7 +3,8 @@
 import { useAudio } from '@/lib/audioContext'
 import { useState, useEffect } from 'react'
 
-export default function AmbientAudio() {
+/** `compact`: an icon-only button, for the navigation bar. */
+export default function AmbientAudio({ compact = false }: { compact?: boolean }) {
   const { isPlaying, isLoading, toggle } = useAudio()
   const [showLoading, setShowLoading] = useState(false)
 
@@ -19,6 +20,27 @@ export default function AmbientAudio() {
       setShowLoading(false)
     }
   }, [isLoading])
+
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        disabled={showLoading}
+        aria-pressed={isPlaying}
+        aria-label={isPlaying ? 'Turn ambient space sound off' : 'Turn ambient space sound on'}
+        title={isPlaying ? 'Ambient sound: on' : 'Ambient sound: off'}
+        className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
+          isPlaying ? 'border-emerald-400/50 bg-emerald-500/10 text-emerald-300' : 'border-white/10 text-gray-300 hover:border-purple-400/40 hover:text-white'
+        }`}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4z" />
+          {isPlaying ? <path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" /> : <path d="M17 9l4 6M21 9l-4 6" />}
+        </svg>
+      </button>
+    )
+  }
 
   return (
     <button

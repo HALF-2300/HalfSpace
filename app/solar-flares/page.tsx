@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/solar-flares')
 
 export default function SolarFlaresPage() {
   return (
@@ -10,7 +13,7 @@ export default function SolarFlaresPage() {
       didYouKnow={[
         "Solar flares can release energy equivalent to millions of nuclear bombs!",
         "The largest solar flare ever recorded was in 2003!",
-        "Solar flares can disrupt satellites and power grids!",
+        "Solar flares can black out radio signals within minutes!",
         "Solar flares travel at the speed of light!",
       ]}
       sections={[
@@ -26,13 +29,13 @@ export default function SolarFlaresPage() {
         },
         {
           title: "Effects on Earth",
-          content: "When solar flares reach Earth, they can cause various effects: beautiful auroras, disruption of radio communications, damage to satellites, and potential power grid failures. The radiation from flares can pose risks to astronauts and aircraft passengers. The most severe solar flare in recorded history, the Carrington Event of 1859, caused telegraph systems to fail worldwide.",
+          content: "The light of a flare reaches Earth in about eight minutes and can disturb radio communications and navigation on the sunlit side. Its radiation can also be a risk to astronauts. Strong flares often come with a coronal mass ejection, a cloud of plasma that takes one to three days to arrive. It is these clouds that cause bright auroras and can disturb satellites and power grids. In the strongest storm on record, the Carrington Event of 1859, telegraph systems failed in many countries.",
         }
       ]}
       facts={[
         { fact: "Solar flares occur more frequently during solar maximum", icon: "📈" },
         { fact: "Flares can reach Earth in 8 minutes", icon: "⚡" },
-        { fact: "The Carrington Event was the largest known flare", icon: "💥" },
+        { fact: "The Carrington Event of 1859 was the strongest solar storm on record", icon: "💥" },
         { fact: "Flares are associated with sunspots", icon: "☀️" },
       ]}
       relatedLinks={[

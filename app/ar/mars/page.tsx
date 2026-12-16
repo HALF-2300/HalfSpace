@@ -1,4 +1,7 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/mars')
 
 export default function MarsPage() {
   return (

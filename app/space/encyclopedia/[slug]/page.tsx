@@ -1,4 +1,7 @@
+import { pageMetadata } from "@/utils/pageMetadata";
 import ClientPage from "./ClientPage";
+
+export const generateMetadata = ({ params }: { params: { slug: string } }) => pageMetadata(`/space/encyclopedia/${params.slug}`);
 
 export const dynamicParams = false;
 

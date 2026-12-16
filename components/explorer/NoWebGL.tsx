@@ -1,4 +1,4 @@
-import { BODIES, JOURNEY } from '@/lib/explorer/catalog'
+import { BODIES, SOLAR_DESTINATIONS } from '@/lib/explorer/catalog'
 
 /** Shown when the browser cannot run WebGL: the same destinations and facts, without 3D. */
 export default function NoWebGL() {
@@ -10,7 +10,7 @@ export default function NoWebGL() {
         their measured properties instead.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {JOURNEY.map((id) => {
+        {SOLAR_DESTINATIONS.map((id) => {
           const info = BODIES[id]
           return (
             <section key={id} className="glass rounded-2xl border border-purple-500/30 p-5">

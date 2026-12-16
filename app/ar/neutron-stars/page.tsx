@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/neutron-stars')
 
 export default function NeutronStarsPage() {
   return (
     <PageTemplate
-      title="Neutron Stars"
-      subtitle="Cosmic Densities"
+      title="النجوم النيوترونية"
+      subtitle="كثافات كونية"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Neutron Stars"
+      heroImageAlt="النجوم النيوترونية"
       didYouKnow={[
-        "A teaspoon of neutron star material would weigh 6 billion tons on Earth!",
-        "Neutron stars are only 20-30 km across but more massive than the Sun!",
-        "Neutron stars can rotate 700 times per second!",
-        "Neutron stars have magnetic fields a trillion times stronger than Earth's!",
+        "ملعقة صغيرة من مادة نجم نيوتروني تزن 6 مليارات طن على الأرض!",
+        "عرض النجم النيوتروني 20 إلى 30 كم فقط، لكن كتلته أكبر من كتلة الشمس!",
+        "قد يدور النجم النيوتروني 700 دورة في الثانية!",
+        "مجال النجم النيوتروني المغناطيسي أقوى من مجال الأرض بتريليون مرة!",
       ]}
       sections={[
         {
-          title: "What Are Neutron Stars?",
-          content: "Neutron stars are the collapsed cores of massive stars that exploded as supernovae. They're incredibly dense - a neutron star the size of a city has more mass than the Sun. The gravity is so intense that atoms are crushed, with electrons forced into atomic nuclei to form neutrons. This is why they're called neutron stars. They're among the densest objects in the universe, second only to black holes.",
+          title: "ما هي النجوم النيوترونية؟",
+          content: "النجوم النيوترونية هي أنوية منهارة لنجوم ضخمة انفجرت كمستعرات عظمى. كثافتها هائلة. فنجم نيوتروني بحجم مدينة كتلته أكبر من كتلة الشمس. وجاذبيته شديدة إلى درجة أنها تسحق الذرات، فتُدفع الإلكترونات إلى داخل الأنوية وتتكون النيوترونات. ولهذا سُميت نجوماً نيوترونية. وهي من أكثف الأجرام في الكون، ولا يفوقها كثافة إلا الثقوب السوداء.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Neutron Star"
+          imageAlt: "نجم نيوتروني"
         },
         {
-          title: "Formation",
-          content: "Neutron stars form when stars between 8 and 20 solar masses exhaust their nuclear fuel. The core collapses under gravity, crushing atoms together. The collapse is halted when the core becomes so dense that neutrons resist further compression. The outer layers are blown away in a supernova explosion, leaving behind the neutron star core.",
+          title: "التكوّن",
+          content: "يتكوّن النجم النيوتروني حين ينفد الوقود النووي لنجم كتلته بين 8 و20 كتلة شمسية. ينهار النواة بفعل الجاذبية، فتُسحق الذرات بعضها فوق بعض. ويتوقف الانهيار حين تصبح النواة كثيفة جداً فتقاوم النيوترونات مزيداً من الانضغاط. أما الطبقات الخارجية فتتطاير في انفجار مستعر أعظم، ويبقى نواة النجم النيوتروني.",
         },
         {
-          title: "Extreme Properties",
-          content: "Neutron stars have extreme properties. They can rotate hundreds of times per second, have magnetic fields a trillion times stronger than Earth's, and have surface temperatures of millions of degrees. Some neutron stars emit beams of radiation as they rotate, becoming pulsars. The intense gravity causes time to slow down near their surfaces, a prediction of Einstein's general relativity.",
+          title: "خصائص متطرفة",
+          content: "للنجوم النيوترونية خصائص متطرفة. يمكنها أن تدور مئات المرات في الثانية، ومجالها المغناطيسي أقوى من مجال الأرض بتريليون مرة، وتبلغ حرارة سطحها ملايين الدرجات. وبعضها يطلق حزم إشعاع أثناء دورانه فيصبح نجماً نابضاً. وتبطئ جاذبيتها الشديدة الزمن قرب سطحها، وهذا ما تنبأت به النسبية العامة لأينشتاين.",
         }
       ]}
       facts={[
-        { fact: "Neutron stars are only 20-30 km in diameter", icon: "📏" },
-        { fact: "A neutron star's surface gravity is 100 billion times Earth's", icon: "🌍" },
-        { fact: "Neutron stars can have mountains only millimeters high", icon: "⛰️" },
-        { fact: "Some neutron stars are pulsars", icon: "💫" },
+        { fact: "قطر النجم النيوتروني 20 إلى 30 كم فقط", icon: "📏" },
+        { fact: "جاذبية سطح النجم النيوتروني أكبر من جاذبية الأرض بـ100 مليار مرة", icon: "🌍" },
+        { fact: "قد تكون على النجم النيوتروني جبال ارتفاعها بضعة مليمترات فقط", icon: "⛰️" },
+        { fact: "بعض النجوم النيوترونية نجوم نابضة", icon: "💫" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "Supernovae", href: "/ar/supernovae" },
-        { name: "Pulsars", href: "/ar/pulsars" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "المستعرات العظمى", href: "/ar/supernovae" },
+        { name: "النجوم النابضة", href: "/ar/pulsars" }
       ]}
     />
   )

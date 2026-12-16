@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/interstellar-medium')
 
 export default function InterstellarMediumPage() {
   return (
     <PageTemplate
-      title="Interstellar Medium"
-      subtitle="The Space Between Stars"
+      title="الوسط بين النجمي"
+      subtitle="الفضاء بين النجوم"
       heroImage="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920"
-      heroImageAlt="Interstellar Medium"
+      heroImageAlt="الوسط بين النجمي"
       didYouKnow={[
-        "The space between stars is not empty - it's filled with gas and dust!",
-        "The interstellar medium is where new stars are born!",
-        "The interstellar medium contains 99% of the visible matter in galaxies!",
-        "Voyager spacecraft have entered the interstellar medium!",
+        "الفضاء بين النجوم ليس فارغاً، بل مليء بالغاز والغبار!",
+        "في الوسط بين النجمي تولد النجوم الجديدة!",
+        "تولد النجوم الجديدة من الغاز الرقيق المنتشر بين النجوم القديمة!",
+        "مركبتا فويجر دخلتا الوسط بين النجمي!",
       ]}
       sections={[
         {
-          title: "What is the Interstellar Medium?",
-          content: "The interstellar medium (ISM) is the matter and radiation that exists in the space between stars within a galaxy. It's composed of gas (mostly hydrogen and helium), dust, cosmic rays, and magnetic fields. Despite appearing empty, the ISM contains about 99% of the visible matter in galaxies. It's the material from which new stars form and where old stars return their material.",
+          title: "ما هو الوسط بين النجمي؟",
+          content: "الوسط بين النجمي (ISM) هو المادة والإشعاع الموجودان في الفضاء بين النجوم داخل المجرة. يتكون من غاز، ومعظمه هيدروجين وهيليوم، ومن غبار وأشعة كونية ومجالات مغناطيسية. ومع أنه يبدو فارغًا، فإنه يحتوي على نحو عُشر المادة العادية في قرص درب التبانة. ومنه تتشكل النجوم الجديدة، وإليه تعيد النجوم القديمة مادتها.",
           image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800",
-          imageAlt: "Interstellar Medium"
+          imageAlt: "الوسط بين النجمي"
         },
         {
-          title: "Composition",
-          content: "The ISM is about 99% gas and 1% dust by mass. The gas is mostly hydrogen (about 70%) and helium (about 28%), with trace amounts of heavier elements. The dust consists of tiny solid particles, including silicates, carbon, and ice. These particles are crucial for star formation as they help cool the gas, allowing it to collapse into stars.",
+          title: "التركيب",
+          content: "يتكون الوسط بين النجمي من نحو 99% غاز و1% غبار من حيث الكتلة. ومعظم الغاز هيدروجين بنسبة 70% تقريباً وهيليوم بنسبة 28% تقريباً، مع كميات ضئيلة من عناصر أثقل. أما الغبار فجسيمات صلبة صغيرة، منها السيليكات والكربون والجليد. وهذه الجسيمات مهمة لولادة النجوم، لأنها تساعد على تبريد الغاز فينهار على نفسه ويكوّن نجوماً.",
         },
         {
-          title: "Star Formation",
-          content: "The ISM is where stars are born. When regions of the ISM become dense enough, gravity causes them to collapse, forming new stars. After stars die, they return material to the ISM through stellar winds, planetary nebulae, and supernovae. This creates a cycle of star birth and death, enriching the ISM with heavy elements over time.",
+          title: "ولادة النجوم",
+          content: "في الوسط بين النجمي تولد النجوم. حين تصبح مناطق منه كثيفة بما يكفي، تجعلها الجاذبية تنهار فتتكون نجوم جديدة. وبعد موت النجوم تعيد مادتها إلى الوسط بين النجمي عبر الرياح النجمية والسدم الكوكبية والمستعرات العظمى. وهكذا تتكرر دورة ولادة النجوم وموتها، ويزداد الوسط غنى بالعناصر الثقيلة مع الزمن.",
         }
       ]}
       facts={[
-        { fact: "The ISM is mostly hydrogen and helium", icon: "⚛️" },
-        { fact: "Dust grains are smaller than a micron", icon: "🌫️" },
-        { fact: "The ISM has different phases: cold, warm, and hot", icon: "🌡️" },
-        { fact: "Voyager 1 entered the ISM in 2012", icon: "🚀" },
+        { fact: "الوسط بين النجمي معظمه هيدروجين وهيليوم", icon: "⚛️" },
+        { fact: "حبيبات الغبار أصغر من ميكرون", icon: "🌫️" },
+        { fact: "للوسط بين النجمي أطوار مختلفة: بارد ودافئ وحار", icon: "🌡️" },
+        { fact: "دخلت فويجر 1 الوسط بين النجمي عام 2012", icon: "🚀" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "Nebulae", href: "/ar/nebulae" },
-        { name: "Galaxies", href: "/ar/galaxies" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "السدم", href: "/ar/nebulae" },
+        { name: "المجرات", href: "/ar/galaxies" }
       ]}
     />
   )

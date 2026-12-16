@@ -1,11 +1,9 @@
 import React from 'react'
 import Link from 'next/link'
 import SimplePageLayout from '@/components/SimplePageLayout'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'استكشف الفضاء: دليل المعلومات الشامل | بوابة الفضاء',
-  description: 'دليل شامل لكل ما يتعلق بالفضاء — الاكتشافات، النجوم البعيدة، البحث عن الحياة، الظواهر الكونية، والمزيد.',
-}
+export const metadata = pageMetadata('/ar/explore')
 
 // All Arabic routes live under /ar; keep navigation in Arabic
 const ar = (path: string) => path.startsWith('/ar') ? path : `/ar${path === '/' ? '' : path}`

@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/interstellar-medium')
 
 export default function InterstellarMediumPage() {
   return (
@@ -10,13 +13,13 @@ export default function InterstellarMediumPage() {
       didYouKnow={[
         "The space between stars is not empty - it's filled with gas and dust!",
         "The interstellar medium is where new stars are born!",
-        "The interstellar medium contains 99% of the visible matter in galaxies!",
+        "New stars are born from the thin gas between the old ones!",
         "Voyager spacecraft have entered the interstellar medium!",
       ]}
       sections={[
         {
           title: "What is the Interstellar Medium?",
-          content: "The interstellar medium (ISM) is the matter and radiation that exists in the space between stars within a galaxy. It's composed of gas (mostly hydrogen and helium), dust, cosmic rays, and magnetic fields. Despite appearing empty, the ISM contains about 99% of the visible matter in galaxies. It's the material from which new stars form and where old stars return their material.",
+          content: "The interstellar medium (ISM) is the matter and radiation that exists in the space between stars within a galaxy. It's composed of gas (mostly hydrogen and helium), dust, cosmic rays, and magnetic fields. Despite appearing empty, the ISM holds roughly a tenth of the ordinary matter in the Milky Way's disc. It's the material from which new stars form and where old stars return their material.",
           image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800",
           imageAlt: "Interstellar Medium"
         },

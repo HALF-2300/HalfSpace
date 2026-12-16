@@ -37,8 +37,8 @@ export function StarEvolutionEstimator() {
           <p className="text-xs uppercase tracking-[0.2em] text-purple-300">Star Evolution Estimator</p>
           <h3 className="text-2xl font-semibold text-white">Mass-based lifetime sketch</h3>
           <p className="text-sm text-gray-400 max-w-2xl">
-            كيف يفكر: يستخدم علاقة عمر رئيسي ≈ 10Gyr × M^-2.5، يخصص 10٪ للعملاق الأحمر، ويقرر المصير
-            (قزم أبيض/نيوتروني/ثقب أسود) بناءً على الكتلة.
+            How it works: estimates the main lifetime as about 10 billion years × M^-2.5, adds 10% for the red giant
+            stage, and picks the ending (white dwarf, neutron star or black hole) from the mass.
           </p>
         </div>
         <button

@@ -10,6 +10,11 @@ import { useEffect } from 'react'
 export default function SetLocaleFromPath() {
   const pathname = usePathname()
 
+  // Inside a HalfSpace OS window, a page shows without the site's own menus (see globals.css).
+  useEffect(() => {
+    if (window.self !== window.top) document.documentElement.setAttribute('data-embedded', '')
+  }, [])
+
   useEffect(() => {
     const isAr = pathname?.startsWith('/ar')
     const isEs = pathname?.startsWith('/es')

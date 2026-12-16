@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import styles from './Onboarding.module.css'
 import { getRandomJump } from '@/lib/jumpEngine'
 
@@ -53,21 +53,28 @@ const STEPS: OnboardingStep[] = [
 
 export default function Onboarding() {
   const router = useRouter()
+  const pathname = usePathname()
+  // The home page introduces the site itself; don't cover it with the full-screen intro.
+  const isHome = pathname === '/' || pathname === '/ar'
   const [show, setShow] = useState(false)
   const [step, setStep] = useState(0)
   const [animating, setAnimating] = useState(false)
   const [demoAction, setDemoAction] = useState<string | null>(null)
 
   useEffect(() => {
-    // Check if onboarding already completed
-    if (typeof window !== 'undefined') {
-      const completed = localStorage.getItem(ONBOARDING_KEY)
-      if (!completed) {
-        // Small delay for page to settle
-        setTimeout(() => setShow(true), 500)
-      }
+    if (isHome) {
+      setShow(false)
+      return
     }
-  }, [])
+    try {
+      if (localStorage.getItem(ONBOARDING_KEY)) return
+    } catch {
+      return // Without storage it would reappear on every page.
+    }
+    // Small delay for page to settle
+    const timer = setTimeout(() => setShow(true), 500)
+    return () => clearTimeout(timer)
+  }, [isHome])
 
   const handleStepAction = useCallback(() => {
     setAnimating(true)

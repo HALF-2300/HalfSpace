@@ -1,7 +1,7 @@
 'use client'
 
-import { useId, useState } from 'react'
-import { BODIES, GALILEAN } from '@/lib/explorer/catalog'
+import { useEffect, useId, useState } from 'react'
+import { BODIES, GALILEAN, PLANETS } from '@/lib/explorer/catalog'
 import { distance, GALILEAN_MOONS, moonPhase } from '@/lib/explorer/ephemeris'
 import type { Destination, EngineSnapshot } from '@/lib/explorer/engine'
 import { formatAu, formatKm, formatLightTime, moonPhaseName } from '@/lib/explorer/format'
@@ -33,7 +33,10 @@ function liveRows(body: Destination, snapshot: EngineSnapshot) {
   const p = snapshot.positions
   const rows: { label: string; value: string; detail?: string }[] = []
   const fromSun = distance(p[body], p.sun)
-  if (body === 'earth') {
+  if (body === 'sun') {
+    const fromEarth = distance(p.earth, p.sun)
+    rows.push({ label: 'Distance from Earth', value: formatKm(fromEarth), detail: `${formatAu(fromEarth)} · sunlight takes ${formatLightTime(fromEarth)}` })
+  } else if (body === 'earth') {
     rows.push({ label: 'Distance from the Sun', value: formatKm(fromSun), detail: `${formatAu(fromSun)} · sunlight takes ${formatLightTime(fromSun)}` })
     const moon = distance(p.moon, p.earth)
     rows.push({ label: 'Distance to the Moon', value: formatKm(moon) })
@@ -54,13 +57,82 @@ function liveRows(body: Destination, snapshot: EngineSnapshot) {
   return rows
 }
 
+/**
+ * The Sun as NASA's Solar Dynamics Observatory saw it this hour, through Helioviewer: the
+ * visible surface (HMI) or the corona at 171 Å (AIA). The request is rounded down to the hour,
+ * and Helioviewer returns the observation closest to that time.
+ */
+function SunToday() {
+  const [layer, setLayer] = useState<'surface' | 'corona'>('surface')
+  const [hour, setHour] = useState<string | null>(null)
+  const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
+  useEffect(() => {
+    const now = new Date()
+    now.setUTCMinutes(0, 0, 0)
+    setHour(now.toISOString().replace('.000', ''))
+  }, [])
+  useEffect(() => setState('loading'), [layer, hour])
+  if (!hour) return null
+  const layers = layer === 'surface' ? '[SDO,HMI,HMI,continuum,1,100]' : '[SDO,AIA,AIA,171,1,100]'
+  const src = `https://api.helioviewer.org/v2/takeScreenshot/?date=${hour}&imageScale=4.8&layers=${encodeURIComponent(layers)}&x0=0&y0=0&width=480&height=480&display=true&watermark=false`
+  return (
+    <figure className="mb-4">
+      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-black">
+        {state !== 'failed' && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={src}
+            src={src}
+            alt={layer === 'surface' ? 'The Sun’s visible surface with any sunspots, from SDO’s HMI instrument' : 'The Sun’s corona in extreme ultraviolet (171 Å), from SDO’s AIA instrument'}
+            className={`h-full w-full object-cover transition-opacity duration-500 ${state === 'ready' ? 'opacity-100' : 'opacity-0'}`}
+            onLoad={() => setState('ready')}
+            onError={() => setState('failed')}
+          />
+        )}
+        {state !== 'ready' && (
+          <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-xs text-gray-400" role="status">
+            {state === 'loading' ? 'Fetching today’s image from NASA’s Solar Dynamics Observatory…' : 'Today’s image could not be loaded. Try again later.'}
+          </p>
+        )}
+      </div>
+      <div className="mt-2 flex gap-1" role="group" aria-label="Solar image">
+        {(['surface', 'corona'] as const).map((id) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setLayer(id)}
+            aria-pressed={layer === id}
+            className={`rounded-lg px-2.5 py-1 text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+              layer === id ? 'bg-amber-500/25 text-amber-100' : 'text-gray-300 hover:bg-white/10'
+            }`}
+          >
+            {id === 'surface' ? 'Visible surface' : 'Corona (171 Å)'}
+          </button>
+        ))}
+      </div>
+      <figcaption className="mt-1 text-xs leading-relaxed text-gray-400">
+        Observed by NASA’s Solar Dynamics Observatory, closest to {hour.replace('T', ' ').replace('Z', ' UTC')}. Image service:{' '}
+        <a href="https://helioviewer.org/" target="_blank" rel="noopener noreferrer" className="text-purple-300 underline-offset-2 hover:underline">
+          Helioviewer
+        </a>
+        .
+      </figcaption>
+    </figure>
+  )
+}
+
+const COMPARE: Partial<Record<Destination, Destination[]>> = {
+  sun: ['sun', 'jupiter', 'earth'],
+  moon: ['earth', 'moon', 'mercury', 'mars'],
+}
+
 export default function InfoPanel({ body, snapshot, imagery, onOpenHalfMap, onViewJupiterMoons, onClose }: Props) {
   const info = BODIES[body]
   const headingId = useId()
   const [showAllFacts, setShowAllFacts] = useState(false)
   const facts = showAllFacts ? info.facts : info.facts.slice(0, 6)
   const diameterRatio = info.radiusKm.equatorial / BODIES.earth.radiusKm.equatorial
-  const altitude = snapshot && snapshot.focus === body && !snapshot.flight ? snapshot.altitudeKm : null
+  const altitude = snapshot && snapshot.mode === 'solar' && snapshot.focus === body && !snapshot.flight ? snapshot.altitudeKm : null
 
   return (
     <section
@@ -89,6 +161,7 @@ export default function InfoPanel({ body, snapshot, imagery, onOpenHalfMap, onVi
       </header>
 
       <div className="overflow-y-auto px-5 pb-5 pt-3 [scrollbar-width:thin]">
+        {body === 'sun' && <SunToday />}
         {body === 'earth' && (
           <button
             type="button"
@@ -148,7 +221,7 @@ export default function InfoPanel({ body, snapshot, imagery, onOpenHalfMap, onVi
         )}
 
         <h3 className="mt-5 text-xs font-semibold uppercase tracking-widest text-gray-400">Size, to scale</h3>
-        <SizeComparison focus={body} />
+        <SizeComparison focus={body} bodies={COMPARE[body] ?? PLANETS} />
         {body !== 'earth' && (
           <p className="text-xs text-gray-400">
             {diameterRatio > 1 ? `${diameterRatio.toFixed(1)}×` : `${diameterRatio.toFixed(2)}×`} Earth’s diameter
@@ -171,7 +244,7 @@ export default function InfoPanel({ body, snapshot, imagery, onOpenHalfMap, onVi
             {showAllFacts ? 'Fewer facts' : `All ${info.facts.length} facts`}
           </button>
         )}
-        <p className="mt-1 text-xs text-gray-500">Source: NASA Planetary Fact Sheet.</p>
+        <p className="mt-1 text-xs text-gray-500">Source: NASA {body === 'sun' ? 'Sun' : 'Planetary'} Fact Sheet.</p>
 
         {info.sections.map((section) => (
           <div key={section.title} className="mt-5">
@@ -182,8 +255,13 @@ export default function InfoPanel({ body, snapshot, imagery, onOpenHalfMap, onVi
 
         {info.imagery && (
           <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-relaxed text-gray-400">
+            {info.imagery.simplified && (
+              <p className="mb-1.5 inline-block rounded-md bg-amber-500/15 px-1.5 py-0.5 font-semibold uppercase tracking-wider text-amber-200">
+                Simplified rendering
+              </p>
+            )}
             <p>
-              <span className="font-semibold text-gray-300">Imagery: </span>
+              <span className="font-semibold text-gray-300">{info.imagery.simplified ? 'Appearance: ' : 'Imagery: '}</span>
               {imagery === 'fallback' ? 'Could not be loaded, so a simplified colour rendering is shown. ' : info.imagery.credit}
             </p>
             {info.imagery.note && imagery !== 'fallback' && <p className="mt-1">{info.imagery.note}</p>}

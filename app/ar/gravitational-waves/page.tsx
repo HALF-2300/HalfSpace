@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/gravitational-waves')
 
 export default function GravitationalWavesPage() {
   return (
     <PageTemplate
-      title="Gravitational Waves"
-      subtitle="Ripples in Spacetime"
+      title="الموجات الثقالية"
+      subtitle="تموجات في نسيج الزمكان"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Gravitational Waves"
+      heroImageAlt="الموجات الثقالية"
       didYouKnow={[
-        "Gravitational waves were predicted by Einstein in 1916!",
-        "Gravitational waves were first detected in 2015!",
-        "Gravitational waves travel at the speed of light!",
-        "Merging black holes create the strongest gravitational waves!",
+        "تنبأ أينشتاين بالموجات الثقالية عام 1916!",
+        "رُصدت الموجات الثقالية لأول مرة عام 2015!",
+        "تنتقل الموجات الثقالية بسرعة الضوء!",
+        "اندماج الثقوب السوداء يولد أقوى الموجات الثقالية!",
       ]}
       sections={[
         {
-          title: "What Are Gravitational Waves?",
-          content: "Gravitational waves are ripples in the fabric of spacetime, caused by accelerating massive objects. They were predicted by Einstein's theory of general relativity in 1916 but weren't directly detected until 2015. Gravitational waves are created by the most violent events in the universe: merging black holes, neutron star collisions, and supernovae. They carry information about their sources across the universe.",
+          title: "ما هي الموجات الثقالية؟",
+          content: "الموجات الثقالية تموجات في نسيج الزمكان، تنتج عن تسارع الأجرام الضخمة. تنبأت بها النظرية النسبية العامة لأينشتاين عام 1916، لكنها لم تُرصد مباشرة إلا عام 2015. وتنشأ من أعنف أحداث الكون: اندماج الثقوب السوداء، وتصادم النجوم النيوترونية، والمستعرات العظمى. وهي تحمل معلومات عن مصادرها عبر الكون.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Gravitational Waves"
+          imageAlt: "الموجات الثقالية"
         },
         {
-          title: "First Detection",
-          content: "Gravitational waves were first directly detected on September 14, 2015, by the LIGO (Laser Interferometer Gravitational-Wave Observatory) detectors. The signal came from two black holes merging 1.3 billion light-years away. This discovery confirmed Einstein's prediction and opened a new window for observing the universe. The detection team won the 2017 Nobel Prize in Physics.",
+          title: "أول رصد",
+          content: "رُصدت الموجات الثقالية مباشرة لأول مرة في 14 سبتمبر 2015 بكاشفات ليغو (LIGO، مرصد الموجات الثقالية بقياس التداخل الليزري). جاءت الإشارة من اندماج ثقبين أسودين على بعد 1.3 مليار سنة ضوئية. أكد هذا الاكتشاف تنبؤ أينشتاين وفتح نافذة جديدة لرصد الكون. ونال فريق الرصد جائزة نوبل في الفيزياء عام 2017.",
         },
         {
-          title: "Detection Methods",
-          content: "Gravitational waves are detected using laser interferometers like LIGO and Virgo. These instruments measure tiny changes in distance (smaller than a proton) caused by passing gravitational waves. Space-based detectors like LISA are planned to detect lower-frequency waves. Gravitational wave astronomy allows us to observe events we can't see with light, like black hole mergers.",
+          title: "طرق الرصد",
+          content: "تُرصد الموجات الثقالية بمقاييس تداخل ليزرية مثل ليغو وفيرغو (Virgo). تقيس هذه الأجهزة تغيرات صغيرة جدًا في المسافة (أصغر من بروتون) تسببها الموجات حين تمر. ويُخطط لكاشفات فضائية مثل ليزا (LISA) لرصد موجات أقل تواترًا. ويتيح علم فلك الموجات الثقالية رصد أحداث لا نراها بالضوء، مثل اندماج الثقوب السوداء.",
         }
       ]}
       facts={[
-        { fact: "Gravitational waves stretch and compress space itself", icon: "🌊" },
-        { fact: "LIGO can detect waves from billions of light-years away", icon: "📡" },
-        { fact: "Merging black holes create the strongest waves", icon: "🕳️" },
-        { fact: "Gravitational waves pass through everything", icon: "🚪" },
+        { fact: "الموجات الثقالية تمدد الفضاء نفسه وتضغطه", icon: "🌊" },
+        { fact: "يستطيع ليغو رصد موجات من مليارات السنين الضوئية", icon: "📡" },
+        { fact: "اندماج الثقوب السوداء يولد أقوى الموجات", icon: "🕳️" },
+        { fact: "الموجات الثقالية تخترق كل شيء", icon: "🚪" },
       ]}
       relatedLinks={[
-        { name: "Black Holes", href: "/ar/black-holes" },
-        { name: "Neutron Stars", href: "/ar/neutron-stars" },
-        { name: "Cosmology", href: "/ar/cosmology" }
+        { name: "الثقوب السوداء", href: "/ar/black-holes" },
+        { name: "النجوم النيوترونية", href: "/ar/neutron-stars" },
+        { name: "علم الكونيات", href: "/ar/cosmology" }
       ]}
     />
   )

@@ -2,40 +2,34 @@
 
 import { getFactOfTheDay } from '@/data/spaceFacts'
 
-const labels: Record<string, string> = {
-  en: 'Fact of the Day',
-  ar: 'حقيقة اليوم',
-  es: 'Dato del día',
-  zh: '今日一图',
+const labels: Record<string, { heading: string; more: string }> = {
+  en: { heading: 'Fact of the day', more: 'More space facts →' },
+  ar: { heading: 'حقيقة اليوم', more: '← المزيد من حقائق الفضاء' },
 }
 
 export default function FactOfDay({ locale = 'en' }: { locale?: string }) {
   const fact = getFactOfTheDay()
-  const title = locale === 'ar' ? fact.title_ar : fact.title_en
-  const body = locale === 'ar' ? fact.body_ar : fact.body_en
-  const heading = labels[locale] || labels.en
+  const isAr = locale === 'ar'
+  const title = isAr ? fact.title_ar : fact.title_en
+  const body = isAr ? fact.body_ar : fact.body_en
+  const t = labels[locale] ?? labels.en
 
   return (
-    <div className="mt-8 relative overflow-hidden rounded-2xl bg-gradient-to-br from-purple-600/20 via-blue-600/20 to-pink-600/20 border border-purple-500/30 p-6">
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer" />
-      <div className="relative">
-        <div className="flex items-start gap-4">
-          <span className="text-3xl animate-pulse-slow">🌌</span>
-          <div className="flex-1">
-            <h3 className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-2">
-              {heading}
-            </h3>
-            <p className="text-white text-base leading-relaxed">
-              <strong className="text-purple-300">{title}</strong>
-              <br />
-              <span className="text-gray-300">{body}</span>
-            </p>
-            <div className="mt-3 text-xs text-gray-400 italic">
-              {fact.category}
-            </div>
-          </div>
-        </div>
+    <section
+      className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-purple-500/25 bg-gradient-to-br from-purple-900/30 via-slate-950/40 to-blue-900/25 p-6"
+      aria-labelledby="fact-of-day"
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="fact-of-day" className="text-xs font-semibold uppercase tracking-[0.2em] text-purple-300">
+          {t.heading}
+        </h2>
+        <span className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-gray-400">{fact.category}</span>
       </div>
-    </div>
+      <p className="mt-4 text-2xl font-semibold leading-snug text-white">{title}</p>
+      <p className="mt-3 text-base leading-relaxed text-gray-300">{body}</p>
+      <a href="/space-facts" className="mt-auto pt-5 text-sm font-semibold text-purple-300 hover:text-purple-200">
+        {t.more}
+      </a>
+    </section>
   )
 }

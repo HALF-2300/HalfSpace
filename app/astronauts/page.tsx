@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/astronauts')
 
 export default function AstronautsPage() {
   return (
@@ -42,7 +45,7 @@ export default function AstronautsPage() {
         { fact: "12 people have walked on the Moon", icon: "🌙" },
         { fact: "Astronauts see 16 sunrises per day on the ISS", icon: "☀️" },
         { fact: "Spacewalks can last up to 8 hours", icon: "🚶" },
-        { fact: "The oldest astronaut was 77 years old", icon: "👴" },
+        { fact: "The oldest person to orbit Earth, John Glenn, was 77", icon: "👴" },
       ]}
       relatedLinks={[
         { name: "Space Stations", href: "/space-stations" },

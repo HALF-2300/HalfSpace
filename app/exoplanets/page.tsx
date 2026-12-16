@@ -1,11 +1,9 @@
 import React from 'react'
 import SimplePageLayout from '@/components/SimplePageLayout'
 import exoplanetsData from '@/data/exoplanets.json'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'Exoplanets: Worlds Beyond Our Solar System | Space Explorer',
-  description: 'Discover thousands of exoplanets orbiting distant stars, including potentially habitable worlds where life might exist.',
-}
+export const metadata = pageMetadata('/exoplanets')
 
 export default function ExoplanetsPage() {
   return (

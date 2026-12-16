@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/wormholes')
 
 export default function WormholesPage() {
   return (
     <PageTemplate
-      title="Wormholes"
-      subtitle="Cosmic Shortcuts"
+      title="الثقوب الدودية"
+      subtitle="اختصارات كونية"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Wormholes"
+      heroImageAlt="الثقوب الدودية"
       didYouKnow={[
-        "Wormholes are theoretical shortcuts through spacetime!",
-        "Wormholes are predicted by Einstein's theory of general relativity!",
-        "No wormholes have been observed in nature!",
-        "Wormholes would allow faster-than-light travel (theoretically)!",
+        "الثقوب الدودية اختصارات نظرية عبر الزمكان!",
+        "تتنبأ بها نظرية النسبية العامة لأينشتاين!",
+        "لم يُرصد أي ثقب دودي في الطبيعة!",
+        "قد تتيح الثقوب الدودية السفر أسرع من الضوء (من الناحية النظرية)!",
       ]}
       sections={[
         {
-          title: "What Are Wormholes?",
-          content: "Wormholes, also called Einstein-Rosen bridges, are theoretical passages through spacetime that could create shortcuts for long journeys across the universe. They're predicted by Einstein's theory of general relativity but have never been observed. A wormhole would connect two distant points in spacetime, potentially allowing travel between them faster than light could travel through normal space.",
+          title: "ما الثقوب الدودية؟",
+          content: "الثقوب الدودية، وتُسمى أيضًا جسور أينشتاين - روزن، ممرات نظرية عبر الزمكان، قد تشكّل اختصارات للرحلات الطويلة عبر الكون. تتنبأ بها نظرية النسبية العامة لأينشتاين، لكنها لم تُرصد قط. يربط الثقب الدودي بين نقطتين متباعدتين في الزمكان، وقد يتيح السفر بينهما أسرع مما يقطعه الضوء في الفضاء العادي.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Wormhole"
+          imageAlt: "ثقب دودي"
         },
         {
-          title: "Theoretical Properties",
-          content: "According to theory, wormholes would have two 'mouths' connected by a 'throat.' They could connect different points in space, different times, or even different universes. However, theoretical calculations suggest that wormholes would be extremely unstable and would collapse instantly unless held open by 'exotic matter' with negative energy density, which may not exist.",
+          title: "الخصائص النظرية",
+          content: "بحسب النظرية، للثقب الدودي «فمان» يصل بينهما «عنق». وقد يربط بين نقاط مختلفة في المكان، أو في الزمان، أو حتى بين أكوان مختلفة. لكن الحسابات النظرية تشير إلى أن الثقوب الدودية شديدة عدم الاستقرار، وستنهار فورًا ما لم تُبقِها مفتوحة «مادة غريبة» ذات كثافة طاقة سالبة، وقد لا توجد هذه المادة أصلًا.",
         },
         {
-          title: "Science Fiction vs Reality",
-          content: "Wormholes are popular in science fiction as a means of faster-than-light travel. While they're mathematically possible according to general relativity, there's no evidence they exist in nature, and they may be impossible to create or stabilize. Even if they exist, they might be microscopic, unstable, or require conditions we can't achieve. They remain one of the most intriguing theoretical concepts in physics.",
+          title: "الخيال العلمي والواقع",
+          content: "الثقوب الدودية مشهورة في الخيال العلمي وسيلةً للسفر أسرع من الضوء. وهي ممكنة رياضيًا بحسب النسبية العامة، لكن لا دليل على وجودها في الطبيعة، وقد يستحيل صنعها أو تثبيتها. وحتى لو وُجدت، فقد تكون مجهرية أو غير مستقرة أو تحتاج إلى ظروف لا نستطيع توفيرها. وتبقى من أكثر المفاهيم النظرية إثارة في الفيزياء.",
         }
       ]}
       facts={[
-        { fact: "Wormholes are purely theoretical", icon: "🧮" },
-        { fact: "Wormholes would require exotic matter to stay open", icon: "⚛️" },
-        { fact: "Wormholes could connect different universes", icon: "🌌" },
-        { fact: "No wormholes have been observed", icon: "🔍" },
+        { fact: "الثقوب الدودية نظرية بحتة", icon: "🧮" },
+        { fact: "تحتاج الثقوب الدودية إلى مادة غريبة لتبقى مفتوحة", icon: "⚛️" },
+        { fact: "قد تربط الثقوب الدودية بين أكوان مختلفة", icon: "🌌" },
+        { fact: "لم يُرصد أي ثقب دودي", icon: "🔍" },
       ]}
       relatedLinks={[
-        { name: "Black Holes", href: "/ar/black-holes" },
-        { name: "Cosmology", href: "/ar/cosmology" },
-        { name: "Dark Matter", href: "/ar/dark-matter" }
+        { name: "الثقوب السوداء", href: "/ar/black-holes" },
+        { name: "علم الكون", href: "/ar/cosmology" },
+        { name: "المادة المظلمة", href: "/ar/dark-matter" }
       ]}
     />
   )

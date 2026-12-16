@@ -22,6 +22,12 @@ export default function CommandBar() {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [showTip, setShowTip] = useState<string | null>(null)
+  // The keyboard hint introduces itself, then gets out of the way.
+  const [hintVisible, setHintVisible] = useState(true)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setHintVisible(false), 8000)
+    return () => window.clearTimeout(timer)
+  }, [])
   const inputRef = useRef<HTMLInputElement>(null)
 
   // Base commands
@@ -189,7 +195,7 @@ export default function CommandBar() {
   return (
     <>
       {/* Hint badge */}
-      <div className={styles.hint}>
+      <div className={`${styles.hint} ${hintVisible ? '' : styles.hintHidden}`} data-site-hint aria-hidden={!hintVisible}>
         <span>Press</span>
         <kbd>/</kbd>
         <span>to search</span>

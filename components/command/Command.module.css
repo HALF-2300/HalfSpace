@@ -42,6 +42,18 @@
   color: #a78bfa;
 }
 
+.hintHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Keyboard hints mean nothing on touch screens. */
+@media (pointer: coarse) {
+  .hint {
+    display: none;
+  }
+}
+
 .hintDivider {
   color: rgba(255, 255, 255, 0.2);
   margin: 0 4px;

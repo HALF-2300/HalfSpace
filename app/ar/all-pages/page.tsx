@@ -1,5 +1,8 @@
 import Link from 'next/link'
 import { getAllPages } from '@/data/sitemap'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/all-pages')
 
 export default function AllPagesPage() {
   const allPages = getAllPages('ar')

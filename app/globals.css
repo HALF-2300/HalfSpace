@@ -720,3 +720,37 @@ html {
   }
 }
 
+
+/* Full-screen experiences (the 3D explorer) set html[data-immersive]; floating widgets step aside. */
+html[data-immersive] [data-site-widgets],
+html[data-immersive] [data-site-hint] {
+  display: none !important;
+}
+
+/* Site pages opened inside a HalfSpace OS window (html[data-embedded]) show only their own content. */
+html[data-embedded] [data-site-chrome],
+html[data-embedded] [data-site-widgets],
+html[data-embedded] [data-site-hint] {
+  display: none;
+}
+
+/* The home page's opening (components/home/Opening.tsx) has the screen to itself. */
+html[data-opening] {
+  overflow: hidden;
+}
+html[data-opening] [data-site-chrome],
+html[data-opening] [data-site-widgets],
+html[data-opening] [data-site-hint] {
+  visibility: hidden;
+}
+
+/* The search hint says its piece, then stops covering the page. The shortcuts keep working. */
+[data-site-hint] {
+  animation: site-hint-leaves 0.6s 7s forwards;
+}
+@keyframes site-hint-leaves {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

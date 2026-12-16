@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/solar-flares')
 
 export default function SolarFlaresPage() {
   return (
     <PageTemplate
-      title="Solar Flares"
-      subtitle="Explosions on the Sun"
+      title="التوهجات الشمسية"
+      subtitle="انفجارات على الشمس"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Solar Flares"
+      heroImageAlt="التوهجات الشمسية"
       didYouKnow={[
-        "Solar flares can release energy equivalent to millions of nuclear bombs!",
-        "The largest solar flare ever recorded was in 2003!",
-        "Solar flares can disrupt satellites and power grids!",
-        "Solar flares travel at the speed of light!",
+        "قد تُطلق التوهجات الشمسية طاقة تعادل ملايين القنابل النووية!",
+        "وقع أكبر توهج شمسي سُجّل في عام 2003!",
+        "قد تقطع التوهجات الشمسية إشارات الراديو خلال دقائق!",
+        "تنتقل التوهجات الشمسية بسرعة الضوء!",
       ]}
       sections={[
         {
-          title: "What Are Solar Flares?",
-          content: "Solar flares are sudden, intense bursts of radiation from the Sun's surface, caused by the release of magnetic energy stored in the Sun's atmosphere. They're the most powerful explosions in our Solar System, releasing energy equivalent to millions of 100-megaton hydrogen bombs. Solar flares can last from minutes to hours and emit radiation across the electromagnetic spectrum, from radio waves to gamma rays.",
+          title: "ما التوهجات الشمسية؟",
+          content: "التوهجات الشمسية انفجارات مفاجئة وشديدة من الإشعاع تحدث قرب سطح الشمس. سببها انطلاق الطاقة المغناطيسية المخزّنة في الغلاف الجوي للشمس. وهي أقوى انفجارات في مجموعتنا الشمسية، إذ تطلق طاقة تعادل ملايين القنابل الهيدروجينية التي تبلغ قوة كل واحدة منها 100 ميغاطن. يستمر التوهج من دقائق إلى ساعات. ويُصدر إشعاعًا في كل أجزاء الطيف الكهرومغناطيسي، من الموجات الراديوية إلى أشعة غاما.",
           image: "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800",
-          imageAlt: "Solar Flare"
+          imageAlt: "توهج شمسي"
         },
         {
-          title: "Classification",
-          content: "Solar flares are classified by their X-ray brightness: C-class (small), M-class (medium), and X-class (large). X-class flares are the most powerful. The largest flare ever recorded was an X28 flare in 2003, though it may have been even stronger as it saturated the detectors. Each class is 10 times more powerful than the previous one.",
+          title: "تصنيف التوهجات",
+          content: "تُصنَّف التوهجات الشمسية بحسب سطوعها في الأشعة السينية: الفئة C (صغيرة) والفئة M (متوسطة) والفئة X (كبيرة). وتُعد توهجات الفئة X الأقوى. وأكبر توهج سُجّل كان من الفئة X28 عام 2003. وربما كان أقوى من ذلك، لأنه أشبع أجهزة الكشف. وكل فئة أقوى من التي قبلها بعشر مرات.",
         },
         {
-          title: "Effects on Earth",
-          content: "When solar flares reach Earth, they can cause various effects: beautiful auroras, disruption of radio communications, damage to satellites, and potential power grid failures. The radiation from flares can pose risks to astronauts and aircraft passengers. The most severe solar flare in recorded history, the Carrington Event of 1859, caused telegraph systems to fail worldwide.",
+          title: "تأثيرها في الأرض",
+          content: "يصل ضوء التوهج إلى الأرض في نحو ثماني دقائق، وقد يربك الاتصالات الراديوية والملاحة في الجانب المضاء من الأرض. وقد يشكّل إشعاعه خطرًا على رواد الفضاء أيضًا. وكثيرًا ما يصاحب التوهجات القوية انبعاث كتلي إكليلي، وهو سحابة من البلازما تصل خلال يوم إلى ثلاثة أيام. وهذه السحب هي التي تسبب الشفق القطبي الساطع، وقد تربك الأقمار الاصطناعية وشبكات الكهرباء. وفي أقوى عاصفة مسجلة، وهي حدث كارينغتون عام 1859، تعطلت أنظمة التلغراف في بلدان كثيرة.",
         }
       ]}
       facts={[
-        { fact: "Solar flares occur more frequently during solar maximum", icon: "📈" },
-        { fact: "Flares can reach Earth in 8 minutes", icon: "⚡" },
-        { fact: "The Carrington Event was the largest known flare", icon: "💥" },
-        { fact: "Flares are associated with sunspots", icon: "☀️" },
+        { fact: "تزداد التوهجات الشمسية عند ذروة النشاط الشمسي", icon: "📈" },
+        { fact: "قد تصل التوهجات إلى الأرض في 8 دقائق", icon: "⚡" },
+        { fact: "كان حدث كارينغتون عام 1859 أقوى عاصفة شمسية مسجلة", icon: "💥" },
+        { fact: "ترتبط التوهجات بالبقع الشمسية", icon: "☀️" },
       ]}
       relatedLinks={[
-        { name: "The Sun", href: "/ar/sun" },
-        { name: "Space Weather", href: "/ar/space-weather" },
-        { name: "Solar Wind", href: "/ar/solar-wind" }
+        { name: "الشمس", href: "/ar/sun" },
+        { name: "طقس الفضاء", href: "/ar/space-weather" },
+        { name: "الرياح الشمسية", href: "/ar/solar-wind" }
       ]}
     />
   )

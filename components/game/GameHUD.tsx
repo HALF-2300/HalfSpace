@@ -365,8 +365,8 @@ export default function GameHUD() {
   
   return (
     <>
-      {/* Mini Stats Bar (always visible) */}
-      <div className="fixed top-4 right-4 z-40">
+      {/* Mini Stats Bar (always visible), bottom-left so it never covers the navigation bar */}
+      <div className="fixed bottom-4 left-4 z-40 hidden md:block">
         <MiniStatsBar stats={stats} onClick={() => setShowPanel(true)} />
       </div>
       

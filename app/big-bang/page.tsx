@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/big-bang')
 
 export default function BigBangPage() {
   return (
@@ -9,7 +12,7 @@ export default function BigBangPage() {
       heroImageAlt="Big Bang"
       didYouKnow={[
         "The Big Bang occurred 13.8 billion years ago!",
-        "The universe was smaller than an atom at the moment of the Big Bang!",
+        "In its first instant, everything we can see today was packed into a space smaller than an atom!",
         "The cosmic microwave background is leftover radiation from the Big Bang!",
         "The universe expanded faster than light in the first fraction of a second!",
       ]}

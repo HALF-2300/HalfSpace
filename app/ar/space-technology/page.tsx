@@ -1,21 +1,24 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/space-technology')
 
 export default function SpaceTechnologyPage() {
   return (
     <PageTemplate
-      title="Space Technology"
-      subtitle="Innovations for Exploration"
+      title="تقنيات الفضاء"
+      subtitle="ابتكارات لاستكشاف الفضاء"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Space Technology"
+      heroImageAlt="تقنيات الفضاء"
       didYouKnow={[
-        "Ion propulsion is 10 times more efficient than chemical rockets!",
-        "3D printing in space could build structures on Mars!",
-        "Solar sails use light pressure for propulsion - no fuel needed!",
-        "Reusable rockets have reduced launch costs by 90%!",
+        "يستخدم الدفع الأيوني الوقود بكفاءة تصل إلى 10 أضعاف كفاءة الصواريخ الكيميائية!",
+        "قد تبني الطباعة ثلاثية الأبعاد في الفضاء منشآت على المريخ!",
+        "تستخدم الأشرعة الشمسية ضغط الضوء للدفع، ولا تحتاج إلى وقود!",
+        "جعلت الصواريخ القابلة لإعادة الاستخدام عمليات الإطلاق أرخص بكثير!",
       ]}
       sections={[
         {
-          title: "Rocket Technology",
+          title: "تقنيات الصواريخ",
           content: (
             <div className="space-y-4">
               <p>Modern rockets use advanced propulsion systems:</p>
@@ -29,24 +32,24 @@ export default function SpaceTechnologyPage() {
           ),
         },
         {
-          title: "In-Situ Resource Utilization",
-          content: "ISRU technology allows future missions to use resources found in space rather than bringing everything from Earth. This includes extracting water from lunar ice, producing oxygen from Martian atmosphere, and using 3D printing to build structures from local materials. ISRU is essential for sustainable space exploration and colonization. It could enable permanent settlements on the Moon and Mars.",
+          title: "استخدام الموارد في موقعها",
+          content: "تتيح تقنية استخدام الموارد في موقعها (ISRU) للمهمات المقبلة الاستفادة من موارد موجودة في الفضاء بدل نقل كل شيء من الأرض. ويشمل ذلك استخراج الماء من جليد القمر، وإنتاج الأكسجين من الغلاف الجوي للمريخ، وبناء منشآت بالطباعة ثلاثية الأبعاد من مواد محلية. وهذه التقنية ضرورية لاستكشاف مستدام للفضاء وللاستيطان فيه. وقد تتيح إقامة مستوطنات دائمة على القمر والمريخ.",
         },
         {
-          title: "Future Technologies",
-          content: "Emerging technologies promise to revolutionize space travel. Solar sails use light pressure for propulsion. Space elevators could provide cheap access to orbit. Fusion rockets could enable fast travel throughout the Solar System. Quantum communication could provide secure, instant communication across vast distances. These technologies may make space travel as routine as air travel is today.",
+          title: "تقنيات المستقبل",
+          content: "تَعِد تقنيات ناشئة بإحداث ثورة في السفر عبر الفضاء. فالأشرعة الشمسية تستخدم ضغط الضوء للدفع. وقد توفّر المصاعد الفضائية وصولًا رخيصًا إلى المدار. وقد تتيح صواريخ الاندماج رحلات سريعة في أرجاء المجموعة الشمسية. وقد توفّر الاتصالات الكمومية اتصالًا آمنًا عبر مسافات شاسعة. وقد تجعل هذه التقنيات السفر في الفضاء أمرًا معتادًا كما هو السفر بالطائرة اليوم.",
         }
       ]}
       facts={[
-        { fact: "Ion engines can run for years", icon: "⚡" },
-        { fact: "3D printing works in microgravity", icon: "🖨️" },
-        { fact: "Solar sails need no fuel", icon: "⛵" },
-        { fact: "Reusable rockets land themselves", icon: "🚀" },
+        { fact: "تعمل المحركات الأيونية سنوات", icon: "⚡" },
+        { fact: "تعمل الطباعة ثلاثية الأبعاد في انعدام الجاذبية الظاهري", icon: "🖨️" },
+        { fact: "الأشرعة الشمسية لا تحتاج إلى وقود", icon: "⛵" },
+        { fact: "الصواريخ القابلة لإعادة الاستخدام تهبط بنفسها", icon: "🚀" },
       ]}
       relatedLinks={[
-        { name: "Missions", href: "/ar/missions" },
-        { name: "Future Missions", href: "/ar/future-missions" },
-        { name: "Space Stations", href: "/ar/space-stations" }
+        { name: "المهمات الفضائية", href: "/ar/missions" },
+        { name: "مهمات المستقبل", href: "/ar/future-missions" },
+        { name: "المحطات الفضائية", href: "/ar/space-stations" }
       ]}
     />
   )

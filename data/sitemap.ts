@@ -16,18 +16,11 @@ export interface PageEntry {
   icon?: string
 }
 
-// Featured items (for navbar) - mark these as featured
+// Featured items: shown directly in the navigation bar; the rest of NAVBAR_SLUGS go under "More".
 const FEATURED_SLUGS = new Set([
-  'space-journey',
-  'solar-system', 
   'planets',
   'stars',
-  'galaxies',
   'black-holes',
-  'nebulae',
-  'missions',
-  'telescopes',
-  'exoplanets',
 ])
 
 // Arabic labels for navbar

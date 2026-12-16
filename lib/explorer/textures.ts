@@ -2,8 +2,8 @@ import * as THREE from 'three'
 
 /**
  * Loads the planetary imagery in public/textures (fetched from NASA by
- * scripts/fetch-planet-textures.mjs) into equirectangular textures. Moon and Mars come as
- * NASA Trek tiles and are stitched here. If imagery cannot be loaded, a plain-coloured
+ * scripts/fetch-planet-textures.mjs) into equirectangular textures. Mercury, the Moon and Mars
+ * come as NASA Trek tiles and are stitched here. If imagery cannot be loaded, a plain-coloured
  * texture stands in and the interface says so.
  */
 
@@ -19,6 +19,7 @@ export const TEXTURES = {
   moon: { kind: 'tiles', template: '/textures/moon/tiles/{row}-{col}.jpg', cols: 8, rows: 4, tileSize: 256 },
   mars: { kind: 'tiles', template: '/textures/mars/tiles/{row}-{col}.jpg', cols: 8, rows: 4, tileSize: 256 },
   jupiter: { kind: 'image', urls: ['/textures/jupiter/cassini-pia07782.jpg'], fillPoles: true },
+  mercury: { kind: 'tiles', template: '/textures/mercury/tiles/{row}-{col}.jpg', cols: 8, rows: 4, tileSize: 256 },
 } satisfies Record<string, TextureSpec>
 
 async function loadImage(url: string, signal: AbortSignal): Promise<ImageBitmap> {
@@ -110,6 +111,89 @@ export async function loadTexture(
       })
   }
   return first
+}
+
+/**
+ * Simplified renderings for planets without a usable global map: in visible light Venus is
+ * wrapped in nearly featureless cloud, and no true-colour cylindrical maps of Saturn, Uranus or
+ * Neptune exist. Each is drawn as latitude bands in its typical colours with faint streaks; the
+ * interface labels these as simplified renderings, not imagery.
+ */
+export const BAND_SPECS: Record<'venus' | 'saturn' | 'uranus' | 'neptune', { stops: [number, string][]; streaks: number }> = {
+  venus: {
+    stops: [[90, '#eadcb4'], [60, '#e4d3a4'], [30, '#dfc994'], [0, '#e3cb96'], [-30, '#ddc58e'], [-60, '#e3d2a2'], [-90, '#e9dbb4']],
+    streaks: 0.025,
+  },
+  saturn: {
+    stops: [
+      [90, '#9c9c8e'], [78, '#a9a48c'], [62, '#c6b28a'], [48, '#d6bf94'], [37, '#c8a877'], [27, '#dfc898'], [16, '#d2ae7a'],
+      [6, '#e9d6a8'], [-4, '#e7d3a3'], [-14, '#d1ad77'], [-24, '#dcc392'], [-35, '#c7a775'], [-50, '#d3bb8d'], [-68, '#b9a785'], [-90, '#a59b87'],
+    ],
+    streaks: 0.05,
+  },
+  uranus: {
+    stops: [[90, '#b6e3e7'], [60, '#a8dce2'], [30, '#9fd6dd'], [0, '#99d1d9'], [-30, '#9bd3db'], [-60, '#a3d9df'], [-90, '#ade0e4']],
+    streaks: 0.012,
+  },
+  neptune: {
+    stops: [
+      [90, '#5b7fd6'], [62, '#6d90e0'], [46, '#4f70cf'], [26, '#3f60c3'], [10, '#4b6ed1'], [0, '#5577d7'], [-10, '#4b6dd1'],
+      [-25, '#3d5dbf'], [-44, '#5c80d8'], [-58, '#7d9be3'], [-74, '#6a89dc'], [-90, '#5b7dd4'],
+    ],
+    streaks: 0.06,
+  },
+}
+
+export type BandedBody = keyof typeof BAND_SPECS
+
+export function bandedTexture(id: BandedBody, anisotropy: number): THREE.Texture {
+  const { stops, streaks } = BAND_SPECS[id]
+  const width = 1024
+  const height = 512
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext('2d')!
+  const colours = stops.map(([lat, hex]) => [lat, new THREE.Color(hex)] as const)
+  const image = ctx.createImageData(width, height)
+  // Deterministic value noise, stretched along longitude like zonal winds.
+  let seed = id.length * 9973
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const gridW = 64
+  const gridH = 256
+  const grid = Float32Array.from({ length: gridW * gridH }, rand)
+  const sample = (x: number, y: number) => {
+    const gx = (x / width) * gridW
+    const gy = (y / height) * gridH
+    const x0 = Math.floor(gx)
+    const y0 = Math.floor(gy)
+    const fx = gx - x0
+    const fy = gy - y0
+    const at = (i: number, j: number) => grid[(((j % gridH) + gridH) % gridH) * gridW + (((i % gridW) + gridW) % gridW)]
+    const top = at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx
+    const bottom = at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx
+    return top * (1 - fy) + bottom * fy
+  }
+  const c = new THREE.Color()
+  for (let y = 0; y < height; y++) {
+    const lat = 90 - (180 * (y + 0.5)) / height
+    let k = 1
+    while (k < colours.length - 1 && colours[k][0] > lat) k++
+    const [lat0, c0] = colours[k - 1]
+    const [lat1, c1] = colours[k]
+    const f = lat0 === lat1 ? 0 : (lat0 - lat) / (lat0 - lat1)
+    c.copy(c0).lerp(c1, f * f * (3 - 2 * f))
+    for (let x = 0; x < width; x++) {
+      const n = (sample(x, y) - 0.5) * 2 * streaks + (sample(x * 3.1 + 77, y * 0.5) - 0.5) * streaks
+      const i = (y * width + x) * 4
+      image.data[i] = Math.min(255, Math.max(0, (c.r + n) * 255))
+      image.data[i + 1] = Math.min(255, Math.max(0, (c.g + n) * 255))
+      image.data[i + 2] = Math.min(255, Math.max(0, (c.b + n) * 255))
+      image.data[i + 3] = 255
+    }
+  }
+  ctx.putImageData(image, 0, 0)
+  return canvasTexture(canvas, anisotropy)
 }
 
 /** A plain stand-in when imagery is unavailable: the body's colour with soft latitude shading. */

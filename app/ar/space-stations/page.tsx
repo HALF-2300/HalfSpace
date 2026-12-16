@@ -1,43 +1,46 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/space-stations')
 
 export default function SpaceStationsPage() {
   return (
     <PageTemplate
-      title="Space Stations"
-      subtitle="Human Outposts in Space"
+      title="المحطات الفضائية"
+      subtitle="مواقع للبشر في الفضاء"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Space Station"
+      heroImageAlt="محطة فضائية"
       didYouKnow={[
-        "The ISS travels at 17,500 mph and completes an orbit every 90 minutes!",
-        "Astronauts see 16 sunrises and sunsets every day on the ISS!",
-        "The ISS has been continuously occupied since 2000 - over 24 years!",
-        "The ISS is the largest human-made object in space, about the size of a football field!",
+        "تسير محطة الفضاء الدولية بسرعة 17,500 ميل في الساعة وتكمل دورة حول الأرض كل 90 دقيقة!",
+        "يرى رواد الفضاء 16 شروقًا وغروبًا للشمس كل يوم على محطة الفضاء الدولية!",
+        "يقيم البشر على محطة الفضاء الدولية دون انقطاع منذ نوفمبر 2000!",
+        "محطة الفضاء الدولية أكبر جسم صنعه الإنسان في الفضاء، وحجمها يقارب ملعب كرة قدم!",
       ]}
       sections={[
         {
-          title: "International Space Station",
-          content: "The ISS is a modular space station in low Earth orbit, a joint project of NASA, Roscosmos, ESA, JAXA, and CSA. It has been continuously occupied since 2000 and serves as a microgravity laboratory where astronauts conduct research in biology, physics, astronomy, and other sciences. The station orbits Earth every 90 minutes at an altitude of approximately 400 kilometers. It's the largest human-made object in space.",
+          title: "محطة الفضاء الدولية",
+          content: "محطة الفضاء الدولية محطة مكوّنة من وحدات، تدور في مدار أرضي منخفض. وهي مشروع مشترك بين ناسا ووكالة الفضاء الروسية (روسكوزموس) ووكالة الفضاء الأوروبية ووكالة الفضاء اليابانية ووكالة الفضاء الكندية. يقيم فيها البشر دون انقطاع منذ عام 2000، وهي مختبر لانعدام الجاذبية الظاهري، يجري فيه رواد الفضاء أبحاثًا في الأحياء والفيزياء والفلك وعلوم أخرى. تدور المحطة حول الأرض كل 90 دقيقة على ارتفاع نحو 400 كيلومتر. وهي أكبر جسم صنعه الإنسان في الفضاء.",
         },
         {
-          title: "Research and Experiments",
-          content: "Space stations provide unique environments for scientific research. Experiments in microgravity help us understand fundamental physics, develop new materials, study biological processes, and test technologies for future space missions. Research on the ISS has led to advances in medicine, materials science, and our understanding of how the human body adapts to space. Over 3,000 experiments have been conducted on the ISS.",
+          title: "الأبحاث والتجارب",
+          content: "توفّر المحطات الفضائية بيئات فريدة للبحث العلمي. فالتجارب في انعدام الجاذبية الظاهري تساعدنا على فهم الفيزياء الأساسية، وتطوير مواد جديدة، ودراسة العمليات الحيوية، واختبار تقنيات للمهمات الفضائية المقبلة. وقد أسهمت الأبحاث على المحطة في تقدم الطب وعلم المواد، وفي فهمنا لكيفية تكيّف جسم الإنسان مع الفضاء. وقد أُجريت على المحطة أكثر من 3,000 تجربة.",
         },
         {
-          title: "Future Space Stations",
-          content: "Plans are underway for new space stations. China's Tiangong space station is operational, and private companies are developing commercial space stations. NASA's Gateway will orbit the Moon, serving as a staging point for lunar and Mars missions. These stations will support long-duration spaceflight and prepare humans for missions deeper into space. The future of space stations includes tourism, manufacturing, and scientific research.",
+          title: "محطات فضائية مستقبلية",
+          content: "هناك خطط لمحطات فضائية جديدة. فمحطة تيانقونغ الصينية (Tiangong) تعمل اليوم، وشركات خاصة تطوّر محطات فضائية تجارية. أما ناسا فأوقفت في عام 2026 خطتها لمحطة تدور حول القمر تسمى «غيتواي» (Gateway) لتركز على بناء قاعدة على سطحه. وستدعم المحطات الجديدة رحلات الفضاء الطويلة وتهيّئ البشر لمهمات أبعد في الفضاء. ويشمل مستقبل المحطات الفضائية السياحة والتصنيع والبحث العلمي.",
         }
       ]}
       facts={[
-        { fact: "ISS has been occupied for 24+ years", icon: "🛰️" },
-        { fact: "Over 3,000 experiments conducted on ISS", icon: "🔬" },
-        { fact: "ISS travels 5 miles per second", icon: "🚀" },
-        { fact: "More than 260 people have visited the ISS", icon: "👨‍🚀" },
+        { fact: "يقيم البشر على المحطة منذ أكثر من 24 عامًا", icon: "🛰️" },
+        { fact: "أُجريت على المحطة أكثر من 3,000 تجربة", icon: "🔬" },
+        { fact: "تقطع المحطة 5 أميال في الثانية", icon: "🚀" },
+        { fact: "زار المحطة أكثر من 260 شخصًا", icon: "👨‍🚀" },
       ]}
       relatedLinks={[
-        { name: "Astronauts", href: "/ar/astronauts" },
-        { name: "Life in Space", href: "/ar/life-in-space" },
-        { name: "Missions", href: "/ar/missions" },
-        { name: "Future Missions", href: "/ar/future-missions" }
+        { name: "رواد الفضاء", href: "/ar/astronauts" },
+        { name: "الحياة في الفضاء", href: "/ar/life-in-space" },
+        { name: "المهمات الفضائية", href: "/ar/missions" },
+        { name: "مهمات المستقبل", href: "/ar/future-missions" }
       ]}
     />
   )

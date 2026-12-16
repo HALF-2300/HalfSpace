@@ -1,11 +1,9 @@
 import React from 'react'
 import SimplePageLayout from '@/components/SimplePageLayout'
 import astrobiologyData from '@/data/astrobiology.json'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'Astrobiology: The Search for Life in the Universe | Space Explorer',
-  description: 'Explore the scientific search for life beyond Earth - from microbes on Mars to intelligent civilizations among the stars.',
-}
+export const metadata = pageMetadata('/astrobiology')
 
 export default function AstrobiologyPage() {
   return (

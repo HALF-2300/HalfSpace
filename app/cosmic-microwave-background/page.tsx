@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/cosmic-microwave-background')
 
 export default function CosmicMicrowaveBackgroundPage() {
   return (
@@ -26,7 +29,7 @@ export default function CosmicMicrowaveBackgroundPage() {
         },
         {
           title: "Tiny Fluctuations",
-          content: "The CMB is remarkably uniform, but tiny temperature variations (about 0.00001°C) reveal the seeds of cosmic structure. These fluctuations represent density variations in the early universe that grew through gravity to form galaxies, stars, and planets. The pattern of these fluctuations tells us about the universe's composition, age, and geometry.",
+          content: "The CMB is remarkably uniform, but tiny temperature variations (about one part in 100,000) reveal the seeds of cosmic structure. These fluctuations represent density variations in the early universe that grew through gravity to form galaxies, stars, and planets. The pattern of these fluctuations tells us about the universe's composition, age, and geometry.",
         }
       ]}
       facts={[

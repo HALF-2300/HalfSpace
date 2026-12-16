@@ -119,10 +119,10 @@ export default function UniverseMap() {
             <span className="text-7xl animate-float">🌌</span>
           </div>
           <h1 className="text-6xl md:text-8xl font-bold mb-6 text-gradient portal-title">
-            Universe Map
+            خريطة الكون
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Navigate the cosmos. Click any region to explore.
+            تنقّل في الكون. اضغط على أي منطقة لاستكشافها.
           </p>
         </div>
 
@@ -217,7 +217,7 @@ export default function UniverseMap() {
 
         {/* Quick Navigation Grid */}
         <div className="mt-16">
-          <h2 className="text-4xl font-bold text-center mb-8 text-gradient">Quick Navigation</h2>
+          <h2 className="text-4xl font-bold text-center mb-8 text-gradient">تنقّل سريع</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
             {regions.map((region, index) => (
               <Link

@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/white-dwarfs')
 
 export default function WhiteDwarfsPage() {
   return (
@@ -8,7 +11,7 @@ export default function WhiteDwarfsPage() {
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
       heroImageAlt="White Dwarfs"
       didYouKnow={[
-        "White dwarfs are Earth-sized but as massive as the Sun!",
+        "White dwarfs are Earth-sized but typically have more than half the Sun's mass!",
         "A teaspoon of white dwarf material would weigh 5.5 tons on Earth!",
         "White dwarfs are the final stage of most stars!",
         "White dwarfs will eventually cool and become black dwarfs over trillions of years!",
@@ -16,7 +19,7 @@ export default function WhiteDwarfsPage() {
       sections={[
         {
           title: "What Are White Dwarfs?",
-          content: "White dwarfs are the dense, Earth-sized remnants of stars like our Sun. When medium-mass stars exhaust their nuclear fuel, they expel their outer layers, leaving behind a hot, dense core. White dwarfs are supported by electron degeneracy pressure - a quantum mechanical effect that prevents further collapse. They're incredibly dense, with a white dwarf the size of Earth having the mass of the Sun.",
+          content: "White dwarfs are the dense, Earth-sized remnants of stars like our Sun. When medium-mass stars exhaust their nuclear fuel, they expel their outer layers, leaving behind a hot, dense core. White dwarfs are supported by electron degeneracy pressure - a quantum mechanical effect that prevents further collapse. They're incredibly dense, packing around 0.6 times the mass of the Sun into a body the size of Earth.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
           imageAlt: "White Dwarf"
         },
@@ -30,7 +33,7 @@ export default function WhiteDwarfsPage() {
         }
       ]}
       facts={[
-        { fact: "White dwarfs are 100,000 times denser than the Sun", icon: "⚖️" },
+        { fact: "White dwarfs are hundreds of thousands of times denser than the Sun", icon: "⚖️" },
         { fact: "White dwarfs have surface temperatures of 8,000-40,000°C", icon: "🔥" },
         { fact: "97% of all stars will become white dwarfs", icon: "⭐" },
         { fact: "White dwarfs can explode as Type Ia supernovae", icon: "💥" },

@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/moon-phases')
 
 export default function MoonPhasesPage() {
   return (
     <PageTemplate
-      title="Moon Phases"
-      subtitle="The Changing Face of the Moon"
+      title="أطوار القمر"
+      subtitle="وجه القمر المتغير"
       heroImage="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1920"
-      heroImageAlt="Moon Phases"
+      heroImageAlt="أطوار القمر"
       didYouKnow={[
-        "The Moon completes a full cycle of phases in 29.5 days!",
-        "Moon phases are caused by the Moon's orbit around Earth!",
-        "The same side of the Moon always faces Earth!",
-        "Moon phases have been used for calendars for thousands of years!",
+        "يكمل القمر دورة أطواره كاملة في 29.5 يوماً!",
+        "تنتج أطوار القمر عن دوران القمر حول الأرض!",
+        "الوجه نفسه من القمر يواجه الأرض دائماً!",
+        "استُخدمت أطوار القمر في التقاويم منذ آلاف السنين!",
       ]}
       sections={[
         {
-          title: "What Are Moon Phases?",
-          content: "Moon phases are the changing appearances of the Moon as seen from Earth, caused by the relative positions of the Sun, Earth, and Moon. As the Moon orbits Earth, different portions of its sunlit side are visible to us. The cycle includes new moon, waxing crescent, first quarter, waxing gibbous, full moon, waning gibbous, third quarter, and waning crescent phases.",
+          title: "ما هي أطوار القمر؟",
+          content: "أطوار القمر هي أشكال القمر المتغيرة كما نراها من الأرض. سببها اختلاف مواقع الشمس والأرض والقمر بعضها من بعض. فبينما يدور القمر حول الأرض، نرى أجزاء مختلفة من وجهه المضاء بالشمس. وتشمل الدورة الأطوار التالية: المحاق، والهلال المتزايد، والتربيع الأول، والأحدب المتزايد، والبدر، والأحدب المتناقص، والتربيع الأخير، والهلال المتناقص.",
           image: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800",
-          imageAlt: "Moon Phases"
+          imageAlt: "أطوار القمر"
         },
         {
-          title: "The Cycle",
-          content: "The complete cycle of moon phases, called a synodic month, takes 29.5 days. During a new moon, the Moon is between Earth and the Sun, so its dark side faces us. As the Moon moves in its orbit, we see more of its sunlit side until full moon, when Earth is between the Sun and Moon. Then the cycle reverses.",
+          title: "الدورة",
+          content: "تستغرق دورة الأطوار الكاملة، وتسمى الشهر الاقتراني، 29.5 يوماً. في المحاق يقع القمر بين الأرض والشمس، فيواجهنا وجهه المظلم. ومع حركة القمر في مداره نرى جزءاً أكبر من وجهه المضاء، حتى البدر، حين تقع الأرض بين الشمس والقمر. بعد ذلك تسير الدورة في الاتجاه المعاكس.",
         },
         {
-          title: "Cultural Significance",
-          content: "Moon phases have been important to human cultures for thousands of years. They've been used for calendars, navigation, and religious observances. Many cultures have myths and stories about the Moon's changing appearance. The phases also affect tides on Earth, with spring tides occurring during new and full moons.",
+          title: "الأهمية الثقافية",
+          content: "كانت أطوار القمر مهمة للثقافات البشرية منذ آلاف السنين. استُخدمت في التقاويم والملاحة والمناسبات الدينية. ولدى كثير من الثقافات أساطير وحكايات عن تغير شكل القمر. كما تؤثر الأطوار في المد والجزر على الأرض، فيكون المد الربيعي (الأعلى) عند المحاق وعند البدر.",
         }
       ]}
       facts={[
-        { fact: "A full moon cycle takes 29.5 days", icon: "📅" },
-        { fact: "Moon phases affect ocean tides", icon: "🌊" },
-        { fact: "The same side always faces Earth", icon: "🌙" },
-        { fact: "Moon phases have been used for timekeeping", icon: "⏰" },
+        { fact: "دورة القمر الكاملة تستغرق 29.5 يوماً", icon: "📅" },
+        { fact: "أطوار القمر تؤثر في مد البحار وجزرها", icon: "🌊" },
+        { fact: "الوجه نفسه يواجه الأرض دائماً", icon: "🌙" },
+        { fact: "استُخدمت أطوار القمر في حساب الزمن", icon: "⏰" },
       ]}
       relatedLinks={[
-        { name: "Moon", href: "/ar/moon" },
-        { name: "Earth", href: "/ar/earth" },
-        { name: "Solar System", href: "/ar/solar-system" }
+        { name: "القمر", href: "/ar/moon" },
+        { name: "الأرض", href: "/ar/earth" },
+        { name: "المجموعة الشمسية", href: "/ar/solar-system" }
       ]}
     />
   )

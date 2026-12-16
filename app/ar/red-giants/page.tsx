@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/red-giants')
 
 export default function RedGiantsPage() {
   return (
     <PageTemplate
-      title="Red Giants"
-      subtitle="Dying Stars"
+      title="العمالقة الحمر"
+      subtitle="نجوم تحتضر"
       heroImage="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1920"
-      heroImageAlt="Red Giants"
+      heroImageAlt="العمالقة الحمر"
       didYouKnow={[
-        "Red giants can be 100 times larger than the Sun!",
-        "Our Sun will become a red giant in 5 billion years!",
-        "Red giants are cooler but brighter than main-sequence stars!",
-        "Red giants create heavy elements through nuclear fusion!",
+        "قد يكون العملاق الأحمر أكبر من الشمس بـ100 مرة!",
+        "ستصبح شمسنا عملاقاً أحمر بعد 5 مليارات سنة!",
+        "العمالقة الحمر أبرد من نجوم النسق الأساسي لكنها ألمع!",
+        "تصنع العمالقة الحمر عناصر ثقيلة بالاندماج النووي!",
       ]}
       sections={[
         {
-          title: "What Are Red Giants?",
-          content: "Red giants are large, cool stars in a late stage of stellar evolution. When a star like our Sun exhausts the hydrogen fuel in its core, the core contracts and heats up, while the outer layers expand and cool. This creates a red giant - a star that's much larger and brighter than it was on the main sequence, but with a cooler, redder surface. Red giants are among the largest stars in the universe.",
+          title: "ما هي العمالقة الحمر؟",
+          content: "العمالقة الحمر نجوم كبيرة وباردة في مرحلة متأخرة من حياة النجوم. حين ينفد وقود الهيدروجين في قلب نجم مثل شمسنا، ينكمش القلب ويسخن، وتتمدد الطبقات الخارجية وتبرد. فينتج عملاق أحمر، وهو نجم أكبر وألمع بكثير مما كان في النسق الأساسي، لكن سطحه أبرد وأكثر احمرارًا. ولا يفوقه حجمًا إلا النجوم فوق العملاقة.",
           image: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800",
-          imageAlt: "Red Giant"
+          imageAlt: "عملاق أحمر"
         },
         {
-          title: "Formation",
-          content: "Red giants form when medium-mass stars (0.5-8 solar masses) run out of hydrogen in their cores. The core contracts under gravity, heating up until helium fusion begins. Meanwhile, the outer layers expand dramatically, sometimes to hundreds of times the star's original size. Despite being cooler, red giants are much brighter because of their enormous surface area.",
+          title: "التكوّن",
+          content: "تتكوّن العمالقة الحمر حين ينفد الهيدروجين في قلب نجوم متوسطة الكتلة (من 0.5 إلى 8 كتل شمسية). ينكمش القلب بفعل الجاذبية ويسخن حتى يبدأ اندماج الهيليوم. وفي الوقت نفسه تتمدد الطبقات الخارجية بشكل كبير، وقد يصبح حجم النجم مئات أضعاف حجمه الأصلي. ومع أن العمالقة الحمر أبرد، فهي ألمع بكثير بسبب مساحة سطحها الهائلة.",
         },
         {
-          title: "Fate of Our Sun",
-          content: "In about 5 billion years, our Sun will become a red giant. It will expand to about 200 times its current size, engulfing Mercury and Venus, and possibly Earth. The Sun will shine 2,000 times brighter than today. After the red giant phase, the Sun will expel its outer layers, forming a planetary nebula, and leave behind a white dwarf core.",
+          title: "مصير شمسنا",
+          content: "بعد نحو 5 مليارات سنة ستصبح شمسنا عملاقاً أحمر. ستتمدد إلى نحو 200 ضعف حجمها الحالي، وتبتلع عطارد والزهرة، وربما الأرض. وسيكون لمعانها أكبر من لمعانها اليوم بـ2,000 مرة. وبعد مرحلة العملاق الأحمر ستطرد الشمس طبقاتها الخارجية فتكوّن سديماً كوكبياً، ويبقى منها نواة هي قزم أبيض.",
         }
       ]}
       facts={[
-        { fact: "Red giants can be 100-1,000 times larger than the Sun", icon: "📏" },
-        { fact: "Red giants are cooler but brighter than main-sequence stars", icon: "🌡️" },
-        { fact: "Red giants create carbon and oxygen through fusion", icon: "⚛️" },
-        { fact: "The red giant phase lasts millions to billions of years", icon: "⏰" },
+        { fact: "قد يكون العملاق الأحمر أكبر من الشمس بـ100 إلى 1,000 مرة", icon: "📏" },
+        { fact: "العمالقة الحمر أبرد من نجوم النسق الأساسي لكنها ألمع", icon: "🌡️" },
+        { fact: "تصنع العمالقة الحمر الكربون والأكسجين بالاندماج", icon: "⚛️" },
+        { fact: "تستمر مرحلة العملاق الأحمر من ملايين السنين إلى مليارات السنين", icon: "⏰" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "White Dwarfs", href: "/ar/white-dwarfs" },
-        { name: "Nebulae", href: "/ar/nebulae" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "الأقزام البيضاء", href: "/ar/white-dwarfs" },
+        { name: "السدم", href: "/ar/nebulae" }
       ]}
     />
   )

@@ -1,6 +1,9 @@
 // app/all-pages/page.tsx
 import Link from 'next/link';
 import { siteMap } from '@/data/sitemap';
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/all-pages')
 
 function groupByCategory(items: typeof siteMap) {
   return items.reduce<Record<string, typeof siteMap>>((acc, item) => {

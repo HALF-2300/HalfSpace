@@ -25,6 +25,11 @@ const HORIZONS = {
   moonFromEarth: [-3.237902296815247e5, -2.200645837646039e5, -3.188908049237101e4],
   marsFromEarth: [-1.448632765940194e8, 1.881087705615236e8, 5.004690789665252e6],
   jupiterFromEarth: [-6.733739603890235e8, 5.433641164750291e8, 9.445231002539515e6],
+  mercuryFromSun: [3.19911674948646e7, -5.658860778977755e7, -7.558767672021024e6],
+  venusFromSun: [1.064337364001798e8, 2.066127262744038e7, -5.857156751883275e6],
+  saturnFromSun: [1.382890600600107e9, 2.732839938458992e8, -5.980702730152332e7],
+  uranusFromSun: [1.330208984473605e9, 2.58599778646946e9, -7.643524367623448e6],
+  neptuneFromSun: [4.4633521604053e9, 2.116543474623171e8, -1.072153179652391e8],
 } satisfies Record<string, Vec3>
 
 const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
@@ -50,6 +55,12 @@ test('planet positions match JPL Horizons', () => {
   close(p.jupiter, HORIZONS.jupiterFromSun, 0.1, 0.001, 'Jupiter from Sun')
   close(sub(p.mars, p.earth), HORIZONS.marsFromEarth, 0.1, 0.002, 'Mars from Earth')
   close(sub(p.jupiter, p.earth), HORIZONS.jupiterFromEarth, 0.1, 0.002, 'Jupiter from Earth')
+  // JPL quotes the Table 1 elements as good to about 15–600″ in longitude, depending on the planet.
+  close(p.mercury, HORIZONS.mercuryFromSun, 0.02, 0.0005, 'Mercury from Sun')
+  close(p.venus, HORIZONS.venusFromSun, 0.02, 0.0005, 'Venus from Sun')
+  close(p.saturn, HORIZONS.saturnFromSun, 0.2, 0.002, 'Saturn from Sun')
+  close(p.uranus, HORIZONS.uranusFromSun, 0.05, 0.001, 'Uranus from Sun')
+  close(p.neptune, HORIZONS.neptuneFromSun, 0.02, 0.0005, 'Neptune from Sun')
 })
 
 test('Moon position matches JPL Horizons', () => {
@@ -93,7 +104,7 @@ test('Moon phase is consistent with its geometry', () => {
 })
 
 test('body bases are orthonormal rotations', () => {
-  for (const id of ['earth', 'moon', 'mars', 'jupiter', 'sun'] as const) {
+  for (const id of ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'] as const) {
     const [x, y, z] = bodyBasis(id, JD)
     for (const v of [x, y, z]) assert.ok(Math.abs(norm(v) - 1) < 1e-12, `${id} unit axes`)
     const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]

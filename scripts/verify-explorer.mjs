@@ -3,7 +3,7 @@
 // the journey, and checks sessions, navigation, context loss, reduced motion, keyboard and touch.
 //
 //   node scripts/verify-explorer.mjs [--base http://localhost:4010] [--out verification]
-//                                    [--only desktop,returning,halfmap,routes,context,motion,keyboard,mobile,layouts,pages]
+//                                    [--only desktop,returning,halfmap,routes,context,motion,keyboard,mobile,cosmic,layouts,pages]
 //
 // Needs Chrome (or Edge) installed and the site running (next dev or next start).
 import { createRequire } from 'node:module'
@@ -87,6 +87,20 @@ const snapshot = (page) => page.evaluate(() => window.__explorer?.snapshot() ?? 
 async function openExplorer(page, hash = '') {
   await page.goto(`${BASE}/universe?diagnostics${hash}`, { waitUntil: 'domcontentloaded', timeout: 120_000 })
   await page.waitForFunction(() => window.__explorer && document.querySelector('canvas[data-explorer]'), { timeout: 120_000 })
+}
+
+/** Waits until a journey (to a body, the Solar System overview or a scale beyond) has ended at `stop`. */
+async function waitForStop(page, stop, timeout = 60_000) {
+  const started = Date.now()
+  await page.waitForFunction(
+    (target) => {
+      const s = window.__explorer?.snapshot()
+      return s && s.stop === target && !s.flight
+    },
+    { timeout, polling: 50 },
+    stop,
+  )
+  return Date.now() - started
 }
 
 async function waitForArrival(page, id, timeout = 30_000) {
@@ -330,7 +344,7 @@ try {
     await waitForArrival(page, 'earth')
     const heaps = []
     for (let i = 0; i < 6; i++) {
-      await page.click('a[aria-label="HalfSPACE - Home"]')
+      await page.click('a[aria-label="HalfSPACE home"]')
       await page.waitForFunction(() => location.pathname === '/' && !window.__explorer?.renderer?.domElement?.isConnected, { timeout: 60_000 })
       const immersiveOnHome = await page.evaluate(() => document.documentElement.hasAttribute('data-immersive'))
       if (immersiveOnHome) throw new Error('background pause flag left on after leaving the explorer')
@@ -395,7 +409,7 @@ try {
     await openExplorer(page)
     await waitForArrival(page, 'earth')
     await page.focus('nav[aria-label="Journey"] button')
-    await page.keyboard.press('2')
+    await page.keyboard.press('n')
     await waitForArrival(page, 'moon')
     const before = await page.evaluate(() => window.__explorer.savedView().offset)
     await page.keyboard.press('ArrowLeft')
@@ -408,12 +422,12 @@ try {
     // After clicking the 3D view, keys still belong to the explorer (the site maps ←/→ and digits to navigation).
     await page.mouse.click(300, 450)
     await page.keyboard.press('ArrowRight')
-    await page.keyboard.press('3')
+    await page.keyboard.press('2')
     await sleep(1200)
     const stayed = await page.evaluate(() => location.pathname === '/universe')
-    const flyingToMars = await page.evaluate(() => window.__explorer?.snapshot().flight?.to === 'mars')
-    if (!stayed || !flyingToMars) throw new Error(`keys after clicking the view: stayed ${stayed}, flying to Mars ${flyingToMars}`)
-    record('keyboard: 1–4, arrows, −, B', len(after) > len(before) * 1.1, { summary: `zoom ${Math.round(len(before))} → ${Math.round(len(after))} km, back to Earth` })
+    const heading = await page.evaluate(() => window.__explorer?.snapshot().flight?.to)
+    if (!stayed || heading !== 'solar-system') throw new Error(`keys after clicking the view: stayed ${stayed}, heading for ${heading}`)
+    record('keyboard: N, arrows, −, B, 1–7', len(after) > len(before) * 1.1, { summary: `zoom ${Math.round(len(before))} → ${Math.round(len(after))} km, back to Earth, 2 → Solar System` })
     await context.close()
   })
 
@@ -463,7 +477,46 @@ try {
     await context.close()
   })
 
-  // 9. Layout screenshots.
+  // 9. Beyond the Solar System: zooming out hands over to the cosmic view, every scale loads its
+  // catalogue and flies smoothly, and one trip returns to Earth.
+  if (run('cosmic')) await section('cosmic', async () => {
+    const context = await browser.createBrowserContext()
+    const page = await newPage(context)
+    await openExplorer(page, '#solar-system')
+    await waitForStop(page, 'solar-system')
+    await page.evaluate(() => {
+      for (let i = 0; i < 6; i++) window.__explorer.zoom(1.3)
+    })
+    await waitForStop(page, 'stars', 30_000)
+    const handover = await snapshot(page)
+    record('zooming out past the planets continues into the stars', handover.mode === 'cosmic', { summary: `mode ${handover.mode}, ${handover.cosmic?.cameraDistanceLy.toExponential(2)} ly from the Sun` })
+    const legs = []
+    for (const level of ['stars', 'milky-way', 'local-group', 'cosmic-web', 'observable-universe']) {
+      const t0 = await page.evaluate(() => performance.now())
+      await page.evaluate((l) => window.__explorer.go(l), level)
+      const wall = await waitForStop(page, level)
+      const t1 = await page.evaluate(() => performance.now())
+      const stats = await frameStats(page, t0, t1)
+      await sleep(2500)
+      const s = await snapshot(page)
+      legs.push({ level, wallMs: wall, fps: stats?.fps, over50ms: stats?.over50ms, datasets: s.cosmic?.datasets, screenshot: await shot(page, `cosmic-${level}`) })
+    }
+    const loaded = legs.every((l) => Object.values(l.datasets ?? {}).every((d) => d === 'ready'))
+    const smooth = legs.every((l) => !l.fps || (l.fps >= 45 && l.over50ms <= 4))
+    record('every scale beyond the planets loads its data and flies smoothly', loaded && smooth, {
+      summary: legs.map((l) => `${l.level} ${l.wallMs} ms, ${l.fps} fps, ${l.over50ms} >50 ms`).join('; '),
+      legs,
+    })
+    await page.evaluate(() => window.__explorer.go('earth'))
+    const back = await waitForArrival(page, 'earth', 60_000)
+    const home = await snapshot(page)
+    record('one trip from the observable universe back to Earth', home.mode === 'solar', { summary: `${back} ms` })
+    const errors = page.__console.filter((l) => /^(error|pageerror)/.test(l) && !/halfspeace|ERR_NAME_NOT_RESOLVED|did not match|hydrat/i.test(l))
+    record('no errors beyond the Solar System', errors.length === 0, { summary: errors.slice(0, 3).join(' | ') || 'clean', errors })
+    await context.close()
+  })
+
+  // 10. Layout screenshots.
   if (run('layouts')) await section('layouts', async () => {
     for (const [name, opts, hash] of [
       ['tablet-portrait', { width: 768, height: 1024, mobile: true, scale: 2 }, '#mars'],
@@ -482,7 +535,7 @@ try {
     }
   })
 
-  // 10. Other pages: main-thread load on the homepage and HalfMap (regression check).
+  // 11. Other pages: main-thread load on the homepage and HalfMap (regression check).
   if (run('pages')) await section('pages', async () => {
     for (const route of ['/', '/halfmap']) {
       const context = await browser.createBrowserContext()

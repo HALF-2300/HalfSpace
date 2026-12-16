@@ -1,27 +1,30 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/supernovae')
 
 export default function SupernovaePage() {
   return (
     <PageTemplate
-      title="Supernovae"
-      subtitle="Stellar Explosions"
+      title="المستعرات العظمى"
+      subtitle="انفجارات النجوم"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Supernovae"
+      heroImageAlt="المستعرات العظمى"
       didYouKnow={[
-        "A supernova can outshine an entire galaxy for weeks!",
-        "Supernovae create all the heavy elements in the universe!",
-        "The last supernova visible to the naked eye was in 1604!",
-        "A supernova releases more energy in seconds than the Sun will in its lifetime!",
+        "قد يفوق المستعر الأعظم في سطوعه مجرة كاملة لعدة أسابيع!",
+        "تصنع المستعرات العظمى كثيرًا من العناصر الثقيلة في الكون!",
+        "آخر مستعر أعظم في مجرتنا شوهد بالعين المجردة كان في عام 1604!",
+        "يطلق المستعر الأعظم في ثوانٍ طاقة أكبر مما ستطلقه الشمس طوال عمرها!",
       ]}
       sections={[
         {
-          title: "What Are Supernovae?",
-          content: "Supernovae are the explosive deaths of massive stars, among the most energetic events in the universe. When a massive star runs out of fuel, its core collapses, triggering a catastrophic explosion that can briefly outshine an entire galaxy. Supernovae are crucial for the universe because they create and distribute heavy elements like iron, gold, and uranium throughout space.",
+          title: "ما المستعرات العظمى؟",
+          content: "المستعرات العظمى هي موت انفجاري للنجوم الضخمة، وهي من أشد الأحداث طاقة في الكون. حين ينفد وقود النجم الضخم ينهار قلبه، فيحدث انفجار هائل قد يفوق سطوعه لفترة وجيزة سطوع مجرة كاملة. والمستعرات العظمى مهمة للكون، لأنها تصنع عناصر مثل الأكسجين والسيليكون والحديد وتنشرها في الفضاء. أما أثقل العناصر كالذهب فيأتي معظمها من تصادم النجوم النيوترونية.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Supernova"
+          imageAlt: "مستعر أعظم"
         },
         {
-          title: "Types of Supernovae",
+          title: "أنواع المستعرات العظمى",
           content: (
             <div className="space-y-4">
               <p>There are two main types of supernovae:</p>
@@ -34,20 +37,20 @@ export default function SupernovaePage() {
           ),
         },
         {
-          title: "Remnants and Neutron Stars",
-          content: "After a supernova explosion, what remains depends on the original star's mass. Stars between 8 and 20 solar masses leave behind neutron stars - incredibly dense objects only 20 km across. More massive stars create black holes. The expanding shell of material from the explosion becomes a supernova remnant, which can persist for thousands of years and continue to expand into space.",
+          title: "البقايا والنجوم النيوترونية",
+          content: "بعد انفجار المستعر الأعظم، يعتمد ما يتبقى على كتلة النجم الأصلي. فالنجوم التي تتراوح كتلتها بين 8 و20 كتلة شمسية تترك نجومًا نيوترونية، وهي أجرام شديدة الكثافة يبلغ عرضها 20 كم فقط. أما النجوم الأضخم فتكوّن ثقوبًا سوداء. وتصبح القشرة المتمددة من مادة الانفجار بقايا مستعر أعظم، وقد تبقى آلاف السنين وتواصل التمدد في الفضاء.",
         }
       ]}
       facts={[
-        { fact: "Supernovae occur about once per century in our galaxy", icon: "💥" },
-        { fact: "Supernova remnants can be thousands of light-years across", icon: "🌌" },
-        { fact: "The Crab Nebula is a supernova remnant from 1054 AD", icon: "🦀" },
-        { fact: "Supernovae create elements heavier than iron", icon: "⚛️" },
+        { fact: "يحدث مستعر أعظم مرة كل قرن تقريبًا في مجرتنا", icon: "💥" },
+        { fact: "قد يتجاوز عرض بقايا المستعر الأعظم 100 سنة ضوئية", icon: "🌌" },
+        { fact: "سديم السرطان بقايا مستعر أعظم حدث عام 1054 م", icon: "🦀" },
+        { fact: "تصنع المستعرات العظمى عناصر أثقل من الحديد", icon: "⚛️" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "Neutron Stars", href: "/ar/neutron-stars" },
-        { name: "Black Holes", href: "/ar/black-holes" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "النجوم النيوترونية", href: "/ar/neutron-stars" },
+        { name: "الثقوب السوداء", href: "/ar/black-holes" }
       ]}
     />
   )

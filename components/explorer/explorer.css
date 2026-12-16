@@ -97,3 +97,100 @@ div.ux-label {
     transform: translateY(6px);
   }
 }
+
+/* Labels beyond the Solar System (lib/explorer/cosmicView.ts). */
+
+.ux-label[data-scene='cosmic'] {
+  --ux-body: #fde68a;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.ux-label[data-kind='star'],
+.ux-label[data-kind='star-planets'] {
+  text-transform: none;
+  font-weight: 500;
+  color: rgba(255, 244, 220, 0.9);
+}
+
+.ux-label[data-kind='star'] .ux-label-dot,
+.ux-label[data-kind='star-planets'] .ux-label-dot {
+  width: 7px;
+  height: 7px;
+  border-width: 1.5px;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* Stars with confirmed planets get a green ring. */
+.ux-label[data-kind='star-planets'] .ux-label-dot {
+  border-color: #34d399;
+  opacity: 1;
+}
+
+.ux-label[data-kind='sun'] {
+  --ux-body: #ffd27a;
+  color: #ffe7b0;
+}
+
+.ux-label[data-kind='galaxy'] {
+  --ux-body: #93c5fd;
+  color: #dbeafe;
+}
+
+.ux-label[data-kind='cluster'] {
+  --ux-body: #fbbf24;
+  color: #fde68a;
+}
+
+.ux-label[data-kind='landmark'] {
+  --ux-body: #f9a8d4;
+  color: #fce7f3;
+}
+
+.ux-label[data-kind='region'] {
+  --ux-body: #c4b5fd;
+  color: #ddd6fe;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.ux-label[data-kind='arm'] {
+  color: var(--ux-body);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+.ux-label[data-kind='arm'] .ux-label-dot,
+.ux-label[data-kind='region'] .ux-label-dot {
+  display: none;
+}
+
+.ux-label[data-scene='cosmic'][data-focus='true'] .ux-label-name {
+  color: #fcd34d;
+}
+
+.ux-label[data-kind='scale'] {
+  color: rgba(165, 172, 214, 0.75);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.ux-label[data-kind='scale'] .ux-label-dot {
+  display: none;
+}
+
+/* A darker halo keeps cosmic labels readable over the glowing Milky Way and galaxy maps. */
+.ux-label[data-scene='cosmic'] {
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 0 1px 2px #000;
+}
+
+.ux-label[data-kind='arm'] {
+  font-weight: 600;
+  opacity: 1;
+}

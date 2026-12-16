@@ -5,9 +5,16 @@ import Link from 'next/link'
 interface NextJumpProps {
   currentPage: string
   recommendations: Array<{ name: string; href: string; description: string; icon?: string }>
+  lang?: 'en' | 'ar'
 }
 
-export default function NextJump({ currentPage, recommendations }: NextJumpProps) {
+const TEXT = {
+  en: { title: 'Your Next Jump', intro: 'Continue your journey through the cosmos', first: 'Recommended', go: 'Jump to' },
+  ar: { title: 'وجهتك التالية', intro: 'تابع رحلتك عبر الكون', first: 'نقترح', go: 'انتقل إلى' },
+}
+
+export default function NextJump({ currentPage, recommendations, lang = 'en' }: NextJumpProps) {
+  const t = TEXT[lang]
   return (
     <section className="py-20 px-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-t from-space-dark via-transparent to-transparent" />
@@ -17,10 +24,10 @@ export default function NextJump({ currentPage, recommendations }: NextJumpProps
             <span className="text-5xl animate-float">🚀</span>
           </div>
           <h3 className="text-4xl md:text-5xl font-bold mb-4 text-gradient">
-            Your Next Jump
+            {t.title}
           </h3>
           <p className="text-gray-400 text-lg">
-            Continue your journey through the cosmos
+            {t.intro}
           </p>
         </div>
 
@@ -34,7 +41,7 @@ export default function NextJump({ currentPage, recommendations }: NextJumpProps
               {/* Recommended Badge */}
               {index === 0 && (
                 <div className="absolute top-4 right-4 px-3 py-1 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full text-xs font-bold text-white z-10">
-                  Recommended
+                  {t.first}
                 </div>
               )}
 
@@ -51,8 +58,8 @@ export default function NextJump({ currentPage, recommendations }: NextJumpProps
                   {rec.description}
                 </p>
                 <div className="flex items-center gap-2 text-purple-400 text-sm font-semibold">
-                  <span>Jump to {rec.name}</span>
-                  <span className="group-hover:translate-x-2 transition-transform">→</span>
+                  <span>{t.go} {rec.name}</span>
+                  <span className="group-hover:translate-x-2 transition-transform">{lang === 'ar' ? '←' : '→'}</span>
                 </div>
               </div>
 

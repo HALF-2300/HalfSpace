@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/space-stations')
 
 export default function SpaceStationsPage() {
   return (
@@ -10,7 +13,7 @@ export default function SpaceStationsPage() {
       didYouKnow={[
         "The ISS travels at 17,500 mph and completes an orbit every 90 minutes!",
         "Astronauts see 16 sunrises and sunsets every day on the ISS!",
-        "The ISS has been continuously occupied since 2000 - over 24 years!",
+        "The ISS has been continuously occupied since November 2000!",
         "The ISS is the largest human-made object in space, about the size of a football field!",
       ]}
       sections={[
@@ -24,7 +27,7 @@ export default function SpaceStationsPage() {
         },
         {
           title: "Future Space Stations",
-          content: "Plans are underway for new space stations. China's Tiangong space station is operational, and private companies are developing commercial space stations. NASA's Gateway will orbit the Moon, serving as a staging point for lunar and Mars missions. These stations will support long-duration spaceflight and prepare humans for missions deeper into space. The future of space stations includes tourism, manufacturing, and scientific research.",
+          content: "Plans are underway for new space stations. China's Tiangong space station is operational, and private companies are developing commercial space stations. NASA paused its plan for a station in orbit around the Moon, called Gateway, in 2026 to concentrate on a base on the surface. These stations will support long-duration spaceflight and prepare humans for missions deeper into space. The future of space stations includes tourism, manufacturing, and scientific research.",
         }
       ]}
       facts={[

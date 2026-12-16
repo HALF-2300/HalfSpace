@@ -1,5 +1,8 @@
 import CanvasStarfield from '@/components/space/CanvasStarfield'
 import '@/app/space/space-page.css'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/space/dev-tools')
 
 const cardClass =
   'glass border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl shadow-purple-500/10 bg-gradient-to-b from-slate-900/70 to-slate-950/80'

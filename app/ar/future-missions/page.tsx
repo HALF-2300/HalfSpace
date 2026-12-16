@@ -1,47 +1,50 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/future-missions')
 
 export default function FutureMissionsPage() {
   return (
     <PageTemplate
-      title="Future Missions"
-      subtitle="The Next Frontier"
+      title="المهمات الفضائية المستقبلية"
+      subtitle="الحدود التالية"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Future Missions"
+      heroImageAlt="المهمات الفضائية المستقبلية"
       didYouKnow={[
-        "NASA's Artemis program aims to return humans to the Moon by 2025!",
-        "The Europa Clipper will search for signs of life on Jupiter's moon Europa!",
-        "Mars sample return missions will bring Martian rocks to Earth for analysis!",
-        "Future telescopes will directly image Earth-like exoplanets!",
+        "في أبريل 2026 دار أربعة رواد حول القمر في مهمة أرتميس 2!",
+        "ستدرس مركبة يوروبا كليبر ما إذا كان قمر المشتري أوروبا قادرًا على احتضان الحياة!",
+        "ستجلب مهمات إعادة عينات المريخ صخورًا مريخية إلى الأرض لتحليلها!",
+        "ستلتقط تلسكوبات المستقبل صورًا مباشرة لكواكب خارجية شبيهة بالأرض!",
       ]}
       sections={[
         {
-          title: "Artemis Program",
-          content: "NASA's Artemis program aims to return humans to the Moon by 2025 and establish a sustainable lunar presence. The program will land the first woman and first person of color on the Moon, build the Gateway space station in lunar orbit, and develop technologies for future Mars missions. Artemis will use the Space Launch System (SLS) rocket and Orion spacecraft, with plans for a lunar base by the 2030s. This will serve as a stepping stone to Mars.",
+          title: "برنامج أرتميس",
+          content: "يعيد برنامج أرتميس التابع لناسا رواد الفضاء إلى القمر. ففي أبريل 2026 حملت مهمة أرتميس 2 أربعة رواد حوله وأعادتهم بسلام، وهم أول طاقم يسافر إلى هناك منذ عام 1972. ومن المخطط أن تكون أرتميس 3 في عام 2027 اختبارًا في مدار الأرض تلتحم فيه مركبة أوريون (Orion) بمركبات هبوط قمرية تجارية. أما أول هبوط فمخطط له في مهمة أرتميس 4 عام 2028. وبعد ذلك تهدف ناسا إلى بناء قاعدة على السطح. وكثيرًا ما تتأخر مواعيد الرحلات الفضائية، فتوقع تغييرات.",
         },
         {
-          title: "Mars Exploration",
-          content: "Multiple missions are planned for Mars exploration. NASA's Mars Sample Return mission will bring Martian rocks to Earth for analysis. SpaceX is developing Starship for crewed missions to Mars. The European Space Agency's ExoMars rover will search for signs of life. These missions will pave the way for eventual human settlement on the Red Planet. The first humans could land on Mars in the 2030s or 2040s.",
+          title: "استكشاف المريخ",
+          content: "هناك خطط عدة لاستكشاف المريخ. جمعت المركبة الجوالة بيرسفيرنس عينات من الصخور يأمل العلماء في إحضارها إلى الأرض، لكن الطريقة والموعد لم يُحسما بعد. وتطور سبيس إكس (SpaceX) المركبة ستارشيب (Starship) لإرسال رحلات مأهولة إلى المريخ. وستبحث مركبة إكسومارس (ExoMars) الجوالة التابعة لوكالة الفضاء الأوروبية عن علامات للحياة. وقد تمهد هذه المهمات الطريق لاستيطان بشري للكوكب الأحمر في النهاية. وقد يهبط أول البشر على المريخ في ثلاثينيات هذا القرن أو أربعينياته.",
         },
         {
-          title: "Europa Clipper",
-          content: "NASA's Europa Clipper mission will explore Jupiter's moon Europa, which has a subsurface ocean that may harbor life. The spacecraft will perform multiple flybys, studying the moon's ice shell, ocean, and composition. This mission could provide evidence of life beyond Earth and revolutionize our understanding of habitable worlds. Europa's ocean may contain twice as much water as all of Earth's oceans combined.",
+          title: "يوروبا كليبر",
+          content: "ستستكشف مهمة يوروبا كليبر التابعة لناسا قمر المشتري أوروبا، الذي يضم محيطًا تحت سطحه قد يحتضن الحياة. ستقوم المركبة بعدة تحليقات قريبة، وتدرس قشرة القمر الجليدية ومحيطه وتركيبه. وقد أُطلقت في أكتوبر 2024 ومن المقرر أن تصل عام 2030. وهي ليست مصممة للعثور على الحياة نفسها، بل لمعرفة ما إذا كان في أوروبا ما تحتاج إليه الحياة. وقد يحوي محيط أوروبا ضعف كمية الماء الموجودة في كل محيطات الأرض مجتمعة.",
         },
         {
-          title: "Next-Generation Telescopes",
-          content: "Future space telescopes will expand our capabilities. The Habitable Worlds Observatory will search for signs of life on exoplanets. The Nancy Grace Roman Space Telescope will study dark energy and exoplanets. The LUVOIR telescope concept could directly image Earth-like planets around nearby stars. These telescopes will help answer fundamental questions about the universe and the possibility of life elsewhere.",
+          title: "تلسكوبات الجيل القادم",
+          content: "ستوسع التلسكوبات الفضائية المستقبلية قدراتنا. سيبحث مرصد العوالم الصالحة للحياة (Habitable Worlds Observatory) عن علامات للحياة على كواكب خارجية. وسيدرس تلسكوب نانسي غريس رومان الفضائي (Nancy Grace Roman) الطاقة المظلمة والكواكب الخارجية. ستساعد هذه التلسكوبات في الإجابة عن أسئلة أساسية عن الكون وعن احتمال وجود حياة في مكان آخر.",
         }
       ]}
       facts={[
-        { fact: "Artemis will land the first woman on the Moon", icon: "👩‍🚀" },
-        { fact: "Europa Clipper launches in 2024", icon: "🛰️" },
-        { fact: "Mars sample return planned for 2030s", icon: "📦" },
-        { fact: "Future telescopes will search for alien life", icon: "🔭" },
+        { fact: "من المخطط أن تهبط أرتميس 4 برواد على القمر عام 2028", icon: "👩‍🚀" },
+        { fact: "أُطلقت يوروبا كليبر عام 2024 وتصل عام 2030", icon: "🛰️" },
+        { fact: "عينات من صخور المريخ تنتظر وسيلة تنقلها إلى الأرض", icon: "📦" },
+        { fact: "ستبحث تلسكوبات المستقبل عن حياة خارج الأرض", icon: "🔭" },
       ]}
       relatedLinks={[
-        { name: "Missions", href: "/ar/missions" },
-        { name: "Mars", href: "/ar/mars" },
-        { name: "Moon", href: "/ar/moon" },
-        { name: "Telescopes", href: "/ar/telescopes" }
+        { name: "المهمات الفضائية", href: "/ar/missions" },
+        { name: "المريخ", href: "/ar/mars" },
+        { name: "القمر", href: "/ar/moon" },
+        { name: "التلسكوبات", href: "/ar/telescopes" }
       ]}
     />
   )

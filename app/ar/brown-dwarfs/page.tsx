@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/brown-dwarfs')
 
 export default function BrownDwarfsPage() {
   return (
     <PageTemplate
-      title="Brown Dwarfs"
-      subtitle="Failed Stars"
+      title="الأقزام البنية"
+      subtitle="نجوم لم تكتمل"
       heroImage="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1920"
-      heroImageAlt="Brown Dwarfs"
+      heroImageAlt="الأقزام البنية"
       didYouKnow={[
-        "Brown dwarfs are too small to be stars but too large to be planets!",
-        "Brown dwarfs can't sustain hydrogen fusion!",
-        "Brown dwarfs are sometimes called 'failed stars'!",
-        "The first brown dwarf was confirmed in 1995!",
+        "القزم البني أصغر من أن يكون نجمًا وأكبر من أن يكون كوكبًا!",
+        "لا تستطيع الأقزام البنية الحفاظ على اندماج الهيدروجين!",
+        "تسمى الأقزام البنية أحيانًا «النجوم الفاشلة»!",
+        "تأكد وجود أول قزم بني عام 1995!",
       ]}
       sections={[
         {
-          title: "What Are Brown Dwarfs?",
-          content: "Brown dwarfs are objects that fall between stars and planets in size. They're too massive to be planets (at least 13 times Jupiter's mass) but not massive enough to sustain hydrogen fusion like true stars (less than about 80 Jupiter masses). Brown dwarfs can briefly fuse deuterium (heavy hydrogen) but not regular hydrogen. They're often called 'failed stars' because they never reached the mass needed to become true stars.",
+          title: "ما هي الأقزام البنية؟",
+          content: "الأقزام البنية أجرام يقع حجمها بين النجوم والكواكب. كتلتها أكبر من أن تكون كواكب (13 ضعف كتلة المشتري على الأقل)، لكنها لا تكفي لإدامة اندماج الهيدروجين كما في النجوم الحقيقية (أقل من نحو 80 ضعف كتلة المشتري). يستطيع القزم البني أن يدمج الديوتيريوم (الهيدروجين الثقيل) لفترة قصيرة، لكنه لا يدمج الهيدروجين العادي. وتسمى «النجوم الفاشلة» لأنها لم تبلغ يومًا الكتلة اللازمة لتصبح نجومًا حقيقية.",
           image: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800",
-          imageAlt: "Brown Dwarf"
+          imageAlt: "قزم بني"
         },
         {
-          title: "Properties",
-          content: "Brown dwarfs are cool objects that glow dimly in infrared light. They're difficult to detect because they're much fainter than stars. Brown dwarfs cool over time, eventually becoming planet-like objects. Some brown dwarfs have atmospheres with clouds and weather patterns. They can be found both as isolated objects and orbiting other stars.",
+          title: "الخصائص",
+          content: "الأقزام البنية أجرام باردة تتوهج بخفوت في الأشعة تحت الحمراء. ومن الصعب رصدها لأنها أخفت من النجوم بكثير. تبرد الأقزام البنية مع الزمن حتى تصبح أشبه بالكواكب. وفي أجواء بعضها غيوم وأنماط طقس. وتوجد منفردة، كما توجد في مدارات حول نجوم أخرى.",
         },
         {
-          title: "Discovery",
-          content: "The first confirmed brown dwarf, Gliese 229B, was discovered in 1995. Since then, thousands have been identified. Brown dwarfs help us understand the boundary between stars and planets and provide insights into stellar formation processes. They're common in the galaxy, possibly as numerous as stars.",
+          title: "الاكتشاف",
+          content: "اكتُشف أول قزم بني مؤكد، وهو غليزه 229B (Gliese 229B)، عام 1995. ومنذ ذلك الحين عُثر على آلاف الأقزام البنية. تساعدنا هذه الأجرام على فهم الحد الفاصل بين النجوم والكواكب، وعلى معرفة كيف تتكون النجوم. وهي شائعة في المجرة، وربما يبلغ عددها عدد النجوم.",
         }
       ]}
       facts={[
-        { fact: "Brown dwarfs are 13-80 times Jupiter's mass", icon: "⚖️" },
-        { fact: "Brown dwarfs cool and fade over billions of years", icon: "❄️" },
-        { fact: "Some brown dwarfs have surface temperatures below freezing", icon: "🌡️" },
-        { fact: "Brown dwarfs can have weather and clouds", icon: "☁️" },
+        { fact: "كتلة القزم البني من 13 إلى 80 ضعف كتلة المشتري", icon: "⚖️" },
+        { fact: "تبرد الأقزام البنية وتخفت على مدى مليارات السنين", icon: "❄️" },
+        { fact: "درجة حرارة سطح بعض الأقزام البنية دون درجة التجمد", icon: "🌡️" },
+        { fact: "قد يكون في الأقزام البنية طقس وغيوم", icon: "☁️" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "Exoplanets", href: "/ar/exoplanets" },
-        { name: "Jupiter", href: "/ar/jupiter" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "الكواكب الخارجية", href: "/ar/exoplanets" },
+        { name: "المشتري", href: "/ar/jupiter" }
       ]}
     />
   )

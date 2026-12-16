@@ -1,0 +1,91 @@
+import Link from 'next/link'
+import Breadcrumbs from '@/components/seo/Breadcrumbs'
+import ShareButton from '@/components/ShareButton'
+import { findQuestion, QUESTIONS, SOURCES, TOPICS, type Question } from '@/data/questions'
+import { PAGE_META } from '@/data/pageMeta'
+import { arabicHref } from '@/lib/arabicHref'
+import arabicMeta from '@/data/arabicMeta.json'
+import LiveDistance from './LiveDistance'
+
+type Lang = 'en' | 'ar'
+const base = (lang: Lang) => (lang === 'ar' ? '/ar/questions' : '/questions')
+const T = {
+  en: { all: 'Space questions', heading: 'Space questions, answered', intro: 'Short, clear answers to the things people ask most about space, with the explanation and the sources.', more: 'Keep exploring', related: 'Related questions', sources: 'Sources', share: 'Share this answer' },
+  ar: { all: 'أسئلة الفضاء', heading: 'أسئلة الفضاء وإجاباتها', intro: 'إجابات قصيرة وواضحة عن أكثر ما يسأله الناس عن الفضاء، مع الشرح والمصادر.', more: 'تابع الاستكشاف', related: 'أسئلة ذات صلة', sources: 'المصادر', share: 'شارك الإجابة' },
+}
+
+const EXTRA: Record<string, [string, string]> = {
+  '/play/light-speed': ['Ride a beam of light', 'اركب شعاع ضوء'],
+  '/play/gravity': ['Play Gravity Shot', 'العب «رمية الجاذبية»'],
+}
+
+/** A readable name for a link, in the page's language where the page exists in it. */
+function nameOf(href: string, lang: Lang) {
+  const [path] = href.split('#')
+  const question = path.startsWith('/questions/') ? findQuestion(path.slice(11)) : undefined
+  if (question) return { href: `${base(lang)}/${question.slug}`, name: question[lang].q }
+  if (EXTRA[path]) return { href, name: EXTRA[path][lang === 'ar' ? 1 : 0] }
+  const translated = lang === 'ar' ? arabicHref(path) : path
+  const title = (arabicMeta as Record<string, string[]>)[translated]?.[0] ?? PAGE_META[path]?.[0] ?? path.split('/').pop()!.replace(/-/g, ' ')
+  return { href: translated === path ? href : translated, name: title }
+}
+
+export function QuestionIndex({ lang }: { lang: Lang }) {
+  const t = T[lang]
+  return (
+    <div className="relative z-10 mx-auto max-w-5xl px-4 pb-16 pt-28 sm:px-6">
+      <Breadcrumbs lang={lang} items={[[t.all, base(lang)]]} />
+      <h1 className="mt-4 text-4xl font-bold leading-tight text-white sm:text-5xl">{t.heading}</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-300">{t.intro}</p>
+      {(Object.keys(TOPICS) as Question['topic'][]).map((topic) => (
+        <section key={topic} aria-labelledby={topic} className="mt-12">
+          <h2 id={topic} className="text-2xl font-bold text-white">{TOPICS[topic][lang]}</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {QUESTIONS.filter((question) => question.topic === topic).map((question) => (
+              <li key={question.slug}>
+                <Link href={`${base(lang)}/${question.slug}`} className="block h-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-purple-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400">
+                  <h3 className="text-lg font-semibold text-white">{question[lang].q}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-300">{question[lang].short}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+export function QuestionPage({ question, lang }: { question: Question; lang: Lang }) {
+  const t = T[lang]
+  const answer = question[lang]
+  const related = QUESTIONS.filter((other) => other.topic === question.topic && other !== question).slice(0, 4)
+  return (
+    <article className="relative z-10 mx-auto max-w-3xl px-4 pb-16 pt-28 text-lg leading-relaxed text-gray-200 sm:px-6">
+      <Breadcrumbs lang={lang} items={[[t.all, base(lang)], [answer.q, `${base(lang)}/${question.slug}`]]} />
+      <h1 className="mt-4 text-4xl font-bold leading-tight text-white sm:text-5xl">{answer.q}</h1>
+      <p className="mt-6 text-xl font-medium leading-relaxed text-white sm:text-2xl">{answer.short}</p>
+      {question.live && <LiveDistance body={question.live} lang={lang} />}
+      {answer.body.map((paragraph) => <p key={paragraph} className="mt-5">{paragraph}</p>)}
+      <div className="mt-8">
+        <ShareButton title={answer.q} label={t.share} />
+      </div>
+
+      <h2 className="mt-12 text-2xl font-bold text-white">{t.more}</h2>
+      <ul className="mt-3">
+        {question.more.map((href) => {
+          const link = nameOf(href, lang)
+          return <li key={href}><Link href={link.href} className="inline-block py-1.5 text-purple-300 underline-offset-4 hover:underline">{link.name}</Link></li>
+        })}
+      </ul>
+      <h2 className="mt-10 text-2xl font-bold text-white">{t.related}</h2>
+      <ul className="mt-3">
+        {related.map((other) => <li key={other.slug}><Link href={`${base(lang)}/${other.slug}`} className="inline-block py-1.5 text-purple-300 underline-offset-4 hover:underline">{other[lang].q}</Link></li>)}
+      </ul>
+      <h2 className="mt-10 text-lg font-semibold text-white">{t.sources}</h2>
+      <ul className="mt-2 text-base text-gray-400">
+        {question.sources.map((id) => <li key={id}><a href={SOURCES[id][1]} rel="noopener" target="_blank" className="inline-block py-1 underline underline-offset-4 hover:text-white" dir="ltr">{SOURCES[id][0]}</a></li>)}
+      </ul>
+    </article>
+  )
+}

@@ -220,24 +220,27 @@ function updateStreak(stats: PlayerStats): PlayerStats {
   }
   
   const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0]
-  
-  if (lastLogin === yesterday) {
-    // Consecutive day!
+  const consecutive = lastLogin === yesterday
+
+  if (consecutive) {
     stats.currentStreak++
     if (stats.currentStreak > stats.longestStreak) {
       stats.longestStreak = stats.currentStreak
     }
-    
-    // Award streak bonus
-    awardXP(stats.currentStreak * XP_REWARDS.STREAK_BONUS, 'Daily Login Streak!')
   } else {
     // Streak broken
     stats.currentStreak = 1
   }
-  
+
   stats.lastLoginDate = today
   savePlayerStats(stats)
-  
+
+  if (consecutive) {
+    // Only now that today's login is saved: awardXP reads the stats back through
+    // getPlayerStats, which would otherwise run this update again, without end.
+    awardXP(stats.currentStreak * XP_REWARDS.STREAK_BONUS, 'Daily Login Streak!')
+    return safeGetJSON<PlayerStats>(STORAGE_KEY_STATS, stats)
+  }
   return stats
 }
 

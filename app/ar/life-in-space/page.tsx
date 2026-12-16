@@ -1,21 +1,24 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/life-in-space')
 
 export default function LifeInSpacePage() {
   return (
     <PageTemplate
-      title="Life in Space"
-      subtitle="Adapting to the Final Frontier"
+      title="الحياة في الفضاء"
+      subtitle="التأقلم مع الحدود الأخيرة"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Life in Space"
+      heroImageAlt="الحياة في الفضاء"
       didYouKnow={[
-        "Astronauts can grow 2 inches taller in space due to spinal decompression!",
-        "Astronauts must exercise 2.5 hours daily to prevent muscle and bone loss.",
-        "Food tastes different in space - astronauts prefer spicy foods!",
-        "Astronauts see 16 sunrises and sunsets every day on the ISS!",
+        "قد يزداد طول رائد الفضاء بنحو 5 سنتيمترات في الفضاء، لأن العمود الفقري يتمدد!",
+        "على رواد الفضاء أن يتمرنوا 2.5 ساعة كل يوم لمنع فقدان العضلات والعظام.",
+        "طعم الطعام يختلف في الفضاء، ويفضّل رواد الفضاء الأطعمة الحارة!",
+        "يرى رواد الفضاء 16 شروقاً وغروباً كل يوم على محطة الفضاء الدولية!",
       ]}
       sections={[
         {
-          title: "Microgravity Effects",
+          title: "آثار انعدام الوزن",
           content: (
             <div className="space-y-4">
               <p>Living in space affects the human body in many ways:</p>
@@ -30,25 +33,25 @@ export default function LifeInSpacePage() {
           ),
         },
         {
-          title: "Daily Life",
-          content: "Astronauts follow strict routines to maintain health and productivity. They exercise for 2.5 hours daily using specialized equipment. Meals are carefully planned and packaged. Sleep requires being strapped down in sleeping bags. Personal hygiene uses no-rinse products and special equipment. Despite challenges, astronauts describe the experience as transformative, with stunning views of Earth.",
+          title: "الحياة اليومية",
+          content: "يتبع رواد الفضاء روتيناً صارماً للحفاظ على صحتهم وإنتاجيتهم. يتمرنون 2.5 ساعة كل يوم بأجهزة خاصة. وتُخطَّط وجباتهم بعناية وتُعبَّأ في عبوات. وللنوم يربطون أنفسهم داخل أكياس نوم. وللنظافة الشخصية يستخدمون منتجات لا تحتاج إلى شطف ومعدات خاصة. ومع هذه الصعوبات، يصف رواد الفضاء التجربة بأنها تغيّرهم من الداخل، ويتحدثون عن مناظر مذهلة للأرض.",
         },
         {
-          title: "Future Habitats",
-          content: "Future space habitats must be self-sustaining, with closed-loop life support systems that recycle air, water, and waste. They'll need radiation shielding, artificial gravity (possibly through rotation), and the ability to grow food. These habitats will be essential for long-term space missions and eventual colonization of Mars and beyond. 3D printing could build habitats using local materials.",
+          title: "مساكن المستقبل",
+          content: "يجب أن تكتفي مساكن الفضاء المستقبلية بنفسها، بأنظمة دعم حياة مغلقة تعيد تدوير الهواء والماء والنفايات. وستحتاج إلى حماية من الإشعاع، وجاذبية صناعية (ربما بالدوران)، وإمكانية زراعة الغذاء. ستكون هذه المساكن ضرورية للمهمات الطويلة في الفضاء، ولاستيطان المريخ وما بعده في النهاية. ويمكن للطباعة ثلاثية الأبعاد أن تبني المساكن من مواد محلية.",
         }
       ]}
       facts={[
-        { fact: "Astronauts exercise 2.5 hours daily", icon: "💪" },
-        { fact: "Food must be specially prepared for space", icon: "🍽️" },
-        { fact: "Sleep requires being strapped down", icon: "😴" },
-        { fact: "Water is recycled from air and waste", icon: "💧" },
+        { fact: "رواد الفضاء يتمرنون 2.5 ساعة كل يوم", icon: "💪" },
+        { fact: "يجب تحضير الطعام بطريقة خاصة للفضاء", icon: "🍽️" },
+        { fact: "النوم يحتاج إلى الربط بإحكام", icon: "😴" },
+        { fact: "الماء يُعاد تدويره من الهواء والنفايات", icon: "💧" },
       ]}
       relatedLinks={[
-        { name: "Astronauts", href: "/ar/astronauts" },
-        { name: "Space Stations", href: "/ar/space-stations" },
-        { name: "Mars", href: "/ar/mars" },
-        { name: "Future Missions", href: "/ar/future-missions" }
+        { name: "رواد الفضاء", href: "/ar/astronauts" },
+        { name: "محطات الفضاء", href: "/ar/space-stations" },
+        { name: "المريخ", href: "/ar/mars" },
+        { name: "المهمات المستقبلية", href: "/ar/future-missions" }
       ]}
     />
   )

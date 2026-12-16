@@ -2,11 +2,9 @@ import Link from 'next/link'
 import CanvasStarfield from '@/components/space/CanvasStarfield'
 import { spaceSections } from '@/data/spaceSections'
 import '@/app/space/space-page.css'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'Space Home',
-  description: 'A single Space Home portal that gathers every section in one place.',
-}
+export const metadata = pageMetadata('/space/home')
 
 export default function SpaceHomePage() {
   const sectionCards = spaceSections.filter((section) => section.key !== 'home')

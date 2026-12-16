@@ -1,16 +1,19 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/space-history')
 
 export default function SpaceHistoryPage() {
   return (
     <PageTemplate
-      title="Space History"
-      subtitle="The Journey of Human Space Exploration"
+      title="تاريخ الفضاء"
+      subtitle="رحلة الإنسان في استكشاف الفضاء"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Space History"
+      heroImageAlt="تاريخ الفضاء"
       timeline={[
         { year: '1957', title: 'Sputnik 1', description: 'First artificial satellite launched by the Soviet Union, beginning the Space Age', icon: '🛰️' },
-        { year: '1961', title: 'Yuri Gagarin', description: 'First human in space - "Let\'s go!"', icon: '👨‍🚀' },
-        { year: '1969', title: 'Apollo 11', description: 'First humans land on the Moon - "That\'s one small step..."', icon: '🌙' },
+        { year: '1961', title: 'Yuri Gagarin', description: 'First human in space - "هيا بنا!"', icon: '👨‍🚀' },
+        { year: '1969', title: 'Apollo 11', description: 'First humans land on the Moon - "هذه خطوة صغيرة..."', icon: '🌙' },
         { year: '1971', title: 'Salyut 1', description: 'First space station launched', icon: '🛰️' },
         { year: '1981', title: 'Space Shuttle', description: 'First reusable spacecraft launches', icon: '🚀' },
         { year: '1990', title: 'Hubble Launch', description: 'Space telescope revolutionizes astronomy', icon: '🔭' },
@@ -19,7 +22,7 @@ export default function SpaceHistoryPage() {
       ]}
       sections={[
         {
-          title: "The Space Race",
+          title: "سباق الفضاء",
           content: (
             <div className="space-y-4">
               <p>The Space Race began during the Cold War between the United States and the Soviet Union, driving rapid advances in space technology:</p>
@@ -34,21 +37,21 @@ export default function SpaceHistoryPage() {
           ),
         },
         {
-          title: "International Cooperation",
-          content: "Space exploration has evolved from competition to cooperation. The International Space Station represents collaboration between NASA, Roscosmos, ESA, JAXA, and CSA. Missions like the James Webb Space Telescope involve international partnerships. This global cooperation is essential for tackling the challenges and costs of space exploration while sharing knowledge and discoveries. Today, over 70 countries have space programs.",
+          title: "التعاون الدولي",
+          content: "تحوّل استكشاف الفضاء من المنافسة إلى التعاون. فمحطة الفضاء الدولية ثمرة تعاون بين ناسا ووكالة الفضاء الروسية (روسكوزموس) ووكالة الفضاء الأوروبية ووكالة الفضاء اليابانية ووكالة الفضاء الكندية. وتقوم مهمات مثل تلسكوب جيمس ويب الفضائي (James Webb) على شراكات دولية. وهذا التعاون العالمي ضروري لمواجهة تحديات استكشاف الفضاء وتكاليفه، ولتبادل المعرفة والاكتشافات. واليوم لدى أكثر من 70 دولة برامج فضائية.",
         }
       ]}
       facts={[
-        { fact: "Sputnik 1 was the size of a beach ball", icon: "🏐" },
-        { fact: "12 humans have walked on the Moon", icon: "👣" },
-        { fact: "The Space Shuttle flew 135 missions", icon: "🚀" },
-        { fact: "Over 600 people have traveled to space", icon: "👨‍🚀" },
+        { fact: "كان حجم سبوتنيك 1 مثل حجم كرة الشاطئ", icon: "🏐" },
+        { fact: "مشى 12 إنسانًا على القمر", icon: "👣" },
+        { fact: "نفّذ مكوك الفضاء 135 مهمة", icon: "🚀" },
+        { fact: "سافر أكثر من 600 شخص إلى الفضاء", icon: "👨‍🚀" },
       ]}
       relatedLinks={[
-        { name: "Missions", href: "/ar/missions" },
-        { name: "Astronauts", href: "/ar/astronauts" },
-        { name: "Space Stations", href: "/ar/space-stations" },
-        { name: "Future Missions", href: "/ar/future-missions" }
+        { name: "المهمات الفضائية", href: "/ar/missions" },
+        { name: "رواد الفضاء", href: "/ar/astronauts" },
+        { name: "المحطات الفضائية", href: "/ar/space-stations" },
+        { name: "مهمات المستقبل", href: "/ar/future-missions" }
       ]}
     />
   )

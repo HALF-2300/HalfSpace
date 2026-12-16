@@ -1,48 +1,51 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/rogue-planets')
 
 export default function RoguePlanetsPage() {
   return (
     <PageTemplate
-      title="Rogue Planets"
-      subtitle="Planets Without Stars"
+      title="الكواكب التائهة"
+      subtitle="كواكب بلا نجوم"
       heroImage="https://images-assets.nasa.gov/image/PIA22094/PIA22094~orig.jpg"
-      heroImageAlt="Rogue Planets"
+      heroImageAlt="الكواكب التائهة"
       didYouKnow={[
-        "Rogue planets drift through space without orbiting a star!",
-        "There may be billions of rogue planets in our galaxy!",
-        "Rogue planets can be ejected from their star systems!",
-        "Some rogue planets may have formed independently in space!",
+        "تهيم الكواكب التائهة في الفضاء من دون أن تدور حول نجم!",
+        "قد يوجد مليارات الكواكب التائهة في مجرتنا!",
+        "قد تُقذف الكواكب التائهة خارج أنظمتها النجمية!",
+        "قد تكون بعض الكواكب التائهة تكوّنت وحدها في الفضاء!",
       ]}
       sections={[
         {
-          title: "What Are Rogue Planets?",
-          content: "Rogue planets, also called free-floating or orphan planets, are planetary-mass objects that don't orbit a star. They drift through interstellar space, untethered to any stellar system. Rogue planets can form in two ways: they may be ejected from their original star systems due to gravitational interactions, or they may form independently from collapsing clouds of gas and dust, similar to how stars form.",
+          title: "ما هي الكواكب التائهة؟",
+          content: "الكواكب التائهة، وتسمى أيضاً الكواكب الحرة أو اليتيمة، أجرام بكتلة الكواكب لا تدور حول نجم. تهيم في الفضاء بين النجوم من غير أن ترتبط بأي نظام نجمي. وتتكوّن بطريقتين: قد تُقذف من نظامها النجمي الأصلي بسبب تفاعلات الجاذبية، أو قد تتكوّن وحدها من انهيار سحب الغاز والغبار، كما تتكوّن النجوم.",
           image: "https://images-assets.nasa.gov/image/PIA22094/PIA22094~orig.jpg",
-          imageAlt: "Rogue Planet drifting through space"
+          imageAlt: "كوكب تائه يهيم في الفضاء"
         },
         {
-          title: "Discovery",
-          content: "Rogue planets are extremely difficult to detect because they don't emit much light and aren't near stars to illuminate them. They're typically discovered through gravitational microlensing, where the planet's gravity bends light from background stars. The first confirmed rogue planets were discovered in the 2010s. There may be billions of them in our galaxy alone.",
+          title: "الاكتشاف",
+          content: "يصعب جداً رصد الكواكب التائهة، لأنها لا تصدر ضوءاً كثيراً، ولا يوجد قربها نجم يضيئها. وتُكتشف عادة بالعدسة الثقالية الميكروية، حيث تحني جاذبية الكوكب ضوء نجوم خلفه. وقد اكتُشفت أولى الكواكب التائهة المؤكدة في العقد الثاني من القرن الحادي والعشرين. وقد يوجد منها مليارات في مجرتنا وحدها.",
           image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000284/GSFC_20171208_Archive_e000284~orig.jpg",
-          imageAlt: "Gravitational microlensing detection"
+          imageAlt: "رصد الكواكب التائهة بالعدسة الثقالية الميكروية"
         },
         {
-          title: "Conditions",
-          content: "Rogue planets would be extremely cold without a nearby star to warm them. However, some might retain heat from their formation or from internal processes. Large rogue planets might have thick atmospheres that trap heat, potentially maintaining liquid water on their surfaces. These could potentially harbor life, though detecting it would be extremely challenging.",
+          title: "الظروف",
+          content: "ستكون الكواكب التائهة شديدة البرودة، لأنه لا يوجد نجم قريب يدفئها. لكن بعضها قد يحتفظ بحرارة من وقت تكوّنه أو من عمليات داخلية. وقد يكون لبعض الكواكب الكبيرة منها غلاف جوي سميك يحبس الحرارة، وربما يحافظ على ماء سائل على سطحه. وقد تحتضن هذه الكواكب حياة، لكن رصدها سيكون صعباً جداً.",
           image: "https://images-assets.nasa.gov/image/PIA22095/PIA22095~orig.jpg",
-          imageAlt: "Rogue planet conditions"
+          imageAlt: "ظروف الكواكب التائهة"
         }
       ]}
       facts={[
-        { fact: "Rogue planets may outnumber stars in our galaxy", icon: "📊" },
-        { fact: "Rogue planets are difficult to detect", icon: "🔍" },
-        { fact: "Some rogue planets may have moons", icon: "🌙" },
-        { fact: "Rogue planets travel through interstellar space", icon: "🌌" },
+        { fact: "قد يفوق عدد الكواكب التائهة عدد النجوم في مجرتنا", icon: "📊" },
+        { fact: "يصعب رصد الكواكب التائهة", icon: "🔍" },
+        { fact: "قد يكون لبعض الكواكب التائهة أقمار", icon: "🌙" },
+        { fact: "تسافر الكواكب التائهة في الفضاء بين النجوم", icon: "🌌" },
       ]}
       relatedLinks={[
-        { name: "Exoplanets", href: "/ar/exoplanets" },
-        { name: "Planets", href: "/ar/planets" },
-        { name: "Solar System", href: "/ar/solar-system" }
+        { name: "الكواكب الخارجية", href: "/ar/exoplanets" },
+        { name: "الكواكب", href: "/ar/planets" },
+        { name: "المجموعة الشمسية", href: "/ar/solar-system" }
       ]}
     />
   )

@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/space-debris')
 
 export default function SpaceDebrisPage() {
   return (
     <PageTemplate
-      title="Space Debris"
-      subtitle="The Orbital Junkyard"
+      title="الحطام الفضائي"
+      subtitle="مكب النفايات في المدار"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Space Debris"
+      heroImageAlt="الحطام الفضائي"
       didYouKnow={[
-        "There are over 500,000 pieces of space debris larger than 1 cm!",
-        "Space debris travels at speeds up to 17,500 mph!",
-        "A tiny piece of debris can destroy a satellite!",
-        "Space debris is a growing problem for space exploration!",
+        "يوجد أكثر من مليون قطعة من الحطام الفضائي يزيد حجمها على 1 سم!",
+        "يتحرك الحطام الفضائي بسرعة تصل إلى 17,500 ميل في الساعة!",
+        "قطعة صغيرة من الحطام قد تدمّر قمرًا اصطناعيًا!",
+        "الحطام الفضائي مشكلة متفاقمة أمام استكشاف الفضاء!",
       ]}
       sections={[
         {
-          title: "What is Space Debris?",
-          content: "Space debris, also called space junk, consists of defunct satellites, spent rocket stages, fragments from collisions, and other human-made objects orbiting Earth. There are over 500,000 pieces of debris larger than 1 cm, and millions of smaller pieces. Space debris travels at orbital speeds (up to 17,500 mph), making even small pieces extremely dangerous to spacecraft and satellites.",
+          title: "ما الحطام الفضائي؟",
+          content: "الحطام الفضائي، ويُسمى أيضًا نفايات الفضاء، هو أقمار اصطناعية متوقفة عن العمل، ومراحل صواريخ مستهلكة، وشظايا تصادمات، وأجسام أخرى من صنع الإنسان تدور حول الأرض. وتقدّر وكالة الفضاء الأوروبية وجود أكثر من مليون قطعة يزيد حجمها على 1 سم، وملايين كثيرة من القطع الأصغر. ويتحرك الحطام بسرعات مدارية تصل إلى نحو 28,000 كم في الساعة (17,500 ميل)، ولذلك تصبح حتى القطع الصغيرة شديدة الخطورة على المركبات والأقمار الاصطناعية.",
           image: "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800",
-          imageAlt: "Space Debris"
+          imageAlt: "الحطام الفضائي"
         },
         {
-          title: "The Problem",
-          content: "Space debris poses a serious threat to space operations. Collisions can create more debris in a cascading effect called the Kessler Syndrome. The International Space Station must regularly maneuver to avoid debris. Even tiny pieces can cause catastrophic damage at orbital speeds. As more objects are launched into space, the problem continues to grow.",
+          title: "المشكلة",
+          content: "يشكّل الحطام الفضائي تهديدًا جديًا للعمليات الفضائية. فالتصادمات تولّد حطامًا أكثر في سلسلة متتابعة تُسمى متلازمة كيسلر. وعلى محطة الفضاء الدولية أن تناور بانتظام لتتفادى الحطام. وحتى القطع الصغيرة قد تُحدث أضرارًا جسيمة بسبب السرعات المدارية. وكلما أُطلقت أجسام أكثر إلى الفضاء، ازدادت المشكلة.",
         },
         {
-          title: "Solutions",
-          content: "Efforts are underway to address space debris: designing satellites to deorbit after their missions, developing debris removal technologies, and international guidelines for space operations. Some proposed solutions include space nets, harpoons, and lasers to remove debris. Preventing future debris creation is as important as cleaning up existing debris.",
+          title: "الحلول",
+          content: "تجري جهود لمعالجة المشكلة: تصميم أقمار اصطناعية تغادر مدارها بعد انتهاء مهمتها، وتطوير تقنيات لإزالة الحطام، ووضع إرشادات دولية للعمليات الفضائية. ومن الحلول المقترحة شباك فضائية ورماح وأشعة ليزر لإزالة الحطام. ومنع تكوّن حطام جديد لا يقل أهمية عن تنظيف الحطام الموجود.",
         }
       ]}
       facts={[
-        { fact: "Over 500,000 pieces of debris are tracked", icon: "📊" },
-        { fact: "Debris travels at 17,500 mph", icon: "⚡" },
-        { fact: "The ISS maneuvers to avoid debris", icon: "🛰️" },
-        { fact: "Debris removal is an active area of research", icon: "🔧" },
+        { fact: "يجري تتبّع نحو 40,000 جسم في المدار، منها أقمار اصطناعية عاملة", icon: "📊" },
+        { fact: "يتحرك الحطام بسرعة 17,500 ميل في الساعة", icon: "⚡" },
+        { fact: "تناور محطة الفضاء الدولية لتتفادى الحطام", icon: "🛰️" },
+        { fact: "إزالة الحطام مجال بحث نشط", icon: "🔧" },
       ]}
       relatedLinks={[
-        { name: "Space Stations", href: "/ar/space-stations" },
-        { name: "Space Technology", href: "/ar/space-technology" },
-        { name: "Missions", href: "/ar/missions" }
+        { name: "المحطات الفضائية", href: "/ar/space-stations" },
+        { name: "تقنيات الفضاء", href: "/ar/space-technology" },
+        { name: "المهمات الفضائية", href: "/ar/missions" }
       ]}
     />
   )

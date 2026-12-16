@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/universe-structure')
 
 export default function UniverseStructurePage() {
   return (
@@ -10,7 +13,7 @@ export default function UniverseStructurePage() {
       didYouKnow={[
         "The universe has a web-like structure called the cosmic web!",
         "Galaxies form clusters, which form superclusters!",
-        "The largest structures are hundreds of millions of light-years across!",
+        "The largest structures are more than a billion light-years across!",
         "Vast cosmic voids separate the filaments of the cosmic web!",
       ]}
       sections={[
@@ -26,11 +29,11 @@ export default function UniverseStructurePage() {
         },
         {
           title: "Scale",
-          content: "The cosmic web spans the observable universe. Filaments can be hundreds of millions of light-years long, while voids can be hundreds of millions of light-years across. The largest known structure, the Hercules-Corona Borealis Great Wall, is about 10 billion light-years across. Understanding this structure helps us understand the universe's evolution and composition.",
+          content: "The cosmic web spans the observable universe. Filaments can be hundreds of millions of light-years long, while voids can be hundreds of millions of light-years across. The largest structure ever claimed, the Hercules-Corona Borealis Great Wall, would be about 10 billion light-years across, but astronomers disagree on whether it is real. Understanding this structure helps us understand the universe's evolution and composition.",
         }
       ]}
       facts={[
-        { fact: "The cosmic web is the largest known structure", icon: "🌌" },
+        { fact: "The cosmic web stretches across the whole observable universe", icon: "🌌" },
         { fact: "Voids are nearly empty of matter", icon: "🕳️" },
         { fact: "Filaments contain most of the universe's galaxies", icon: "⭐" },
         { fact: "Dark matter shapes the cosmic web", icon: "🌑" },

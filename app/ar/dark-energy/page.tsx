@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/dark-energy')
 
 export default function DarkEnergyPage() {
   return (
     <PageTemplate
-      title="Dark Energy"
-      subtitle="The Accelerating Universe"
+      title="الطاقة المظلمة"
+      subtitle="الكون المتسارع"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Dark Energy"
+      heroImageAlt="الطاقة المظلمة"
       didYouKnow={[
-        "Dark energy makes up 68% of the universe!",
-        "Dark energy is causing the universe to expand faster and faster!",
-        "Dark energy was discovered in 1998 through supernova observations!",
-        "We don't know what dark energy is - it's one of the biggest mysteries in physics!",
+        "الطاقة المظلمة تشكل 68% من الكون!",
+        "الطاقة المظلمة تجعل الكون يتمدد بسرعة متزايدة!",
+        "اكتُشفت الطاقة المظلمة عام 1998 من رصد المستعرات العظمى!",
+        "لا نعرف ما هي الطاقة المظلمة، وهي من أكبر ألغاز الفيزياء!",
       ]}
       sections={[
         {
-          title: "What is Dark Energy?",
-          content: "Dark energy is a mysterious form of energy that makes up about 68% of the universe and is causing the universe's expansion to accelerate. Unlike dark matter, dark energy doesn't clump together but is uniformly distributed throughout space. We can't see or directly detect dark energy, but we know it exists from its effects on the universe's expansion. It's one of the greatest unsolved mysteries in physics.",
+          title: "ما هي الطاقة المظلمة؟",
+          content: "الطاقة المظلمة شكل غامض من الطاقة، تشكل نحو 68% من الكون، وتجعل تمدده يتسارع. وعلى عكس المادة المظلمة، لا تتكتل الطاقة المظلمة، بل تتوزع بانتظام في الفضاء كله. لا نستطيع رؤيتها ولا رصدها مباشرة، لكننا نعرف أنها موجودة من أثرها في تمدد الكون. وهي من أكبر الألغاز التي لم تُحل في الفيزياء.",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Dark Energy"
+          imageAlt: "الطاقة المظلمة"
         },
         {
-          title: "Discovery",
-          content: "Dark energy was discovered in 1998 when astronomers observed distant supernovae and found that the universe's expansion was accelerating, not slowing down as expected. This discovery was completely unexpected and earned the researchers the 2011 Nobel Prize in Physics. The acceleration suggests that something is counteracting gravity on the largest scales.",
+          title: "الاكتشاف",
+          content: "اكتُشفت الطاقة المظلمة عام 1998، حين رصد الفلكيون مستعرات عظمى بعيدة ووجدوا أن تمدد الكون يتسارع، لا يتباطأ كما كان متوقعًا. كان هذا الاكتشاف غير متوقع تمامًا، ونال الباحثون عنه جائزة نوبل في الفيزياء عام 2011. ويدل التسارع على أن شيئًا ما يقاوم الجاذبية على أكبر المقاييس.",
         },
         {
-          title: "The Cosmological Constant",
-          content: "One explanation for dark energy is Einstein's cosmological constant - a form of energy inherent to space itself. As space expands, more space is created, and with it more dark energy. This would cause the expansion to accelerate. However, the value of this energy density is puzzling - it's much smaller than theoretical predictions, leading to what's called the 'cosmological constant problem.'",
+          title: "الثابت الكوني",
+          content: "أحد التفسيرات للطاقة المظلمة هو الثابت الكوني الذي اقترحه أينشتاين، وهو شكل من الطاقة ملازم للفضاء نفسه. حين يتمدد الفضاء يتكوّن فضاء أكثر، ومعه طاقة مظلمة أكثر. وهذا يجعل التمدد يتسارع. لكن قيمة كثافة هذه الطاقة محيّرة، فهي أصغر بكثير من التوقعات النظرية، وهذا ما يسمى «مشكلة الثابت الكوني».",
         }
       ]}
       facts={[
-        { fact: "Dark energy is 68% of the universe", icon: "🌑" },
-        { fact: "Dark energy's density appears constant", icon: "📊" },
-        { fact: "Dark energy will determine the universe's ultimate fate", icon: "🔮" },
-        { fact: "Understanding dark energy is a major goal of cosmology", icon: "🎯" },
+        { fact: "الطاقة المظلمة 68% من الكون", icon: "🌑" },
+        { fact: "تبدو كثافة الطاقة المظلمة ثابتة", icon: "📊" },
+        { fact: "ستحدد الطاقة المظلمة المصير النهائي للكون", icon: "🔮" },
+        { fact: "فهم الطاقة المظلمة هدف رئيسي لعلم الكونيات", icon: "🎯" },
       ]}
       relatedLinks={[
-        { name: "Cosmology", href: "/ar/cosmology" },
-        { name: "Dark Matter", href: "/ar/dark-matter" },
-        { name: "Big Bang", href: "/ar/big-bang" }
+        { name: "علم الكونيات", href: "/ar/cosmology" },
+        { name: "المادة المظلمة", href: "/ar/dark-matter" },
+        { name: "الانفجار العظيم", href: "/ar/big-bang" }
       ]}
     />
   )

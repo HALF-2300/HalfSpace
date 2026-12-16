@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/cosmic-microwave-background')
 
 export default function CosmicMicrowaveBackgroundPage() {
   return (
     <PageTemplate
-      title="Cosmic Microwave Background"
-      subtitle="Echo of the Big Bang"
+      title="إشعاع الخلفية الكونية الميكروي"
+      subtitle="صدى الانفجار العظيم"
       heroImage="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920"
-      heroImageAlt="Cosmic Microwave Background"
+      heroImageAlt="إشعاع الخلفية الكونية الميكروي"
       didYouKnow={[
-        "The CMB is leftover radiation from 380,000 years after the Big Bang!",
-        "The CMB temperature is 2.7 Kelvin (-270°C)!",
-        "The CMB fills the entire universe uniformly!",
-        "Tiny fluctuations in the CMB led to galaxy formation!",
+        "هذا الإشعاع بقايا ضوء من زمن كان فيه عمر الكون 380,000 سنة بعد الانفجار العظيم!",
+        "درجة حرارة هذا الإشعاع 2.7 كلفن (-270 درجة مئوية)!",
+        "يملأ هذا الإشعاع الكون كله بالتساوي!",
+        "تقلبات صغيرة في هذا الإشعاع قادت إلى تكوّن المجرات!",
       ]}
       sections={[
         {
-          title: "What is the CMB?",
-          content: "The Cosmic Microwave Background (CMB) is the oldest light in the universe, leftover radiation from when the universe was only 380,000 years old. At that time, the universe cooled enough for atoms to form, and light could travel freely for the first time. This 'first light' has been traveling through space for 13.8 billion years and now appears as microwave radiation filling the entire universe.",
+          title: "ما هو إشعاع الخلفية الكونية الميكروي؟",
+          content: "إشعاع الخلفية الكونية الميكروي هو أقدم ضوء في الكون، وهو إشعاع متبقٍّ من زمن كان فيه عمر الكون 380,000 سنة فقط. في ذلك الوقت برد الكون بما يكفي لتتكون الذرات، فصار الضوء يسير بحرية لأول مرة. ظل «الضوء الأول» هذا يسافر في الفضاء 13.8 مليار سنة، ويظهر لنا الآن إشعاعًا ميكرويًا يملأ الكون كله.",
           image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800",
-          imageAlt: "Cosmic Microwave Background"
+          imageAlt: "إشعاع الخلفية الكونية الميكروي"
         },
         {
-          title: "Discovery",
-          content: "The CMB was accidentally discovered in 1965 by Arno Penzias and Robert Wilson at Bell Labs. They detected a persistent microwave signal coming from all directions in the sky. Initially thought to be interference, they realized it was cosmic radiation predicted by the Big Bang theory. This discovery earned them the 1978 Nobel Prize in Physics and provided strong evidence for the Big Bang.",
+          title: "الاكتشاف",
+          content: "اكتشف أرنو بنزياس وروبرت ويلسون هذا الإشعاع بالصدفة عام 1965 في مختبرات بل. رصدا إشارة ميكروية ثابتة تأتي من كل اتجاهات السماء. ظنّاها في البداية تشويشًا، ثم أدركا أنها إشعاع كوني تنبأت به نظرية الانفجار العظيم. نال الاكتشاف جائزة نوبل في الفيزياء عام 1978، وقدّم دليلًا قويًا على الانفجار العظيم.",
         },
         {
-          title: "Tiny Fluctuations",
-          content: "The CMB is remarkably uniform, but tiny temperature variations (about 0.00001°C) reveal the seeds of cosmic structure. These fluctuations represent density variations in the early universe that grew through gravity to form galaxies, stars, and planets. The pattern of these fluctuations tells us about the universe's composition, age, and geometry.",
+          title: "تقلبات صغيرة",
+          content: "هذا الإشعاع متجانس إلى حد كبير، لكن فروقًا صغيرة جدًا في درجة الحرارة (نحو جزء من 100,000) تكشف بذور بنية الكون. تمثل هذه التقلبات فروقًا في الكثافة في الكون المبكر، نمت بفعل الجاذبية حتى كوّنت المجرات والنجوم والكواكب. ويخبرنا نمط هذه التقلبات عن تركيب الكون وعمره وشكله الهندسي.",
         }
       ]}
       facts={[
-        { fact: "The CMB is visible in all directions", icon: "👁️" },
-        { fact: "CMB temperature is 2.725 Kelvin", icon: "🌡️" },
-        { fact: "The CMB reveals the universe's age and composition", icon: "🔍" },
-        { fact: "Planck satellite mapped the CMB in detail", icon: "🛰️" },
+        { fact: "يمكن رصد الإشعاع في كل الاتجاهات", icon: "👁️" },
+        { fact: "درجة حرارة الإشعاع 2.725 كلفن", icon: "🌡️" },
+        { fact: "يكشف الإشعاع عمر الكون وتركيبه", icon: "🔍" },
+        { fact: "رسم القمر الصناعي بلانك (Planck) خريطة مفصلة للإشعاع", icon: "🛰️" },
       ]}
       relatedLinks={[
-        { name: "Big Bang", href: "/ar/big-bang" },
-        { name: "Cosmology", href: "/ar/cosmology" },
-        { name: "Dark Matter", href: "/ar/dark-matter" }
+        { name: "الانفجار العظيم", href: "/ar/big-bang" },
+        { name: "علم الكونيات", href: "/ar/cosmology" },
+        { name: "المادة المظلمة", href: "/ar/dark-matter" }
       ]}
     />
   )

@@ -1,48 +1,51 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/habitable-zone')
 
 export default function HabitableZonePage() {
   return (
     <PageTemplate
-      title="Habitable Zone"
-      subtitle="The Goldilocks Zone"
+      title="النطاق الصالح للحياة"
+      subtitle="نطاق غولديلوكس"
       heroImage="https://images-assets.nasa.gov/image/PIA22095/PIA22095~orig.jpg"
-      heroImageAlt="Habitable Zone"
+      heroImageAlt="النطاق الصالح للحياة"
       didYouKnow={[
-        "The habitable zone is where liquid water can exist on a planet's surface!",
-        "Earth is in the Sun's habitable zone!",
-        "The habitable zone depends on the star's size and temperature!",
-        "Some moons might be habitable even if their planets aren't!",
+        "النطاق الصالح للحياة هو المنطقة التي يمكن أن يوجد فيها الماء السائل على سطح الكوكب!",
+        "الأرض تقع في النطاق الصالح للحياة حول الشمس!",
+        "يعتمد النطاق الصالح للحياة على حجم النجم ودرجة حرارته!",
+        "قد تصلح بعض الأقمار للحياة حتى لو لم تصلح كواكبها!",
       ]}
       sections={[
         {
-          title: "What is the Habitable Zone?",
-          content: "The habitable zone, also called the Goldilocks zone, is the region around a star where conditions might be right for liquid water to exist on a planet's surface - a key requirement for life as we know it. It's called the Goldilocks zone because conditions are 'just right' - not too hot, not too cold. The zone's location depends on the star's size and temperature.",
+          title: "ما هو النطاق الصالح للحياة؟",
+          content: "النطاق الصالح للحياة، ويسمى أيضاً «نطاق غولديلوكس»، هو المنطقة حول النجم التي قد تسمح بوجود الماء السائل على سطح كوكب. والماء السائل شرط أساسي للحياة كما نعرفها. سُمّي بهذا الاسم لأن الظروف فيه «مناسبة تماماً»، فلا حرارة شديدة ولا برد شديد. ويتحدد موقع هذا النطاق بحجم النجم ودرجة حرارته.",
           image: "https://images-assets.nasa.gov/image/PIA22095/PIA22095~orig.jpg",
-          imageAlt: "Habitable zone around a star"
+          imageAlt: "النطاق الصالح للحياة حول نجم"
         },
         {
-          title: "Earth's Position",
-          content: "Earth is located in the Sun's habitable zone, which extends from about 0.95 to 1.37 astronomical units (AU). Venus is too close (too hot), and Mars is on the outer edge (too cold, though it may have been warmer in the past). The habitable zone isn't fixed - as stars age and change, their habitable zones shift.",
+          title: "موقع الأرض",
+          content: "تقع الأرض في النطاق الصالح للحياة حول الشمس، وهو يمتد من نحو 0.95 إلى 1.37 وحدة فلكية. الزهرة قريبة جداً من الشمس فهي شديدة الحرارة، والمريخ عند الحافة الخارجية فهو شديد البرودة، مع أنه ربما كان أدفأ في الماضي. وهذا النطاق ليس ثابتاً، فكلما تقدمت النجوم في العمر وتغيرت، تحرك نطاقها الصالح للحياة.",
           image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000263/GSFC_20171208_Archive_e000263~orig.jpg",
-          imageAlt: "Earth in the habitable zone"
+          imageAlt: "الأرض في النطاق الصالح للحياة"
         },
         {
-          title: "Search for Life",
-          content: "Finding planets in habitable zones is a major focus of exoplanet research. The James Webb Space Telescope can analyze the atmospheres of exoplanets in habitable zones, searching for biosignatures - chemical signs of life. However, being in the habitable zone doesn't guarantee a planet is habitable - other factors like atmosphere, magnetic field, and geological activity also matter.",
+          title: "البحث عن الحياة",
+          content: "العثور على كواكب في النطاقات الصالحة للحياة هدف رئيسي في دراسة الكواكب الخارجية. يستطيع تلسكوب جيمس ويب الفضائي (James Webb) تحليل أغلفة الكواكب الخارجية الجوية في هذه النطاقات بحثاً عن البصمات الحيوية، وهي علامات كيميائية على وجود الحياة. لكن وجود الكوكب في النطاق الصالح للحياة لا يضمن أنه صالح للحياة. فهناك عوامل أخرى مهمة، مثل الغلاف الجوي والمجال المغناطيسي والنشاط الجيولوجي.",
           image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000284/GSFC_20171208_Archive_e000284~orig.jpg",
-          imageAlt: "James Webb Space Telescope searching for life"
+          imageAlt: "تلسكوب جيمس ويب الفضائي يبحث عن الحياة"
         }
       ]}
       facts={[
-        { fact: "The habitable zone varies with star type", icon: "⭐" },
-        { fact: "Earth is perfectly positioned in the habitable zone", icon: "🌍" },
-        { fact: "Some exoplanets are in habitable zones", icon: "🪐" },
-        { fact: "Moons can be habitable even if planets aren't", icon: "🌙" },
+        { fact: "يختلف النطاق الصالح للحياة باختلاف نوع النجم", icon: "⭐" },
+        { fact: "الأرض في موقع مثالي داخل النطاق الصالح للحياة", icon: "🌍" },
+        { fact: "بعض الكواكب الخارجية تقع في نطاقات صالحة للحياة", icon: "🪐" },
+        { fact: "قد تصلح الأقمار للحياة حتى لو لم تصلح كواكبها", icon: "🌙" },
       ]}
       relatedLinks={[
-        { name: "Exoplanets", href: "/ar/exoplanets" },
-        { name: "Earth", href: "/ar/earth" },
-        { name: "Mars", href: "/ar/mars" }
+        { name: "الكواكب الخارجية", href: "/ar/exoplanets" },
+        { name: "الأرض", href: "/ar/earth" },
+        { name: "المريخ", href: "/ar/mars" }
       ]}
     />
   )

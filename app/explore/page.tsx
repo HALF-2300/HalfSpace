@@ -1,11 +1,9 @@
 import React from 'react'
 import Link from 'next/link'
 import SimplePageLayout from '@/components/SimplePageLayout'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'Explore Space: Complete Information Guide | Space Explorer',
-  description: 'Comprehensive guide to everything about space - discoveries, distant stars, life search, phenomena, and more.',
-}
+export const metadata = pageMetadata('/explore')
 
 const spaceTopics = [
   {

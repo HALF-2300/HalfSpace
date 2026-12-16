@@ -27,6 +27,8 @@ const images = [
 const tileSets = [
   ['moon', trek('Moon', 'LRO_WAC_Mosaic_Global_303ppd_v02')],
   ['mars', trek('Mars', 'Mars_Viking_MDIM21_ClrMosaic_global_232m')],
+  // MESSENGER MDIS monochrome basemap: Mercury's true appearance is grey; the colour mosaics are enhanced.
+  ['mercury', trek('Mercury', 'Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m')],
 ]
 
 async function exists(file) {

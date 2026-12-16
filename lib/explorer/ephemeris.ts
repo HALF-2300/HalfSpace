@@ -52,6 +52,22 @@ interface OrbitalElements {
 
 /** JPL approximate elements, Table 1 (1800 AD – 2050 AD), J2000 ecliptic and equinox. */
 const PLANET_ELEMENTS = {
+  mercury: {
+    a: [0.38709927, 0.00000037],
+    e: [0.20563593, 0.00001906],
+    I: [7.00497902, -0.00594749],
+    L: [252.2503235, 149472.67411175],
+    varpi: [77.45779628, 0.16047689],
+    node: [48.33076593, -0.12534081],
+  },
+  venus: {
+    a: [0.72333566, 0.0000039],
+    e: [0.00677672, -0.00004107],
+    I: [3.39467605, -0.0007889],
+    L: [181.9790995, 58517.81538729],
+    varpi: [131.60246718, 0.00268329],
+    node: [76.67984255, -0.27769418],
+  },
   emb: {
     a: [1.00000261, 0.00000562],
     e: [0.01671123, -0.00004392],
@@ -75,6 +91,30 @@ const PLANET_ELEMENTS = {
     L: [34.39644051, 3034.74612775],
     varpi: [14.72847983, 0.21252668],
     node: [100.47390909, 0.20469106],
+  },
+  saturn: {
+    a: [9.53667594, -0.0012506],
+    e: [0.05386179, -0.00050991],
+    I: [2.48599187, 0.00193609],
+    L: [49.95424423, 1222.49362201],
+    varpi: [92.59887831, -0.41897216],
+    node: [113.66242448, -0.28867794],
+  },
+  uranus: {
+    a: [19.18916464, -0.00196176],
+    e: [0.04725744, -0.00004397],
+    I: [0.77263783, -0.00242939],
+    L: [313.23810451, 428.48202785],
+    varpi: [170.9542763, 0.40805281],
+    node: [74.01692503, 0.04240589],
+  },
+  neptune: {
+    a: [30.06992276, 0.00026291],
+    e: [0.00859048, 0.00005105],
+    I: [1.77004347, 0.00035372],
+    L: [-55.12002969, 218.45945325],
+    varpi: [44.96476227, -0.32241464],
+    node: [131.78422574, -0.00508664],
   },
 } satisfies Record<string, OrbitalElements>
 
@@ -242,7 +282,10 @@ export function galileanMoons(jd: number): Record<GalileanMoon, Vec3> {
   return { io: position(0), europa: position(1), ganymede: position(2), callisto: position(3) }
 }
 
-export type BodyId = 'sun' | 'earth' | 'moon' | 'mars' | 'jupiter'
+export type BodyId = 'sun' | 'mercury' | 'venus' | 'earth' | 'moon' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune'
+
+/** Planets with their own heliocentric orbit (everything except the Sun, Earth and the Moon). */
+export const ORBITING_PLANETS = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'] as const
 
 /** Heliocentric positions (km, J2000 ecliptic) of every body the explorer draws. */
 export function heliocentricPositions(jd: number): Record<BodyId, Vec3> {
@@ -255,10 +298,15 @@ export function heliocentricPositions(jd: number): Record<BodyId, Vec3> {
   ]
   return {
     sun: [0, 0, 0],
+    mercury: planetHeliocentric('mercury', jd),
+    venus: planetHeliocentric('venus', jd),
     earth,
     moon: [earth[0] + moon[0], earth[1] + moon[1], earth[2] + moon[2]],
     mars: planetHeliocentric('mars', jd),
     jupiter: planetHeliocentric('jupiter', jd),
+    saturn: planetHeliocentric('saturn', jd),
+    uranus: planetHeliocentric('uranus', jd),
+    neptune: planetHeliocentric('neptune', jd),
   }
 }
 
@@ -269,12 +317,24 @@ export function rotationElements(id: BodyId, jd: number): { ra: number; dec: num
   switch (id) {
     case 'sun':
       return { ra: 286.13, dec: 63.87, W: 84.176 + 14.1844 * d }
+    case 'mercury':
+      return { ra: 281.0103 - 0.0328 * T, dec: 61.4155 - 0.0049 * T, W: 329.5988 + 6.1385108 * d }
+    case 'venus':
+      return { ra: 272.76, dec: 67.16, W: 160.2 - 1.4813688 * d }
     case 'earth':
       return { ra: -0.641 * T, dec: 90 - 0.557 * T, W: 190.147 + 360.9856235 * d }
     case 'mars':
       return { ra: 317.68143 - 0.1061 * T, dec: 52.8865 - 0.0609 * T, W: 176.63 + 350.89198226 * d }
     case 'jupiter':
       return { ra: 268.056595 - 0.006499 * T, dec: 64.495303 + 0.002413 * T, W: 284.95 + 870.536 * d }
+    case 'saturn':
+      return { ra: 40.589 - 0.036 * T, dec: 83.537 - 0.004 * T, W: 38.9 + 810.7939024 * d }
+    case 'uranus':
+      return { ra: 257.311, dec: -15.175, W: 203.81 - 501.1600928 * d }
+    case 'neptune': {
+      const N = (357.85 + 52.316 * T) * DEG
+      return { ra: 299.36 + 0.7 * Math.sin(N), dec: 43.46 - 0.51 * Math.cos(N), W: 249.978 + 541.1397757 * d - 0.48 * Math.sin(N) }
+    }
     case 'moon': {
       const s = (x: number) => Math.sin(x * DEG)
       const c = (x: number) => Math.cos(x * DEG)

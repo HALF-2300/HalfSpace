@@ -1,4 +1,7 @@
 import PageTemplate from '@/components/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/kuiper-belt')
 
 export default function KuiperBeltPage() {
   return (
@@ -26,7 +29,7 @@ export default function KuiperBeltPage() {
         },
         {
           title: "Dwarf Planets",
-          content: "The Kuiper Belt contains several dwarf planets, including Pluto, Eris (which is slightly larger than Pluto), Haumea, and Makemake. These objects are large enough to be rounded by their own gravity but haven't cleared their orbital neighborhood, which is why they're classified as dwarf planets rather than full planets.",
+          content: "The Kuiper Belt contains several dwarf planets, including Pluto, Eris (which is slightly heavier than Pluto, though a little smaller), Haumea, and Makemake. These objects are large enough to be rounded by their own gravity but haven't cleared their orbital neighborhood, which is why they're classified as dwarf planets rather than full planets.",
         }
       ]}
       facts={[

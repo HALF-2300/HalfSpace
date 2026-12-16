@@ -2,34 +2,47 @@
 
 import './explorer.css'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { BODIES, JOURNEY } from '@/lib/explorer/catalog'
+import { BODIES } from '@/lib/explorer/catalog'
+import { LEVELS } from '@/lib/explorer/cosmicCatalog'
+import type { CosmicSelection } from '@/lib/explorer/cosmicView'
 import {
-  DESTINATIONS,
   ExplorerEngine,
+  isCosmicLevel,
+  isStop,
   type Destination,
   type EngineSnapshot,
   type FlightState,
   type SavedView,
+  type Stop,
 } from '@/lib/explorer/engine'
 import { formatKm, formatLightTime } from '@/lib/explorer/format'
 import type { ImageryStatus } from '@/lib/explorer/textures'
+import CosmicPanel from './CosmicPanel'
 import InfoPanel from './InfoPanel'
 import JourneyBar from './JourneyBar'
-import TimeControls from './TimeControls'
 import NoWebGL from './NoWebGL'
+import SolarSystemPanel from './SolarSystemPanel'
+import { formatLightYears, formatLy, nextStop, previousStop, SCALES, stopName } from './stops'
+import TimeControls from './TimeControls'
 
-const VIEW_KEY = 'halfspace.universe.view.v1'
-const HINT_KEY = 'halfspace.universe.hint.v1'
+const VIEW_KEY = 'halfspace.universe.view.v2'
+const OLD_VIEW_KEY = 'halfspace.universe.view.v1'
+const HINT_KEY = 'halfspace.universe.hint.v2'
 
-const isDestination = (value: unknown): value is Destination =>
-  typeof value === 'string' && (DESTINATIONS as string[]).includes(value)
+const finite = (v: unknown, n: number) => Array.isArray(v) && v.length === n && v.every(Number.isFinite)
 
 function readSavedView(): SavedView | null {
   try {
     const value = JSON.parse(localStorage.getItem(VIEW_KEY) ?? 'null')
-    if (!value || !isDestination(value.focus)) return null
-    const offset = Array.isArray(value.offset) && value.offset.length === 3 && value.offset.every(Number.isFinite) ? value.offset : undefined
-    return { focus: value.focus, offset }
+    if (value && isStop(value.stop)) {
+      const cosmic =
+        value.cosmic && finite(value.cosmic.target, 3) && finite(value.cosmic.offset, 3) ? { target: value.cosmic.target, offset: value.cosmic.offset } : undefined
+      return { stop: value.stop, offset: finite(value.offset, 3) ? value.offset : undefined, cosmic }
+    }
+    // Views saved before the explorer went beyond the Solar System.
+    const old = JSON.parse(localStorage.getItem(OLD_VIEW_KEY) ?? 'null')
+    if (old && isStop(old.focus) && !isCosmicLevel(old.focus)) return { stop: old.focus, offset: finite(old.offset, 3) ? old.offset : undefined }
+    return null
   } catch {
     return null
   }
@@ -43,12 +56,12 @@ function writeSavedView(view: SavedView) {
   }
 }
 
-/** A #moon style link wins; otherwise resume where the visitor left off; otherwise Earth. */
+/** A #moon or #milky-way link wins; otherwise resume where the visitor left off; otherwise Earth. */
 function initialView(): SavedView {
   const saved = readSavedView()
   const hash = window.location.hash.slice(1)
-  if (isDestination(hash)) return saved?.focus === hash ? saved : { focus: hash }
-  return saved ?? { focus: 'earth' }
+  if (isStop(hash)) return saved?.stop === hash ? saved : { stop: hash }
+  return saved ?? { stop: 'earth' }
 }
 
 function webglAvailable(): boolean {
@@ -65,6 +78,13 @@ function webglAvailable(): boolean {
 
 const PANEL_WIDTH = 384
 
+/** "Orbiting Earth", "Nearby stars", … for the heading. */
+function where(stop: Stop): string {
+  if (isCosmicLevel(stop) || stop === 'solar-system') return stopName(stop)
+  if (stop === 'moon' || stop === 'sun') return `Orbiting the ${BODIES[stop].name}`
+  return `Orbiting ${BODIES[stop].name}`
+}
+
 export default function UniverseExplorer() {
   const rootRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -72,13 +92,14 @@ export default function UniverseExplorer() {
   const engineRef = useRef<ExplorerEngine | null>(null)
   const goingBack = useRef(false)
   const [status, setStatus] = useState<'starting' | 'running' | 'unsupported' | 'lost'>('starting')
-  const [focus, setFocus] = useState<Destination>('earth')
+  const [stop, setStop] = useState<Stop>('earth')
+  const [lastBody, setLastBody] = useState<Stop>('earth')
   const [flight, setFlight] = useState<FlightState | null>(null)
   const [snapshot, setSnapshot] = useState<EngineSnapshot | null>(null)
   const [imagery, setImagery] = useState<Partial<Record<Destination, ImageryStatus>>>({})
   const [panelOpen, setPanelOpen] = useState(false)
   const [wide, setWide] = useState(false)
-  const [backStack, setBackStack] = useState<Destination[]>([])
+  const [backStack, setBackStack] = useState<Stop[]>([])
   const [announcement, setAnnouncement] = useState('')
   const [showHint, setShowHint] = useState(false)
   const [recoveryStalled, setRecoveryStalled] = useState(false)
@@ -92,7 +113,7 @@ export default function UniverseExplorer() {
       return
     }
     const initial = initialView()
-    setFocus(initial.focus)
+    setStop(initial.stop)
     let engine: ExplorerEngine
     // Nothing is remembered until the visitor has arrived somewhere, so leaving during the
     // opening approach (or React's development double-mount) doesn't skip it next time.
@@ -107,19 +128,30 @@ export default function UniverseExplorer() {
         callbacks: {
           onArrive: (id) => {
             arrived = true
-            setFocus(id)
+            setStop(id)
+            if (!isCosmicLevel(id) && id !== 'solar-system') setLastBody(id)
             setFlight(null)
-            setAnnouncement(`Arrived at ${BODIES[id].name}.`)
+            setAnnouncement(`Arrived: ${stopName(id)}.`)
             window.history.replaceState(window.history.state, '', `#${id}`)
             writeSavedView(engine.savedView())
           },
           onDepart: (state) => {
             setFlight(state)
-            setAnnouncement(`Travelling to ${BODIES[state.to].name}, ${formatKm(state.distanceKm)} away.`)
+            setAnnouncement(
+              state.distanceKm !== null
+                ? `Travelling to ${stopName(state.to)}, ${formatKm(state.distanceKm)} away.`
+                : `Travelling to ${stopName(state.to)}.`,
+            )
             if (goingBack.current) goingBack.current = false
             else setBackStack((stack) => [...stack.slice(-9), state.from])
           },
           onImagery: (id, value) => setImagery((previous) => ({ ...previous, [id]: value })),
+          onSelect: (selection) => {
+            if (selection) {
+              setPanelOpen(true)
+              setAnnouncement(`Selected ${selectionName(selection)}.`)
+            }
+          },
           onContextLost: () => setStatus('lost'),
           onContextRestored: () => setStatus('running'),
         },
@@ -130,7 +162,7 @@ export default function UniverseExplorer() {
       return
     }
     engineRef.current = engine
-    // Lets the site's animated background pause while it is hidden behind the explorer.
+    // Lets the site's animated background and floating widgets step aside while the explorer is open.
     document.documentElement.setAttribute('data-immersive', '')
     setStatus('running')
     // For debugging (development builds, or ?diagnostics for scripts/verify-explorer.mjs), like HalfMap's window.halfmap.
@@ -149,7 +181,8 @@ export default function UniverseExplorer() {
     const saveTimer = window.setInterval(save, 4000)
     const onHash = () => {
       const hash = window.location.hash.slice(1)
-      if (isDestination(hash) && hash !== engine.snapshot().focus) engine.travelTo(hash)
+      const current = engine.snapshot()
+      if (isStop(hash) && hash !== (current.flight?.to ?? current.stop)) engine.go(hash)
     }
     window.addEventListener('pagehide', save)
     window.addEventListener('hashchange', onHash)
@@ -206,14 +239,14 @@ export default function UniverseExplorer() {
     }
   }, [])
 
-  const travel = useCallback((id: Destination) => engineRef.current?.travelTo(id), [])
+  const travel = useCallback((to: Stop) => engineRef.current?.go(to), [])
 
   const goBack = useCallback(() => {
     const previous = backStack[backStack.length - 1]
     if (!previous || !engineRef.current) return
     goingBack.current = true
     setBackStack(backStack.slice(0, -1))
-    engineRef.current.travelTo(previous)
+    engineRef.current.go(previous)
   }, [backStack])
 
   const openHalfMap = useCallback(() => {
@@ -227,12 +260,14 @@ export default function UniverseExplorer() {
   const viewJupiterMoons = useCallback(() => engineRef.current?.viewJupiterMoons(), [])
   const setRate = useCallback((rate: number) => engineRef.current?.setRate(rate), [])
   const resetTime = useCallback(() => engineRef.current?.resetTime(), [])
+  const flyToSelection = useCallback((selection: CosmicSelection) => engineRef.current?.flyToSelection(selection), [])
+  const deselect = useCallback(() => engineRef.current?.select(null), [])
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const engine = engineRef.current
     const target = event.target as HTMLElement
     if (!engine || event.altKey || event.ctrlKey || event.metaKey || target.closest('[data-ux-panel]')) return
-    const stopIndex = JOURNEY.indexOf(flight?.to ?? focus)
+    const heading = flight?.to ?? stop
     switch (event.key) {
       case 'ArrowLeft':
         engine.orbit(-0.12, 0)
@@ -258,19 +293,31 @@ export default function UniverseExplorer() {
       case '2':
       case '3':
       case '4':
-        travel(JOURNEY[Number(event.key) - 1] as Destination)
+      case '5':
+      case '6':
+      case '7': {
+        const scale = SCALES[Number(event.key) - 1].id
+        travel(scale === 'planets' ? lastBody : scale)
         break
+      }
       case 'n':
-      case 'N':
-        if (stopIndex < JOURNEY.length - 1) travel(JOURNEY[stopIndex + 1] as Destination)
+      case 'N': {
+        const next = nextStop(heading)
+        if (next) travel(next)
         break
+      }
       case 'p':
-      case 'P':
-        if (stopIndex > 0) travel(JOURNEY[stopIndex - 1] as Destination)
+      case 'P': {
+        const previous = previousStop(heading)
+        if (previous) travel(previous)
         break
+      }
       case 'b':
       case 'B':
         goBack()
+        break
+      case 'Escape':
+        deselect()
         break
       default:
         return
@@ -290,9 +337,11 @@ export default function UniverseExplorer() {
   }
 
   const previous = backStack[backStack.length - 1]
-  const nearSurface = focus === 'earth' && !flight && snapshot !== null && snapshot.altitudeKm < 2500
+  const cosmic = snapshot?.mode === 'cosmic' ? snapshot.cosmic : null
+  const panelStop: Stop = flight ? flight.to : stop
+  const nearSurface = stop === 'earth' && !flight && snapshot !== null && snapshot.mode === 'solar' && snapshot.altitudeKm < 2500
   const loadingImagery = Object.values(imagery).some((value) => value === 'loading')
-  const info = BODIES[focus]
+  const panelName = isCosmicLevel(panelStop) || panelStop === 'solar-system' ? stopName(panelStop) : BODIES[panelStop].name
 
   if (status === 'unsupported') return <NoWebGL />
 
@@ -304,15 +353,15 @@ export default function UniverseExplorer() {
       onPointerDown={onPointerDown}
       tabIndex={-1}
       role="region"
-      aria-label="Solar System explorer"
+      aria-label="Universe explorer"
       aria-describedby="ux-keys"
     >
       <div ref={containerRef} className="absolute inset-0" />
       <div ref={labelsRef} className="ux-labels" />
 
       <p id="ux-keys" className="sr-only">
-        Arrow keys rotate the view, plus and minus zoom, 1 to 4 choose a destination, N goes to the next stop, P to the
-        previous one and B back.
+        Arrow keys rotate the view, plus and minus zoom, 1 to 7 choose a scale from the planets to the observable universe, N goes to the next
+        stop, P to the previous one, B back and Escape clears a selection.
       </p>
       <p className="sr-only" aria-live="polite">
         {announcement}
@@ -322,9 +371,12 @@ export default function UniverseExplorer() {
       <div className="pointer-events-none absolute left-4 top-24 z-10 flex max-w-[60%] flex-col items-start gap-2">
         <div data-ux-obstacle>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-purple-300">HalfSPACE Explorer</p>
-          <p className="text-lg font-semibold text-white drop-shadow sm:text-xl">
-            {flight ? `Travelling to ${BODIES[flight.to].name}` : `${focus === 'moon' ? 'Orbiting the' : 'Orbiting'} ${info.name}`}
-          </p>
+          <p className="text-lg font-semibold text-white drop-shadow sm:text-xl">{flight ? `Travelling to ${stopName(flight.to)}` : where(stop)}</p>
+          {cosmic && !flight && (
+            <p className="text-xs text-gray-300 drop-shadow">
+              View {formatLy(cosmic.viewWidthLy)} across · light crosses it in {formatLightYears(cosmic.viewWidthLy)}
+            </p>
+          )}
         </div>
         <div data-ux-obstacle className="pointer-events-auto flex flex-wrap gap-2">
           {previous && !flight && (
@@ -333,17 +385,27 @@ export default function UniverseExplorer() {
               onClick={goBack}
               className="glass rounded-xl border border-white/15 px-3 py-1.5 text-sm text-gray-100 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
             >
-              ← Back to {BODIES[previous].name}
+              ← Back to {stopName(previous)}
             </button>
           )}
           <details className="group">
             <summary className="glass cursor-pointer list-none rounded-xl border border-white/15 px-3 py-1.5 text-sm text-gray-100 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400">
-              True scale <span aria-hidden="true">ⓘ</span>
+              {cosmic ? 'Real data and models' : 'True scale'} <span aria-hidden="true">ⓘ</span>
             </summary>
             <div className="glass mt-2 max-w-xs rounded-xl border border-white/15 p-3 text-xs leading-relaxed text-gray-200" style={{ background: 'rgba(10, 14, 39, 0.9)' }}>
-              Sizes and distances are real: nothing is enlarged or moved closer. Distant bodies are only a few pixels
-              across, so labels mark them. Positions and lighting are computed for the displayed time. The background
-              stars are the 9,096 stars of the Yale Bright Star Catalogue, placed where they are on the sky.
+              {cosmic ? (
+                <>
+                  Stars, galaxies and the microwave sky are real catalogue data, placed from measured positions and distances. The Milky Way’s glowing
+                  disc and the shapes of Andromeda and Triangulum are models: no one can photograph them from these viewpoints. The details panel says
+                  which is which for each scale.
+                </>
+              ) : (
+                <>
+                  Sizes and distances are real: nothing is enlarged or moved closer. Distant bodies are only a few pixels across, so labels mark them.
+                  Positions and lighting are computed for the displayed time. The background stars are the 9,096 stars of the Yale Bright Star
+                  Catalogue, placed where they are on the sky.
+                </>
+              )}
             </div>
           </details>
           {!panelOpen && (
@@ -352,11 +414,11 @@ export default function UniverseExplorer() {
               onClick={() => setPanelOpen(true)}
               className="glass rounded-xl border border-purple-400/40 px-3 py-1.5 text-sm text-purple-100 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
             >
-              About {info.name}
+              About {panelName}
             </button>
           )}
         </div>
-        {loadingImagery && <p className="text-xs text-gray-400">Loading NASA imagery…</p>}
+        {loadingImagery && snapshot?.mode !== 'cosmic' && <p className="text-xs text-gray-400">Loading NASA imagery…</p>}
       </div>
 
       {/* Flight progress */}
@@ -364,10 +426,18 @@ export default function UniverseExplorer() {
         <div className="pointer-events-none absolute left-1/2 top-24 z-10 w-[min(90%,420px)] -translate-x-1/2 text-center">
           <div data-ux-obstacle className="glass rounded-2xl border border-blue-400/30 px-4 py-3" style={{ background: 'rgba(10, 14, 39, 0.75)' }}>
             <p className="text-sm text-gray-200">
-              {BODIES[flight.from].name} → <span className="font-semibold text-white">{BODIES[flight.to].name}</span>
+              {stopName(flight.from)} → <span className="font-semibold text-white">{stopName(flight.to)}</span>
             </p>
-            <p className="font-mono text-lg text-white">{formatKm(flight.distanceKm)}</p>
-            <p className="text-xs text-gray-400">Light covers this in {formatLightTime(flight.distanceKm)}</p>
+            {flight.distanceKm !== null ? (
+              <>
+                <p className="font-mono text-lg text-white">{formatKm(flight.distanceKm)}</p>
+                <p className="text-xs text-gray-400">Light covers this in {formatLightTime(flight.distanceKm)}</p>
+              </>
+            ) : (
+              <p className="text-xs text-gray-300">
+                {isCosmicLevel(flight.to) ? LEVELS[flight.to].scale : flight.to === 'solar-system' ? 'The planets and their orbits' : ''}
+              </p>
+            )}
             <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
               <div className="h-full rounded-full bg-gradient-to-r from-purple-400 to-blue-400" style={{ width: `${Math.round(flight.progress * 100)}%` }} />
             </div>
@@ -380,26 +450,35 @@ export default function UniverseExplorer() {
         <div
           data-ux-panel
           data-ux-obstacle
-          className={
-            wide
-              ? 'absolute bottom-40 right-4 top-24 z-20 flex w-96 flex-col'
-              : 'absolute inset-x-2 bottom-60 top-40 z-20 flex flex-col'
-          }
+          className={wide ? 'absolute bottom-44 right-4 top-24 z-20 flex w-96 flex-col' : 'absolute inset-x-2 bottom-64 top-40 z-20 flex flex-col'}
         >
-          <InfoPanel
-            body={flight ? flight.to : focus}
-            snapshot={snapshot}
-            imagery={imagery[flight ? flight.to : focus]}
-            onOpenHalfMap={openHalfMap}
-            onViewJupiterMoons={viewJupiterMoons}
-            onClose={() => setPanelOpen(false)}
-          />
+          {isCosmicLevel(panelStop) ? (
+            <CosmicPanel
+              level={cosmic?.level && !flight ? cosmic.level : panelStop}
+              snapshot={cosmic}
+              onFlyTo={flyToSelection}
+              onReturnToSolarSystem={() => travel('solar-system')}
+              onDeselect={deselect}
+              onClose={() => setPanelOpen(false)}
+            />
+          ) : panelStop === 'solar-system' ? (
+            <SolarSystemPanel snapshot={snapshot} onTravel={travel} onClose={() => setPanelOpen(false)} />
+          ) : (
+            <InfoPanel
+              body={panelStop}
+              snapshot={snapshot}
+              imagery={imagery[panelStop]}
+              onOpenHalfMap={openHalfMap}
+              onViewJupiterMoons={viewJupiterMoons}
+              onClose={() => setPanelOpen(false)}
+            />
+          )}
         </div>
       )}
 
       {/* Surface handoff */}
       {nearSurface && (
-        <div data-ux-obstacle className="absolute bottom-64 left-1/2 z-10 -translate-x-1/2 lg:bottom-40">
+        <div data-ux-obstacle className="absolute bottom-64 left-1/2 z-10 -translate-x-1/2 lg:bottom-44">
           <button
             type="button"
             onClick={openHalfMap}
@@ -414,11 +493,12 @@ export default function UniverseExplorer() {
       {showHint && status === 'running' && (
         <div data-ux-obstacle className="absolute left-4 top-48 z-10 w-[min(calc(100%-2rem),380px)]">
           <div className="glass ux-fade-in rounded-2xl border border-purple-400/30 p-4 text-sm text-gray-100" style={{ background: 'rgba(10, 14, 39, 0.85)' }}>
-            <p className="font-semibold text-white">Fly from Earth to the Moon, Mars and Jupiter</p>
+            <p className="font-semibold text-white">From Earth to the edge of the observable universe</p>
             <ul className="mt-2 space-y-1 text-gray-300">
               <li>Drag to look around · scroll or pinch to zoom</li>
-              <li>Click a planet or its label, or use the journey bar, to travel</li>
-              <li className="hidden sm:list-item">Keys: arrows rotate, + / − zoom, 1–4 destinations, N next, B back</li>
+              <li>Click a planet, star or galaxy, or use the journey bar</li>
+              <li>Keep zooming out from the Solar System to leave it behind</li>
+              <li className="hidden sm:list-item">Keys: arrows rotate, + / − zoom, 1–7 scales, N next, B back</li>
             </ul>
             <button
               type="button"
@@ -431,17 +511,23 @@ export default function UniverseExplorer() {
         </div>
       )}
 
-      {/* Bottom: time and journey, clear of the site's search hint */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-2 p-3 pb-24 pr-20 sm:pr-24 lg:flex-row lg:items-end lg:justify-between lg:p-5 lg:pb-20">
-        <TimeControls time={snapshot?.time ?? null} rate={snapshot?.rate ?? 1} live={snapshot?.live ?? true} onRate={setRate} onNow={resetTime} />
-        <JourneyBar focus={focus} flight={flight} onTravel={travel} />
+      {/* Bottom: time and journey */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-2 p-3 pb-6 lg:flex-row lg:items-end lg:justify-between lg:p-5">
+        {snapshot?.mode === 'cosmic' ? (
+          <div className="hidden w-[220px] lg:block" />
+        ) : (
+          <TimeControls time={snapshot?.time ?? null} rate={snapshot?.rate ?? 1} live={snapshot?.live ?? true} onRate={setRate} onNow={resetTime} />
+        )}
+        <JourneyBar stop={stop} flight={flight} lastBody={lastBody} onTravel={travel} />
         <div className="hidden w-[220px] lg:block" />
       </div>
 
       {status === 'lost' && (
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/80 p-6">
           <div className="glass max-w-md rounded-2xl border border-white/15 p-6 text-center">
-            <p className="text-lg font-semibold" role="status">{recoveryStalled ? 'The 3D view stopped' : 'Restoring the 3D view…'}</p>
+            <p className="text-lg font-semibold" role="status">
+              {recoveryStalled ? 'The 3D view stopped' : 'Restoring the 3D view…'}
+            </p>
             <p className="mt-2 text-sm text-gray-300">
               The browser released the graphics context, which can happen when the device sleeps or the GPU is under load.
             </p>
@@ -459,4 +545,21 @@ export default function UniverseExplorer() {
       )}
     </div>
   )
+}
+
+function selectionName(selection: CosmicSelection): string {
+  switch (selection.kind) {
+    case 'sun':
+      return 'the Sun'
+    case 'star':
+      return selection.star.name ?? selection.star.designation
+    case 'galaxy':
+      return selection.galaxy.name
+    case 'galactic-centre':
+      return 'Sagittarius A*'
+    case 'landmark':
+      return selection.landmark.label
+    case 'cluster':
+      return selection.cluster.label
+  }
 }

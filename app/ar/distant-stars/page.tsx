@@ -1,11 +1,9 @@
 import React from 'react'
 import SimplePageLayout from '@/components/SimplePageLayout'
 import distantStarsData from '@/data/distantStars.json'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-export const metadata = {
-  title: 'النجوم البعيدة: منارات عبر الكون | بوابة الفضاء',
-  description: 'استكشف النجوم من أقرب الجيران إلينا إلى الأبعد والأكثر تطرفاً في الكون.',
-}
+export const metadata = pageMetadata('/ar/distant-stars')
 
 export default function DistantStarsPageAr() {
   return (

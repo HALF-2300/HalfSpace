@@ -6,7 +6,7 @@ import * as THREE from 'three'
  * scene spans from metres to billions of kilometres.
  */
 
-const VERTEX = /* glsl */ `
+export const VERTEX = /* glsl */ `
   #include <common>
   #include <logdepthbuf_pars_vertex>
   varying vec2 vUv;

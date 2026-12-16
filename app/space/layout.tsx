@@ -22,11 +22,15 @@ export default function SpaceLayout({
   const pathname = usePathname()
   
   // Hide all UI overlays for immersive full-screen experiences
-  const isFullscreenExperience = pathname?.includes('/galaxy-swim')
+  const isFullscreenExperience = pathname?.includes('/galaxy-swim') || pathname === '/space/os'
   
   return (
     <>
-      {!isFullscreenExperience && <SpaceChromeOverlay />}
+      {!isFullscreenExperience && (
+        <div data-site-chrome>
+          <SpaceChromeOverlay />
+        </div>
+      )}
       <SpaceErrorBoundary>
         <SpaceDataGuard>
           <SpaceSitemapGuard>{children}</SpaceSitemapGuard>
@@ -34,7 +38,7 @@ export default function SpaceLayout({
       </SpaceErrorBoundary>
       
       {!isFullscreenExperience && (
-        <>
+        <div data-site-chrome>
           {/* Subscribe CTA - Inside space pages */}
           <section className="relative z-10 px-4 py-12">
             <div className="max-w-7xl mx-auto">
@@ -57,7 +61,7 @@ export default function SpaceLayout({
 
           {/* Changelog Panel - Latest 6 updates */}
           <ChangelogPanel />
-        </>
+        </div>
       )}
     </>
   )

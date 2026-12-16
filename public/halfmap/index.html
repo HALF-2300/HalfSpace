@@ -7,8 +7,10 @@
     <meta name="theme-color" content="#03050b" />
     <link rel="icon" type="image/svg+xml" href="/halfmap/favicon.svg" />
     <title>HalfMap</title>
-    <script type="module" crossorigin src="/halfmap/assets/index-CVJSUw8a.js"></script>
-    <link rel="stylesheet" crossorigin href="/halfmap/assets/index-P2_Itikl.css">
+    <script type="module" crossorigin src="/halfmap/assets/index-pcfGJsF3.js"></script>
+    <link rel="stylesheet" crossorigin href="/halfmap/assets/index-D4RGOTta.css">
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin="">
+    <link rel="preconnect" href="https://gibs.earthdata.nasa.gov" crossorigin="">
   </head>
   <body>
     <main id="map" class="map" aria-label="Interactive world map"></main>
@@ -65,7 +67,54 @@
           <p class="search-attribution" data-search="attribution"></p>
         </div>
       </div>
+
+      <button type="button" class="drive-open" data-drive-open aria-label="Drive: directions" title="Drive: directions" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 16V11l2-5h10l2 5v5" />
+          <path d="M4 16h16v3H4z" />
+          <circle cx="7.5" cy="13" r="1" />
+          <circle cx="16.5" cy="13" r="1" />
+        </svg>
+      </button>
     </div>
+
+    <section id="drive-panel" class="panel drive-panel" aria-labelledby="drive-title" hidden>
+      <header class="panel-header">
+        <h2 id="drive-title" class="panel-title">Drive</h2>
+        <button type="button" class="icon-button" data-action="close" aria-label="Close directions">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </header>
+      <form class="drive-form" data-drive="form" autocomplete="off">
+        <label class="drive-field">
+          <span class="drive-badge drive-badge-a" aria-hidden="true">A</span>
+          <input type="text" data-drive="from" aria-label="Start" placeholder="Start: a place or address" enterkeyhint="go" spellcheck="false" />
+        </label>
+        <div class="drive-picks" data-drive="from-picks" hidden></div>
+        <label class="drive-field">
+          <span class="drive-badge drive-badge-b" aria-hidden="true">B</span>
+          <input type="text" data-drive="to" aria-label="Destination" placeholder="Destination" enterkeyhint="go" spellcheck="false" />
+        </label>
+        <div class="drive-picks" data-drive="to-picks" hidden></div>
+        <div class="drive-actions">
+          <button type="button" class="text-button" data-action="locate">Use my location</button>
+          <button type="button" class="text-button" data-action="swap" aria-label="Swap start and destination">Swap</button>
+          <button type="submit" class="button">Directions</button>
+        </div>
+      </form>
+      <p class="drive-status" data-drive="status" role="status" aria-live="polite" hidden></p>
+      <div class="drive-result" data-drive="result" hidden>
+        <p class="drive-summary" data-drive="summary"></p>
+        <p class="drive-via" data-drive="via"></p>
+        <ol class="drive-steps" data-drive="steps" aria-label="Turn-by-turn directions"></ol>
+        <p class="drive-note">Driving times assume typical speeds, without live traffic.</p>
+      </div>
+      <p class="drive-credit" data-drive="credit"></p>
+    </section>
 
     <section id="location-panel" class="panel" aria-labelledby="location-title" hidden>
       <header class="panel-header">
@@ -83,6 +132,10 @@
         <p class="place-context" data-field="place-context" hidden></p>
         <p class="place-status" data-field="place-status" hidden></p>
       </div>
+      <div class="place-parts" data-field="parts" hidden>
+        <p class="place-parts-note" data-field="parts-note"></p>
+        <button type="button" class="text-button" data-action="show-parts"></button>
+      </div>
       <dl class="coords">
         <div>
           <dt>Latitude</dt>
@@ -94,6 +147,10 @@
         </div>
       </dl>
       <ul class="feature-list" data-field="features" aria-label="Mapped features at this location"></ul>
+      <div class="panel-actions" data-field="drive-actions" hidden>
+        <button type="button" class="button" data-action="drive-to">Drive here</button>
+        <button type="button" class="text-button" data-action="drive-from">Drive from here</button>
+      </div>
       <footer class="panel-footer">
         <code class="decimal" data-field="decimal"></code>
         <button type="button" class="button" data-action="copy">Copy</button>
@@ -101,6 +158,6 @@
     </section>
 
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
-
+
   </body>
 </html>

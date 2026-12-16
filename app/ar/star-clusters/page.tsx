@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/star-clusters')
 
 export default function StarClustersPage() {
   return (
     <PageTemplate
-      title="Star Clusters"
-      subtitle="Stellar Families"
+      title="العناقيد النجمية"
+      subtitle="عائلات النجوم"
       heroImage="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1920"
-      heroImageAlt="Star Clusters"
+      heroImageAlt="العناقيد النجمية"
       didYouKnow={[
-        "Globular clusters can contain millions of stars!",
-        "Star clusters are born from the same nebula!",
-        "The Pleiades is a famous open cluster visible to the naked eye!",
-        "Globular clusters are among the oldest objects in the universe!",
+        "قد يضم العنقود الكروي ملايين النجوم!",
+        "تولد العناقيد النجمية من السديم نفسه!",
+        "الثريا عنقود مفتوح مشهور، يُرى بالعين المجردة!",
+        "العناقيد الكروية من أقدم الأجرام في الكون!",
       ]}
       sections={[
         {
-          title: "What Are Star Clusters?",
-          content: "Star clusters are groups of stars that formed together from the same molecular cloud. They're held together by gravity and provide valuable insights into stellar evolution. There are two main types: open clusters, which are loose groups of young stars, and globular clusters, which are dense, spherical collections of old stars. Studying clusters helps astronomers understand how stars form and evolve.",
+          title: "ما العناقيد النجمية؟",
+          content: "العناقيد النجمية مجموعات من النجوم تكوّنت معًا من السحابة الجزيئية نفسها. تتماسك بفعل الجاذبية، وتمنحنا معلومات قيّمة عن تطور النجوم. وهي نوعان رئيسان: العناقيد المفتوحة، وهي مجموعات متفرقة من نجوم فتية، والعناقيد الكروية، وهي تجمعات كثيفة كروية الشكل من نجوم قديمة. ودراسة العناقيد تساعد الفلكيين على فهم كيف تتكوّن النجوم وتتطور.",
           image: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800",
-          imageAlt: "Star Cluster"
+          imageAlt: "عنقود نجمي"
         },
         {
-          title: "Open Clusters",
-          content: "Open clusters contain dozens to thousands of relatively young stars, typically less than a few hundred million years old. They're found in the spiral arms of galaxies and are loosely bound by gravity. Famous examples include the Pleiades (Seven Sisters) and the Hyades. Over time, open clusters gradually disperse as stars drift apart due to gravitational interactions.",
+          title: "العناقيد المفتوحة",
+          content: "يضم العنقود المفتوح عشرات النجوم إلى آلافها، وهي نجوم فتية نسبيًا، يقل عمرها عادة عن بضع مئات من ملايين السنين. توجد العناقيد المفتوحة في الأذرع الحلزونية للمجرات، وترتبط بالجاذبية ارتباطًا ضعيفًا. ومن أمثلتها المشهورة الثريا (الأخوات السبع) والثريات (هايادس). ومع مرور الزمن تتفرق العناقيد المفتوحة تدريجيًا، إذ تبتعد نجومها بعضها عن بعض بتأثير التفاعلات الجاذبية.",
         },
         {
-          title: "Globular Clusters",
-          content: "Globular clusters are spherical collections of hundreds of thousands to millions of old stars, tightly bound by gravity. They orbit galaxies in a halo around the galactic center. Globular clusters are among the oldest objects in the universe, with ages of 10-13 billion years. They provide crucial information about the early universe and galaxy formation.",
+          title: "العناقيد الكروية",
+          content: "العناقيد الكروية تجمعات كروية الشكل تضم مئات الآلاف إلى ملايين النجوم القديمة، وتربطها الجاذبية بقوة. تدور حول المجرات في هالة تحيط بمركز المجرة. وهي من أقدم الأجرام في الكون، إذ تتراوح أعمارها بين 10 و13 مليار سنة. وتعطينا معلومات مهمة عن الكون المبكر وعن نشأة المجرات.",
         }
       ]}
       facts={[
-        { fact: "The Milky Way has about 150 globular clusters", icon: "🌌" },
-        { fact: "Some globular clusters are 13 billion years old", icon: "⏰" },
-        { fact: "The Pleiades contains about 1,000 stars", icon: "⭐" },
-        { fact: "Globular clusters can be 100 light-years across", icon: "📏" },
+        { fact: "في درب التبانة نحو 150 عنقودًا كرويًا", icon: "🌌" },
+        { fact: "عمر بعض العناقيد الكروية 13 مليار سنة", icon: "⏰" },
+        { fact: "تضم الثريا نحو 1,000 نجم", icon: "⭐" },
+        { fact: "قد يبلغ عرض العنقود الكروي 100 سنة ضوئية", icon: "📏" },
       ]}
       relatedLinks={[
-        { name: "Stars", href: "/ar/stars" },
-        { name: "Galaxies", href: "/ar/galaxies" },
-        { name: "Nebulae", href: "/ar/nebulae" }
+        { name: "النجوم", href: "/ar/stars" },
+        { name: "المجرات", href: "/ar/galaxies" },
+        { name: "السدم", href: "/ar/nebulae" }
       ]}
     />
   )

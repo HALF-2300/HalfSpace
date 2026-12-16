@@ -1,48 +1,51 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/exomoons')
 
 export default function ExomoonsPage() {
   return (
     <PageTemplate
-      title="Exomoons"
-      subtitle="Moons Beyond Our Solar System"
+      title="الأقمار الخارجية"
+      subtitle="أقمار خارج نظامنا الشمسي"
       heroImage="https://images-assets.nasa.gov/image/PIA22095/PIA22095~orig.jpg"
-      heroImageAlt="Exomoons"
+      heroImageAlt="الأقمار الخارجية"
       didYouKnow={[
-        "No exomoons have been confirmed yet, but many candidates exist!",
-        "Exomoons could potentially harbor life!",
-        "Some exomoons might be larger than Earth!",
-        "Detecting exomoons is extremely challenging!",
+        "لم يتأكد وجود أي قمر خارجي بعد، لكن هناك مرشحين كثيرين!",
+        "قد تحتضن الأقمار الخارجية الحياة!",
+        "قد يكون بعض الأقمار الخارجية أكبر من الأرض!",
+        "رصد الأقمار الخارجية صعب للغاية!",
       ]}
       sections={[
         {
-          title: "What Are Exomoons?",
-          content: "Exomoons are natural satellites that orbit exoplanets - planets outside our Solar System. While we haven't confirmed any exomoons yet, they're likely common given that moons are abundant in our Solar System. Some exomoons could be large, potentially habitable worlds. The search for exomoons is an active area of research, with several promising candidates identified.",
+          title: "ما هي الأقمار الخارجية؟",
+          content: "الأقمار الخارجية توابع طبيعية تدور حول كواكب خارجية، أي كواكب تقع خارج نظامنا الشمسي. لم نؤكد وجود أي قمر خارجي حتى الآن، لكن من المرجح أنها شائعة، لأن الأقمار كثيرة في نظامنا الشمسي. وقد يكون بعضها عوالم كبيرة صالحة للحياة. والبحث عنها ميدان بحث نشط، وقد حُدد فيه عدة مرشحين واعدين.",
           image: "https://images-assets.nasa.gov/image/PIA22095/PIA22095~orig.jpg",
-          imageAlt: "Exomoon orbiting an exoplanet"
+          imageAlt: "قمر خارجي يدور حول كوكب خارجي"
         },
         {
-          title: "Detection Challenges",
-          content: "Detecting exomoons is extremely difficult because their signals are tiny compared to their host planets. Methods include looking for timing variations in planetary transits, gravitational effects on the planet, and direct imaging. The James Webb Space Telescope may be able to detect exomoons around nearby exoplanets. Several candidates have been proposed, but none have been definitively confirmed yet.",
+          title: "صعوبات الرصد",
+          content: "رصد الأقمار الخارجية صعب جدًا لأن إشاراتها ضئيلة مقارنة بإشارات كواكبها. ومن الطرق المستخدمة البحث عن تغيرات في توقيت عبور الكواكب أمام نجومها، ودراسة تأثير القمر الجذبوي في الكوكب، والتصوير المباشر. وقد يتمكن تلسكوب جيمس ويب الفضائي (James Webb) من رصد أقمار خارجية حول كواكب خارجية قريبة. اقتُرح عدة مرشحين، لكن لم يتأكد أي منهم نهائيًا حتى الآن.",
           image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000284/GSFC_20171208_Archive_e000284~orig.jpg",
-          imageAlt: "James Webb Space Telescope detecting exomoons"
+          imageAlt: "تلسكوب جيمس ويب الفضائي يرصد أقمارًا خارجية"
         },
         {
-          title: "Potential for Life",
-          content: "Large exomoons around gas giant exoplanets in the habitable zone could potentially support life. These moons might have liquid water, atmospheres, and stable conditions. Jupiter's moon Europa shows that moons can have subsurface oceans, and exomoons might have similar features. Finding habitable exomoons would significantly expand the potential for life in the universe.",
+          title: "إمكانية وجود الحياة",
+          content: "قد تدعم الأقمار الخارجية الكبيرة التي تدور حول كواكب غازية عملاقة في النطاق الصالح للحياة وجود الحياة. فقد يكون عليها ماء سائل وأغلفة جوية وظروف مستقرة. ويدلّ قمر المشتري أوروبا على أن للأقمار محيطات تحت سطحها، وقد تكون للأقمار الخارجية سمات مشابهة. وإيجاد قمر خارجي صالح للحياة يوسع كثيرًا احتمالات وجود الحياة في الكون.",
           image: "https://images-assets.nasa.gov/image/PIA22093/PIA22093~orig.jpg",
-          imageAlt: "Habitable exomoon with potential for life"
+          imageAlt: "قمر خارجي صالح للحياة"
         }
       ]}
       facts={[
-        { fact: "No exomoons have been confirmed yet", icon: "🔍" },
-        { fact: "Exomoons could be larger than Earth", icon: "📏" },
-        { fact: "Some exomoons might have oceans", icon: "🌊" },
-        { fact: "James Webb may detect the first exomoons", icon: "🔭" },
+        { fact: "لم يتأكد وجود أي قمر خارجي بعد", icon: "🔍" },
+        { fact: "قد تكون الأقمار الخارجية أكبر من الأرض", icon: "📏" },
+        { fact: "قد تكون على بعض الأقمار الخارجية محيطات", icon: "🌊" },
+        { fact: "قد يرصد جيمس ويب أول الأقمار الخارجية", icon: "🔭" },
       ]}
       relatedLinks={[
-        { name: "Exoplanets", href: "/ar/exoplanets" },
-        { name: "Moon", href: "/ar/moon" },
-        { name: "Jupiter", href: "/ar/jupiter" }
+        { name: "الكواكب الخارجية", href: "/ar/exoplanets" },
+        { name: "القمر", href: "/ar/moon" },
+        { name: "المشتري", href: "/ar/jupiter" }
       ]}
     />
   )

@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/solar-wind')
 
 export default function SolarWindPage() {
   return (
     <PageTemplate
-      title="Solar Wind"
-      subtitle="The Sun's Outflow"
+      title="الرياح الشمسية"
+      subtitle="ما تنفثه الشمس إلى الفضاء"
       heroImage="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1920"
-      heroImageAlt="Solar Wind"
+      heroImageAlt="الرياح الشمسية"
       didYouKnow={[
-        "Solar wind travels at speeds of 400-800 km/s!",
-        "Solar wind extends far beyond Pluto's orbit!",
-        "Solar wind creates the heliosphere around our Solar System!",
-        "Solar wind causes auroras when it interacts with Earth's magnetic field!",
+        "تنطلق الرياح الشمسية بسرعة تتراوح بين 400 و800 كم/ث!",
+        "تمتد الرياح الشمسية إلى ما وراء مدار بلوتو بكثير!",
+        "تصنع الرياح الشمسية الغلاف الشمسي حول مجموعتنا الشمسية!",
+        "تسبب الرياح الشمسية الشفق القطبي حين تتفاعل مع المجال المغناطيسي للأرض!",
       ]}
       sections={[
         {
-          title: "What is Solar Wind?",
-          content: "Solar wind is a continuous stream of charged particles (mostly electrons and protons) flowing outward from the Sun. It extends throughout the Solar System and beyond, creating a bubble called the heliosphere. Solar wind is created when the Sun's extremely hot corona expands into space. The wind carries the Sun's magnetic field with it, influencing the entire Solar System.",
+          title: "ما الرياح الشمسية؟",
+          content: "الرياح الشمسية تيار متواصل من الجسيمات المشحونة، معظمها إلكترونات وبروتونات، يتدفق من الشمس إلى الخارج. وهي تمتد في أرجاء المجموعة الشمسية وما وراءها، وتشكّل فقاعة تُسمى الغلاف الشمسي. تنشأ هذه الرياح حين يتمدد إكليل الشمس شديد الحرارة في الفضاء. وتحمل الرياح معها المجال المغناطيسي للشمس، فتؤثر في المجموعة الشمسية كلها.",
           image: "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800",
-          imageAlt: "Solar Wind"
+          imageAlt: "الرياح الشمسية"
         },
         {
-          title: "Effects on Planets",
-          content: "Solar wind interacts with planetary magnetic fields, creating beautiful auroras on Earth and other planets. It also shapes planetary magnetospheres and can strip away atmospheres from planets without strong magnetic fields. Mars, for example, lost much of its atmosphere over billions of years due to solar wind. Earth's magnetic field protects us from most of the solar wind's effects.",
+          title: "تأثيرها في الكواكب",
+          content: "تتفاعل الرياح الشمسية مع المجالات المغناطيسية للكواكب، فتصنع شفقًا جميلًا على الأرض وعلى كواكب أخرى. وهي تشكّل المجالات المغناطيسية للكواكب، وقد تجرّد من أغلفتها الجوية الكواكب التي لا تملك مجالًا مغناطيسيًا قويًا. فالمريخ مثلًا فقد جزءًا كبيرًا من غلافه الجوي على مدى مليارات السنين بسبب الرياح الشمسية. أما المجال المغناطيسي للأرض فيحمينا من معظم آثارها.",
         },
         {
-          title: "Heliosphere",
-          content: "The heliosphere is the vast bubble of space dominated by the Sun's influence, created by solar wind pushing against the interstellar medium. The boundary of the heliosphere, called the heliopause, is where the solar wind's pressure equals that of interstellar space. Voyager 1 and 2 have crossed this boundary, entering interstellar space.",
+          title: "الغلاف الشمسي",
+          content: "الغلاف الشمسي فقاعة هائلة من الفضاء تسيطر عليها الشمس، تكوّنت لأن الرياح الشمسية تدفع الوسط بين النجوم. وحدّ هذه الفقاعة يُسمى الغلاف الشمسي الخارجي (هيليوبوز)، وعنده يتساوى ضغط الرياح الشمسية مع ضغط الفضاء بين النجوم. وقد عبرت المركبتان فوياجر 1 وفوياجر 2 (Voyager) هذا الحد ودخلتا الفضاء بين النجوم.",
         }
       ]}
       facts={[
-        { fact: "Solar wind density decreases with distance from the Sun", icon: "📉" },
-        { fact: "The heliosphere extends about 100 AU from the Sun", icon: "📏" },
-        { fact: "Solar wind speed varies with solar activity", icon: "🌊" },
-        { fact: "The Parker Solar Probe studies solar wind up close", icon: "🛰️" },
+        { fact: "تقل كثافة الرياح الشمسية كلما ابتعدنا عن الشمس", icon: "📉" },
+        { fact: "يمتد الغلاف الشمسي نحو 100 وحدة فلكية عن الشمس", icon: "📏" },
+        { fact: "تتغير سرعة الرياح الشمسية بتغير النشاط الشمسي", icon: "🌊" },
+        { fact: "يدرس مسبار باركر الشمسي (Parker Solar Probe) الرياح الشمسية من قرب", icon: "🛰️" },
       ]}
       relatedLinks={[
-        { name: "The Sun", href: "/ar/sun" },
-        { name: "Space Weather", href: "/ar/space-weather" },
-        { name: "Solar System", href: "/ar/solar-system" }
+        { name: "الشمس", href: "/ar/sun" },
+        { name: "طقس الفضاء", href: "/ar/space-weather" },
+        { name: "المجموعة الشمسية", href: "/ar/solar-system" }
       ]}
     />
   )

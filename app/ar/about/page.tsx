@@ -1,3 +1,7 @@
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/about')
+
 export default function AboutPage() {
   return (
     <div className="pt-20 relative min-h-screen">

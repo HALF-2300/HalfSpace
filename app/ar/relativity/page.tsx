@@ -1,44 +1,47 @@
 import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/ar/relativity')
 
 export default function RelativityPage() {
   return (
     <PageTemplate
-      title="Relativity"
-      subtitle="Einstein's Revolutionary Theory"
+      title="النسبية"
+      subtitle="نظرية أينشتاين الثورية"
       heroImage="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1920"
-      heroImageAlt="Relativity"
+      heroImageAlt="النسبية"
       didYouKnow={[
-        "Einstein published special relativity in 1905 and general relativity in 1915!",
-        "Relativity explains how gravity works as the curvature of spacetime!",
-        "Relativity predicts black holes, time dilation, and gravitational waves!",
-        "GPS wouldn't work without accounting for relativity!",
+        "نشر أينشتاين النسبية الخاصة عام 1905 والنسبية العامة عام 1915!",
+        "تفسر النسبية الجاذبية على أنها انحناء في الزمكان!",
+        "تتنبأ النسبية بالثقوب السوداء وتباطؤ الزمن والموجات الثقالية!",
+        "لا يعمل نظام تحديد المواقع (GPS) من دون مراعاة النسبية!",
       ]}
       sections={[
         {
-          title: "Special Relativity",
-          content: "Einstein's special theory of relativity, published in 1905, revolutionized our understanding of space and time. It's based on two principles: the laws of physics are the same for all observers in uniform motion, and the speed of light is constant for all observers. This leads to remarkable consequences: time dilation, length contraction, and the equivalence of mass and energy (E=mc²).",
+          title: "النسبية الخاصة",
+          content: "غيّرت نظرية النسبية الخاصة لأينشتاين، التي نُشرت عام 1905، فهمنا للمكان والزمان. وتقوم على مبدأين: قوانين الفيزياء واحدة لجميع المراقبين الذين يتحركون بحركة منتظمة، وسرعة الضوء ثابتة لجميع المراقبين. ومن ذلك تنتج أمور مدهشة: تباطؤ الزمن، وانكماش الطول، وتكافؤ الكتلة والطاقة (E=mc²).",
           image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800",
-          imageAlt: "Relativity"
+          imageAlt: "النسبية"
         },
         {
-          title: "General Relativity",
-          content: "Einstein's general theory of relativity, published in 1915, describes gravity not as a force but as the curvature of spacetime caused by mass and energy. Massive objects like stars and planets warp spacetime, and other objects follow these curves. This theory predicts black holes, gravitational waves, time dilation, and the bending of light by gravity - all of which have been confirmed by observations.",
+          title: "النسبية العامة",
+          content: "تصف نظرية النسبية العامة لأينشتاين، التي نُشرت عام 1915، الجاذبية لا على أنها قوة، بل على أنها انحناء في الزمكان تسببه الكتلة والطاقة. فالأجرام الضخمة مثل النجوم والكواكب تلوي الزمكان، وتتبع الأجرام الأخرى هذه الانحناءات. وتتنبأ النظرية بالثقوب السوداء والموجات الثقالية وتباطؤ الزمن وانحناء الضوء بفعل الجاذبية، وقد أكدت الرصدات كل ذلك.",
         },
         {
-          title: "Impact",
-          content: "Relativity has had profound impacts on physics and technology. It's essential for GPS satellites, which must account for time dilation effects. It explains the behavior of black holes and the evolution of the universe. Relativity has been tested countless times and always confirmed. It remains one of the most successful theories in physics.",
+          title: "الأثر",
+          content: "كان للنسبية أثر عميق في الفيزياء والتقنية. فهي ضرورية لأقمار نظام تحديد المواقع (GPS) التي يجب أن تراعي تباطؤ الزمن. وهي تفسر سلوك الثقوب السوداء وتطور الكون. اختُبرت النسبية مرات لا تحصى وتأكدت دائماً. وما زالت من أنجح النظريات في الفيزياء.",
         }
       ]}
       facts={[
-        { fact: "E=mc² is the most famous equation from relativity", icon: "⚛️" },
-        { fact: "Relativity predicts black holes exist", icon: "🕳️" },
-        { fact: "Gravitational waves confirm general relativity", icon: "🌊" },
-        { fact: "Relativity is used in GPS and particle accelerators", icon: "🔬" },
+        { fact: "E=mc² أشهر معادلة في النسبية", icon: "⚛️" },
+        { fact: "تتنبأ النسبية بوجود الثقوب السوداء", icon: "🕳️" },
+        { fact: "الموجات الثقالية تؤكد النسبية العامة", icon: "🌊" },
+        { fact: "تُستخدم النسبية في GPS وفي مسرعات الجسيمات", icon: "🔬" },
       ]}
       relatedLinks={[
-        { name: "Black Holes", href: "/ar/black-holes" },
-        { name: "Gravitational Waves", href: "/ar/gravitational-waves" },
-        { name: "Time Dilation", href: "/ar/time-dilation" }
+        { name: "الثقوب السوداء", href: "/ar/black-holes" },
+        { name: "الموجات الثقالية", href: "/ar/gravitational-waves" },
+        { name: "تباطؤ الزمن", href: "/ar/time-dilation" }
       ]}
     />
   )

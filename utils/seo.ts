@@ -4,12 +4,13 @@
 
 import type { Metadata } from 'next'
 
-function getSiteUrl(): string | undefined {
+/** The site's public address: an environment override, or the production domain. */
+export function getSiteUrl(): string {
   const v =
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.SITE_URL ||
     process.env.VERCEL_URL;
-  if (!v) return undefined;
+  if (!v) return 'https://halfspeace.space';
   if (v.startsWith('http://') || v.startsWith('https://')) return v;
   return `https://${v}`;
 }
@@ -44,7 +45,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
   const siteUrl = getSiteUrl()
 
   return {
-    metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+    metadataBase: new URL(siteUrl),
     title: fullTitle,
     description,
     keywords: keywords.length > 0 ? keywords : undefined,
@@ -107,7 +108,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
  * Generate Organization structured data (JSON-LD)
  */
 export function generateOrganizationSchema(): object {
-  const siteUrl = getSiteUrl() || 'https://example.com'
+  const siteUrl = getSiteUrl()
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -125,21 +126,16 @@ export function generateOrganizationSchema(): object {
  * Generate Website structured data (JSON-LD)
  */
 export function generateWebsiteSchema(siteUrl?: string): object {
-  const resolved = siteUrl || getSiteUrl() || 'https://example.com'
+  const resolved = siteUrl || getSiteUrl()
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'HalfSPACE',
     url: resolved,
-    description: 'Your ultimate guide to space exploration',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${resolved}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    description: 'Explore the universe in 3D, see tonight’s sky, play space games and find clear answers about space.',
+    // The address is spelled differently from the name, so say that both are this site.
+    alternateName: ['HalfSpeace', 'halfspeace.space', 'Half Space'],
+    inLanguage: ['en', 'ar'],
   }
 }
 
@@ -164,7 +160,7 @@ export function generateArticleSchema(config: {
     datePublished,
     dateModified,
   } = config
-  const siteUrl = getSiteUrl() || 'https://example.com'
+  const siteUrl = getSiteUrl()
 
   return {
     '@context': 'https://schema.org',

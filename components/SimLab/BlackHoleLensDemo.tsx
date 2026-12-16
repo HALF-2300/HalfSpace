@@ -37,8 +37,8 @@ export function BlackHoleLensDemo() {
           <p className="text-xs uppercase tracking-[0.2em] text-purple-300">Black Hole Lens Demo</p>
           <h3 className="text-2xl font-semibold text-white">Toy gravitational lens warp</h3>
           <p className="text-sm text-gray-400 max-w-2xl">
-            كيف يفكر: يربط الكتلة بمعامل تشويه (scale + blur)، يحسب نصف قطر أينشتاين مبسطاً، ويطبّق تأثيراً بصرياً
-            على خلفية نجوم ثنائية الأبعاد لتمثيل انحناء الضوء.
+            How it works: ties the mass to a distortion factor (scale and blur), estimates a simplified Einstein radius,
+            and applies the effect to a flat star field to suggest how light bends. It is an illustration, not a ray trace.
           </p>
         </div>
         <button

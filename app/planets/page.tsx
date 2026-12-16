@@ -1,5 +1,8 @@
 import PageTemplate from '@/components/PageTemplate'
 import Link from 'next/link'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/planets')
 
 export default function PlanetsPage() {
   // Planet data with IDs for cross-linking

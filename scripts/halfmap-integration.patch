@@ -1,0 +1,99 @@
+diff --git a/index.html b/index.html
+index 4e6d857..1ddf6e8 100644
+--- a/index.html
++++ b/index.html
+@@ -12,6 +12,13 @@
+     <main id="map" class="map" aria-label="Interactive world map"></main>
+ 
+     <div class="topbar">
++      <a class="site-link" href="/" data-site-link hidden aria-label="Back to HalfSPACE">
++        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
++             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
++          <path d="M15 5l-7 7 7 7" />
++        </svg>
++        <span class="site-link-name">HalfSPACE</span>
++      </a>
+       <div class="brand" aria-label="HalfMap by Half Company">
+         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+           <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="3" />
+diff --git a/src/main.ts b/src/main.ts
+index 5ba507d..85ece0a 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -20,6 +20,17 @@ declare global {
+ const TILE_ERROR_NOTICE_INTERVAL_MS = 30_000;
+ 
+ function start(): void {
++  // Built into the HalfSpace site (served under /halfmap/), HalfMap links back to it: to the
++  // page the visitor came from on that site, or else its home page.
++  const siteLink = document.querySelector<HTMLAnchorElement>('[data-site-link]');
++  if (siteLink && import.meta.env.BASE_URL !== '/') {
++    siteLink.hidden = false;
++    const from = document.referrer ? new URL(document.referrer) : null;
++    if (from?.origin === location.origin && !from.pathname.startsWith(import.meta.env.BASE_URL.replace(/\/$/, ''))) {
++      siteLink.href = from.href;
++    }
++  }
++
+   const notify = createNotifier(requireElement('notice'));
+   const provider = resolveProvider();
+   const search = resolveSearchProvider();
+diff --git a/src/ui/styles.css b/src/ui/styles.css
+index 705bd73..0778822 100644
+--- a/src/ui/styles.css
++++ b/src/ui/styles.css
+@@ -106,6 +106,35 @@ body {
+   gap: 8px;
+ }
+ 
++/* Back to the HalfSpace site; shown only in the build served there. */
++.site-link {
++  display: flex;
++  flex: none;
++  align-items: center;
++  gap: 4px;
++  height: var(--hm-control-height);
++  padding: 0 14px 0 9px;
++  color: var(--hm-ink);
++  font-weight: 600;
++  text-decoration: none;
++  background: var(--hm-surface);
++  border-radius: 999px;
++  box-shadow: var(--hm-shadow);
++}
++
++.site-link:hover {
++  color: var(--hm-accent);
++}
++
++.site-link:focus-visible {
++  outline: 2px solid var(--hm-accent);
++  outline-offset: 2px;
++}
++
++.site-link[hidden] {
++  display: none;
++}
++
+ .brand {
+   display: flex;
+   flex: none;
+@@ -611,10 +640,17 @@ body {
+     padding: 0 9px;
+   }
+ 
+-  .brand-name {
++  .brand-name,
++  .site-link-name {
+     display: none;
+   }
+ 
++  .site-link {
++    width: var(--hm-control-height);
++    padding: 0;
++    justify-content: center;
++  }
++
+   .panel {
+     top: auto;
+     right: calc(var(--hm-gutter) + env(safe-area-inset-right));
