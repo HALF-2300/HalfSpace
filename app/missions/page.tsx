@@ -1,11 +1,8 @@
-'use client'
+import { MissionsIndex } from '@/components/wings/WingPages'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-import { MissionsTimeline } from '@/components/live'
+export const metadata = pageMetadata('/missions')
 
-export default function MissionsPage() {
-  return (
-    <div className="min-h-screen pt-20 pb-12">
-      <MissionsTimeline />
-    </div>
-  )
+export default function Page() {
+  return <MissionsIndex lang="en" />
 }

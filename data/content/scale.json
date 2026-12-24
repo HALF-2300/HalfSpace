@@ -1,0 +1,19 @@
+{
+  "_comment": "Distances from the site catalogue and NASA fact sheets already used on HalfSPACE. Speeds are the explorer’s working values, labelled as such.",
+  "cKmS": 299792.458,
+  "cSource": "https://www.bipm.org/en/si-base-units/metre",
+  "stops": [
+    { "id": "moon", "km": 384400, "href": "/moon", "label": { "en": "Moon", "ar": "القمر", "es": "Luna", "zh": "月球" }, "source": "https://science.nasa.gov/moon/facts/" },
+    { "id": "mars", "km": 225000000, "href": "/mars", "label": { "en": "Mars (typical close approach scale)", "ar": "المريخ", "es": "Marte", "zh": "火星" }, "source": "https://science.nasa.gov/mars/facts/" },
+    { "id": "jupiter", "km": 778500000, "href": "/jupiter", "label": { "en": "Jupiter (mean distance from the Sun)", "ar": "المشتري", "es": "Júpiter", "zh": "木星" }, "source": "https://science.nasa.gov/jupiter/" },
+    { "id": "oort", "km": 1.5e12, "href": "/oort-cloud", "label": { "en": "Oort Cloud (inner edge scale)", "ar": "سحابة أورت", "es": "Nube de Oort", "zh": "奥尔特云" }, "source": "https://science.nasa.gov/solar-system/oort-cloud/" },
+    { "id": "proxima", "km": 4.0175e13, "href": "/proxima-centauri", "label": { "en": "Proxima Centauri", "ar": "بروكسيما سنتوري", "es": "Próxima Centauri", "zh": "比邻星" }, "source": "https://science.nasa.gov/universe/stars/" },
+    { "id": "milky-way", "km": 9.46e17, "href": "/galaxies", "label": { "en": "Milky Way (about 100,000 light-years across)", "ar": "درب التبانة", "es": "Vía Láctea", "zh": "银河" }, "source": "https://science.nasa.gov/universe/galaxies/" }
+  ],
+  "rides": [
+    { "id": "car", "kmh": 100, "label": { "en": "Car at 100 km/h", "ar": "سيارة بسرعة 100 كم/س", "es": "Coche a 100 km/h", "zh": "汽车 100 公里/小时" } },
+    { "id": "jet", "kmh": 900, "label": { "en": "Jet at 900 km/h", "ar": "طائرة بسرعة 900 كم/س", "es": "Avión a 900 km/h", "zh": "喷气机 900 公里/小时" } },
+    { "id": "craft", "kmh": 40000, "label": { "en": "Spacecraft at 40,000 km/h", "ar": "مركبة بسرعة 40,000 كم/س", "es": "Nave a 40.000 km/h", "zh": "航天器 40,000 公里/小时" } },
+    { "id": "light", "kmh": 1079252848.8, "label": { "en": "Light", "ar": "الضوء", "es": "Luz", "zh": "光" } }
+  ]
+}

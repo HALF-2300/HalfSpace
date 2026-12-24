@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation'
+import { permanentRedirect } from 'next/navigation'
 
-export default function DeepSpacePhenomenaPage() {
-  redirect('/cosmic-oddities')
+export default function Page() {
+  permanentRedirect('/mysteries')
 }
-

@@ -1,9 +1,8 @@
-import CinematicTimeline from '@/components/CinematicTimeline'
+import { TimelineIndex } from '@/components/wings/WingPages'
 import { pageMetadata } from '@/utils/pageMetadata'
 
 export const metadata = pageMetadata('/timeline')
 
-export default function TimelinePage() {
-  return <CinematicTimeline />
+export default function Page() {
+  return <TimelineIndex lang="en" />
 }
-

@@ -1,0 +1,21 @@
+/** Routing only: where a mystery page can send a visitor next. Labels come from existing page titles. */
+export const MYSTERY_EXITS: Record<string, { play: string; look: string }> = {
+  'dark-matter': { play: '/labs/scale', look: '/sky' },
+  'dark-energy': { play: '/labs/scale', look: '/missions/roman' },
+  'hubble-tension': { play: '/labs/scale', look: '/missions/roman' },
+  'early-galaxies': { play: '/labs/scale', look: '/missions/roman' },
+  'matter-antimatter': { play: '/labs/instinct', look: '/sky' },
+  'fast-radio-bursts': { play: '/play/light-speed', look: '/sky' },
+  'wow-signal': { play: '/labs/instinct', look: '/tonight' },
+  'cosmic-rays': { play: '/play/light-speed', look: '/sky' },
+  oumuamua: { play: '/play/telescope', look: '/tonight' },
+  'planet-nine': { play: '/play/telescope', look: '/tonight' },
+  'oort-cloud': { play: '/play/telescope', look: '/comets' },
+  'mars-methane': { play: '/play/mars', look: '/mars' },
+  'solar-corona': { play: '/play/telescope', look: '/sun' },
+  'moon-faces': { play: '/play/echo', look: '/tonight' },
+  'faint-young-sun': { play: '/play/mars', look: '/sun' },
+  'fermi-question': { play: '/labs/instinct', look: '/tonight' },
+  'great-filter': { play: '/labs/instinct', look: '/tonight' },
+  'ocean-worlds': { play: '/play/planet', look: '/missions/europa-clipper' },
+}

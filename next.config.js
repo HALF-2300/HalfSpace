@@ -55,6 +55,19 @@ const nextConfig = {
           return [{ source: '/halfmap', destination: '/halfmap/index.html' }]
         },
       }),
+  async redirects() {
+    const hops = []
+    for (const prefix of ['', '/ar', '/es', '/zh']) {
+      hops.push({ source: `${prefix}/dark-matter`, destination: `${prefix}/mysteries/dark-matter`, permanent: true })
+      hops.push({ source: `${prefix}/dark-energy`, destination: `${prefix}/mysteries/dark-energy`, permanent: true })
+      hops.push({ source: `${prefix}/cosmic-oddities`, destination: `${prefix}/mysteries`, permanent: true })
+    }
+    hops.push({ source: '/deep-space-phenomena', destination: '/mysteries', permanent: true })
+    for (const prefix of ['/ar', '/es', '/zh']) {
+      hops.push({ source: `${prefix}/deep-space-phenomena`, destination: `${prefix}/mysteries`, permanent: true })
+    }
+    return hops
+  },
   webpack: (config) => {
     if (isStatic) {
       // Clerk ships Server Actions, which a static site can't have, and accounts aren't configured.

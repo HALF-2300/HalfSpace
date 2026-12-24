@@ -1,193 +1,121 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from 'react'
-import { search, type SearchResult } from './searchIndex'
+import { usePathname, useRouter } from 'next/navigation'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
+import { find, prepare, type SearchEntry } from '@/lib/search'
 
-interface SearchModalProps {
-  isOpen: boolean
-  onClose: () => void
+const T = {
+  en: { label: 'Search HalfSPACE', hint: 'Search planets, stars, questions, games…', close: 'Close', none: 'Nothing found. Try another word, or fewer of them.', try: 'Try', ideas: ['Mars', 'black hole', 'eclipse', 'gravity', 'how old is the universe'], kinds: { topic: 'Topic', question: 'Question', do: 'To do', page: 'Page' }, loading: 'Loading…', failed: 'Search couldn’t load. Check your connection and try again.', count: (n: number) => `${n} result${n === 1 ? '' : 's'}` },
+  ar: { label: 'ابحث في HalfSPACE', hint: 'ابحث عن كوكب أو نجم أو سؤال أو لعبة…', close: 'إغلاق', none: 'لا نتائج. جرّب كلمة أخرى أو كلمات أقل.', try: 'جرّب', ideas: ['المريخ', 'ثقب أسود', 'الجاذبية', 'عمر الكون', 'القمر'], kinds: { topic: 'موضوع', question: 'سؤال', do: 'نشاط', page: 'صفحة' }, loading: 'جارٍ التحميل…', failed: 'تعذّر تحميل البحث. تحقق من الاتصال وحاول من جديد.', count: (n: number) => `عدد النتائج: ${n}` },
+  es: { label: 'Buscar en HalfSPACE', hint: 'Busca planetas, estrellas, preguntas, juegos…', close: 'Cerrar', none: 'No hay resultados. Prueba otra palabra, o menos palabras.', try: 'Prueba', ideas: ['Marte', 'agujero negro', 'eclipse', 'gravedad', 'edad del universo'], kinds: { topic: 'Tema', question: 'Pregunta', do: 'Actividad', page: 'Página' }, loading: 'Cargando…', failed: 'No se pudo cargar la búsqueda. Comprueba la conexión e inténtalo de nuevo.', count: (n: number) => `${n} resultado${n === 1 ? '' : 's'}` },
+  zh: { label: '搜索 HalfSPACE', hint: '搜索行星、恒星、问题、游戏…', close: '关闭', none: '没有结果。换一个词，或少用几个词。', try: '试试', ideas: ['火星', '黑洞', '食', '引力', '宇宙年龄'], kinds: { topic: '主题', question: '问题', do: '活动', page: '页面' }, loading: '加载中…', failed: '搜索未能加载。请检查网络后重试。', count: (n: number) => `${n} 条结果` },
 }
 
-export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
+export default function SearchModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const path = usePathname() ?? '/'
+  const lang = path.startsWith('/ar') ? 'ar' : path.startsWith('/es') ? 'es' : path.startsWith('/zh') ? 'zh' : 'en'
+  const t = T[lang]
+  const router = useRouter()
+  const dialog = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState<SearchResult[]>([])
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const [at, setAt] = useState(0)
+  const [entries, setEntries] = useState<{ lang: string; list: SearchEntry[] } | 'failed' | null>(null)
+  const loaded = entries !== 'failed' && entries?.lang === lang ? entries.list : null
+  const index = useMemo(() => (loaded ? prepare(loaded) : null), [loaded])
+  const results = useMemo(() => (index ? find(index, query) : []), [index, query])
 
+  // A real dialog: the browser keeps the focus inside, closes on Escape, and gives the focus back.
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      inputRef.current.focus()
-    }
+    if (isOpen && !dialog.current?.open) dialog.current?.showModal()
+    if (!isOpen && dialog.current?.open) dialog.current.close()
+    if (!isOpen) setQuery('')
   }, [isOpen])
-
   useEffect(() => {
-    if (query.trim()) {
-      const searchResults = search(query)
-      setResults(searchResults)
-      setSelectedIndex(0)
-    } else {
-      setResults([])
-    }
-  }, [query])
+    if (!isOpen || loaded) return
+    setEntries(null)
+    fetch(`/data/search-${lang}.json`)
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then((list: SearchEntry[]) => setEntries({ lang, list }))
+      .catch(() => setEntries('failed'))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, lang])
+  useEffect(() => setAt(0), [query])
 
-  useEffect(() => {
-    if (!isOpen) {
-      setQuery('')
-      setResults([])
-      setSelectedIndex(0)
-    }
-  }, [isOpen])
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const keys = (e: React.KeyboardEvent) => {
+    // Chrome would only clear the box on the first Escape.
     if (e.key === 'Escape') {
+      e.preventDefault()
       onClose()
-    } else if (e.key === 'ArrowDown') {
+    }
+    if (!results.length) return
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
-      setSelectedIndex(prev => (prev + 1) % results.length)
-    } else if (e.key === 'ArrowUp') {
+      const next = (at + (e.key === 'ArrowDown' ? 1 : results.length - 1)) % results.length
+      setAt(next)
+      document.getElementById(`found-${next}`)?.scrollIntoView({ block: 'nearest' })
+    } else if (e.key === 'Enter') {
       e.preventDefault()
-      setSelectedIndex(prev => (prev - 1 + results.length) % results.length)
-    } else if (e.key === 'Enter' && results[selectedIndex]) {
-      window.location.href = results[selectedIndex].url
+      onClose()
+      router.push(results[at].href)
     }
   }
-
-  const groupedResults = results.reduce((acc, result) => {
-    if (!acc[result.type]) acc[result.type] = []
-    acc[result.type].push(result)
-    return acc
-  }, {} as Record<string, SearchResult[]>)
-
-  const typeLabels = {
-    page: '📄 Pages',
-    object: '🪐 Objects',
-    mission: '🚀 Missions',
-    article: '📰 Articles'
-  }
-
-  const typeOrder: Array<keyof typeof typeLabels> = ['page', 'object', 'mission', 'article']
-
-  if (!isOpen) return null
-
   return (
-    <div className="fixed inset-0 z-[1000] flex items-start justify-center pt-20">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
-        onClick={onClose}
-      />
-
-      {/* Modal */}
-      <div
-        className="relative w-full max-w-2xl mx-4 bg-gray-900/95 border border-purple-500/30 rounded-xl shadow-2xl overflow-hidden"
-        style={{
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          boxShadow: '0 0 60px rgba(139, 92, 246, 0.3)'
-        }}
-      >
-        {/* Search Input */}
-        <div className="flex items-center gap-3 px-4 py-4 border-b border-purple-500/20">
-          <span className="text-2xl">🔍</span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Search objects, missions, articles..."
-            className="flex-1 bg-transparent text-white text-lg placeholder-gray-500 outline-none"
-          />
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-white text-sm px-2 py-1 rounded bg-gray-800/50"
-          >
-            ESC
-          </button>
-        </div>
-
-        {/* Results */}
-        <div className="max-h-96 overflow-y-auto">
-          {query.trim() === '' ? (
-            <div className="p-8 text-center">
-              <p className="text-gray-400 text-sm">
-                Type to search across all content
-              </p>
-              <p className="text-gray-500 text-xs mt-2">
-                Try: "Mars", "Apollo", "Black Holes"
-              </p>
-            </div>
-          ) : results.length === 0 ? (
-            <div className="p-8 text-center">
-              <p className="text-gray-400 text-sm">No results found</p>
-              <p className="text-gray-500 text-xs mt-2">
-                Try a different search term
-              </p>
-            </div>
-          ) : (
-            <div className="py-2">
-              {typeOrder.map(type => {
-                const items = groupedResults[type]
-                if (!items || items.length === 0) return null
-
-                return (
-                  <div key={type} className="mb-4">
-                    <div className="px-4 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                      {typeLabels[type]}
-                    </div>
-                    {items.map((result, idx) => {
-                      const globalIndex = results.indexOf(result)
-                      const isSelected = globalIndex === selectedIndex
-
-                      return (
-                        <Link
-                          key={result.id}
-                          href={result.url}
-                          onClick={onClose}
-                          className={`
-                            block px-4 py-3 transition-colors
-                            ${isSelected 
-                              ? 'bg-purple-600/30 border-l-2 border-purple-500' 
-                              : 'hover:bg-gray-800/50'
-                            }
-                          `}
-                        >
-                          <div className="flex items-start gap-3">
-                            <div className="flex-1 min-w-0">
-                              <p className="text-white font-medium text-sm truncate">
-                                {result.title}
-                              </p>
-                              <p className="text-gray-400 text-xs truncate">
-                                {result.description}
-                              </p>
-                            </div>
-                            <span className="text-gray-500 text-xs">→</span>
-                          </div>
-                        </Link>
-                      )
-                    })}
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Footer */}
-        <div className="px-4 py-2 border-t border-purple-500/20 bg-gray-900/50">
-          <div className="flex items-center justify-between text-xs text-gray-500">
-            <div className="flex items-center gap-4">
-              <span>↑↓ Navigate</span>
-              <span>↵ Select</span>
-              <span>ESC Close</span>
-            </div>
-            <div>
-              {results.length > 0 && `${results.length} result${results.length === 1 ? '' : 's'}`}
-            </div>
+    <dialog
+      ref={dialog}
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      aria-label={t.label}
+      onClose={onClose}
+      onClick={(e) => e.target === dialog.current && onClose()}
+      className="m-0 mx-auto mt-[8vh] max-h-[84vh] w-[min(42rem,calc(100vw-1.5rem))] max-w-none overflow-hidden rounded-2xl border border-purple-300/40 bg-[#0d1130] p-0 text-white shadow-2xl backdrop:bg-black/75"
+    >
+      {isOpen && (
+        <div className="flex max-h-[84vh] flex-col">
+          <div className="flex items-center gap-2 border-b border-white/15 p-3">
+            <input
+              autoFocus
+              type="search"
+              role="combobox"
+              aria-expanded={results.length > 0}
+              aria-controls="found"
+              aria-activedescendant={results.length ? `found-${at}` : undefined}
+              aria-label={t.label}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={keys}
+              placeholder={t.hint}
+              enterKeyHint="search"
+              autoComplete="off"
+              className="min-h-12 w-full min-w-0 flex-1 rounded-xl bg-white/10 px-4 text-lg text-white placeholder-gray-300 outline-none focus-visible:ring-2 focus-visible:ring-purple-300"
+            />
+            <button type="button" onClick={onClose} className="min-h-12 rounded-xl px-4 font-medium text-gray-100 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">{t.close}</button>
+          </div>
+          <div className="overflow-y-auto p-2">
+            <p role="status" className={results.length ? 'sr-only' : 'px-3 py-4 text-gray-200 empty:hidden'}>
+              {entries === 'failed' ? t.failed : !query.trim() ? '' : !index ? t.loading : results.length ? t.count(results.length) : t.none}
+            </p>
+            {!query.trim() && entries !== 'failed' && (
+              <div className="flex flex-wrap items-center gap-2 p-3">
+                <span className="text-gray-200">{t.try}:</span>
+                {t.ideas.map((idea) => <button key={idea} type="button" onClick={() => setQuery(idea)} className="min-h-11 rounded-full border border-white/25 px-4 text-gray-100 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">{idea}</button>)}
+              </div>
+            )}
+            <ul id="found" role="listbox" aria-label={t.label}>
+              {results.map((result, i) => (
+                <li key={result.href} id={`found-${i}`} role="option" aria-selected={i === at}>
+                  <Link href={result.href} onClick={onClose} onMouseEnter={() => setAt(i)} tabIndex={-1} className={`block rounded-xl px-3 py-3 ${i === at ? 'bg-purple-600/50' : ''}`}>
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="font-semibold text-white">{result.title}</span>
+                      <span className="shrink-0 text-xs text-gray-200">{t.kinds[result.kind]}</span>
+                    </span>
+                    <span className="mt-0.5 line-clamp-2 text-sm leading-relaxed text-gray-200">{result.about}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </div>
-    </div>
+      )}
+    </dialog>
   )
 }

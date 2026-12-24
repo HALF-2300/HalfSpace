@@ -1,0 +1,181 @@
+{
+  "checked": "16 December 2026",
+  "missions": [
+    {
+      "id": "juice",
+      "slug": "juice",
+      "agency": "ESA",
+      "status": "active",
+      "launchDate": null,
+      "launchLabel": { "en": "Launched April 2023, arrives 2031", "ar": "Launched April 2023, arrives 2031", "es": "Launched April 2023, arrives 2031", "zh": "Launched April 2023, arrives 2031" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Arrives 2031", "ar": "Arrives 2031", "es": "Arrives 2031", "zh": "Arrives 2031" },
+      "keyTargets": {
+        "en": ["Ganymede", "Callisto", "Europa"],
+        "ar": ["Ganymede", "Callisto", "Europa"],
+        "es": ["Ganymede", "Callisto", "Europa"],
+        "zh": ["Ganymede", "Callisto", "Europa"]
+      },
+      "officialUrl": "https://www.esa.int/Science_Exploration/Space_Science/Juice_factsheet",
+      "name": { "en": "Juice", "ar": "Juice", "es": "Juice", "zh": "Juice" },
+      "summary": {
+        "en": "On its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede.",
+        "ar": "On its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede.",
+        "es": "On its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede.",
+        "zh": "On its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede."
+      }
+    },
+    {
+      "id": "psyche",
+      "slug": "psyche",
+      "agency": "NASA",
+      "status": "active",
+      "launchDate": null,
+      "launchLabel": { "en": "Launched October 2023, arrives 2029", "ar": "Launched October 2023, arrives 2029", "es": "Launched October 2023, arrives 2029", "zh": "Launched October 2023, arrives 2029" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Arrives 2029", "ar": "Arrives 2029", "es": "Arrives 2029", "zh": "Arrives 2029" },
+      "keyTargets": { "en": ["Asteroid Psyche"], "ar": ["Asteroid Psyche"], "es": ["Asteroid Psyche"], "zh": ["Asteroid Psyche"] },
+      "officialUrl": "https://science.nasa.gov/mission/psyche/",
+      "name": { "en": "Psyche", "ar": "Psyche", "es": "Psyche", "zh": "Psyche" },
+      "summary": {
+        "en": "Travelling to an asteroid rich in metal, which may be part of the core of a small early planet.",
+        "ar": "Travelling to an asteroid rich in metal, which may be part of the core of a small early planet.",
+        "es": "Travelling to an asteroid rich in metal, which may be part of the core of a small early planet.",
+        "zh": "Travelling to an asteroid rich in metal, which may be part of the core of a small early planet."
+      }
+    },
+    {
+      "id": "europa-clipper",
+      "slug": "europa-clipper",
+      "agency": "NASA",
+      "status": "active",
+      "launchDate": "2024-10-14",
+      "launchLabel": { "en": "Launched October 2024, arrives 2030", "ar": "Launched October 2024, arrives 2030", "es": "Launched October 2024, arrives 2030", "zh": "Launched October 2024, arrives 2030" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Arrives 2030", "ar": "Arrives 2030", "es": "Arrives 2030", "zh": "Arrives 2030" },
+      "keyTargets": { "en": ["Europa"], "ar": ["Europa"], "es": ["Europa"], "zh": ["Europa"] },
+      "officialUrl": "https://science.nasa.gov/mission/europa-clipper/",
+      "name": { "en": "Europa Clipper", "ar": "Europa Clipper", "es": "Europa Clipper", "zh": "Europa Clipper" },
+      "summary": {
+        "en": "Will fly past Europa dozens of times to learn whether the ocean under its ice could support life.",
+        "ar": "Will fly past Europa dozens of times to learn whether the ocean under its ice could support life.",
+        "es": "Will fly past Europa dozens of times to learn whether the ocean under its ice could support life.",
+        "zh": "Will fly past Europa dozens of times to learn whether the ocean under its ice could support life."
+      }
+    },
+    {
+      "id": "artemis-2",
+      "slug": "artemis-2",
+      "agency": "NASA",
+      "status": "completed",
+      "launchDate": null,
+      "launchLabel": { "en": "Flown in April 2026", "ar": "Flown in April 2026", "es": "Flown in April 2026", "zh": "Flown in April 2026" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Completed", "ar": "Completed", "es": "Completed", "zh": "Completed" },
+      "keyTargets": { "en": ["Moon flyby"], "ar": ["Moon flyby"], "es": ["Moon flyby"], "zh": ["Moon flyby"] },
+      "officialUrl": "https://www.nasa.gov/mission/artemis-ii/",
+      "name": { "en": "Artemis II", "ar": "Artemis II", "es": "Artemis II", "zh": "Artemis II" },
+      "summary": {
+        "en": "Took four astronauts around the Moon and home again.",
+        "ar": "Took four astronauts around the Moon and home again.",
+        "es": "Took four astronauts around the Moon and home again.",
+        "zh": "Took four astronauts around the Moon and home again."
+      }
+    },
+    {
+      "id": "roman",
+      "slug": "roman",
+      "agency": "NASA",
+      "status": "active",
+      "launchDate": "2026-08-30",
+      "launchLabel": { "en": "Launched August 2026", "ar": "Launched August 2026", "es": "Launched August 2026", "zh": "Launched August 2026" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Science operations", "ar": "Science operations", "es": "Science operations", "zh": "Science operations" },
+      "keyTargets": { "en": ["Dark energy", "Exoplanets", "Galaxies"], "ar": ["Dark energy", "Exoplanets", "Galaxies"], "es": ["Dark energy", "Exoplanets", "Galaxies"], "zh": ["Dark energy", "Exoplanets", "Galaxies"] },
+      "officialUrl": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/",
+      "name": { "en": "Nancy Grace Roman Space Telescope", "ar": "Nancy Grace Roman Space Telescope", "es": "Nancy Grace Roman Space Telescope", "zh": "Nancy Grace Roman Space Telescope" },
+      "summary": {
+        "en": "Takes wide, sharp infrared pictures of the sky.",
+        "ar": "Takes wide, sharp infrared pictures of the sky.",
+        "es": "Takes wide, sharp infrared pictures of the sky.",
+        "zh": "Takes wide, sharp infrared pictures of the sky."
+      }
+    },
+    {
+      "id": "artemis-3",
+      "slug": "artemis-3",
+      "agency": "NASA",
+      "status": "planned",
+      "launchDate": null,
+      "launchLabel": { "en": "Planned for 2027", "ar": "Planned for 2027", "es": "Planned for 2027", "zh": "Planned for 2027" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Planned for 2027", "ar": "Planned for 2027", "es": "Planned for 2027", "zh": "Planned for 2027" },
+      "keyTargets": { "en": ["Earth orbit"], "ar": ["Earth orbit"], "es": ["Earth orbit"], "zh": ["Earth orbit"] },
+      "officialUrl": "https://www.nasa.gov/mission/artemis-iii/",
+      "name": { "en": "Artemis III", "ar": "Artemis III", "es": "Artemis III", "zh": "Artemis III" },
+      "summary": {
+        "en": "A crew will practise docking with the new Moon landers while still close to home. It is no longer planned to land.",
+        "ar": "A crew will practise docking with the new Moon landers while still close to home. It is no longer planned to land.",
+        "es": "A crew will practise docking with the new Moon landers while still close to home. It is no longer planned to land.",
+        "zh": "A crew will practise docking with the new Moon landers while still close to home. It is no longer planned to land."
+      }
+    },
+    {
+      "id": "artemis-4",
+      "slug": "artemis-4",
+      "agency": "NASA",
+      "status": "planned",
+      "launchDate": null,
+      "launchLabel": { "en": "Planned for 2028", "ar": "Planned for 2028", "es": "Planned for 2028", "zh": "Planned for 2028" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Planned for 2028", "ar": "Planned for 2028", "es": "Planned for 2028", "zh": "Planned for 2028" },
+      "keyTargets": { "en": ["Moon south pole"], "ar": ["Moon south pole"], "es": ["Moon south pole"], "zh": ["Moon south pole"] },
+      "officialUrl": "https://www.nasa.gov/mission/artemis-iv/",
+      "name": { "en": "Artemis IV", "ar": "Artemis IV", "es": "Artemis IV", "zh": "Artemis IV" },
+      "summary": {
+        "en": "Planned as the first landing of people on the Moon since 1972.",
+        "ar": "Planned as the first landing of people on the Moon since 1972.",
+        "es": "Planned as the first landing of people on the Moon since 1972.",
+        "zh": "Planned as the first landing of people on the Moon since 1972."
+      }
+    },
+    {
+      "id": "dragonfly",
+      "slug": "dragonfly",
+      "agency": "NASA",
+      "status": "planned",
+      "launchDate": null,
+      "launchLabel": { "en": "Planned for July 2028, arrives 2034", "ar": "Planned for July 2028, arrives 2034", "es": "Planned for July 2028, arrives 2034", "zh": "Planned for July 2028, arrives 2034" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Planned for July 2028", "ar": "Planned for July 2028", "es": "Planned for July 2028", "zh": "Planned for July 2028" },
+      "keyTargets": { "en": ["Titan"], "ar": ["Titan"], "es": ["Titan"], "zh": ["Titan"] },
+      "officialUrl": "https://science.nasa.gov/mission/dragonfly/",
+      "name": { "en": "Dragonfly", "ar": "Dragonfly", "es": "Dragonfly", "zh": "Dragonfly" },
+      "summary": {
+        "en": "A car-sized drone with eight rotors that will fly from place to place in Titan’s thick air.",
+        "ar": "A car-sized drone with eight rotors that will fly from place to place in Titan’s thick air.",
+        "es": "A car-sized drone with eight rotors that will fly from place to place in Titan’s thick air.",
+        "zh": "A car-sized drone with eight rotors that will fly from place to place in Titan’s thick air."
+      }
+    },
+    {
+      "id": "tianwen-3",
+      "slug": "tianwen-3",
+      "agency": "China",
+      "status": "planned",
+      "launchDate": null,
+      "launchLabel": { "en": "Planned for 2028", "ar": "Planned for 2028", "es": "Planned for 2028", "zh": "Planned for 2028" },
+      "nextMilestoneDate": null,
+      "nextMilestoneLabel": { "en": "Planned for 2028", "ar": "Planned for 2028", "es": "Planned for 2028", "zh": "Planned for 2028" },
+      "keyTargets": { "en": ["Mars sample return"], "ar": ["Mars sample return"], "es": ["Mars sample return"], "zh": ["Mars sample return"] },
+      "officialUrl": "https://www.planetary.org/space-missions/mars-sample-return",
+      "name": { "en": "Tianwen-3", "ar": "Tianwen-3", "es": "Tianwen-3", "zh": "Tianwen-3" },
+      "summary": {
+        "en": "Aims to bring the first samples from Mars to Earth, around 2031.",
+        "ar": "Aims to bring the first samples from Mars to Earth, around 2031.",
+        "es": "Aims to bring the first samples from Mars to Earth, around 2031.",
+        "zh": "Aims to bring the first samples from Mars to Earth, around 2031."
+      }
+    }
+  ]
+}

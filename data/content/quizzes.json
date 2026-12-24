@@ -1,0 +1,13 @@
+{
+  "_comment": "Each pack lists exactly three existing question slugs. mysterySlug wires a pack onto that mystery page. Agent 2 may replace slugs; do not invent new questions here.",
+  "packs": [
+    { "id": "instinct-home", "questionSlugs": ["how-far-is-the-moon", "why-is-mars-red", "how-many-planets-are-there"], "playHref": "/labs/instinct" },
+    { "id": "instinct-sky", "questionSlugs": ["why-does-the-moon-turn-red", "what-causes-the-northern-lights", "why-do-stars-twinkle"], "playHref": "/play/telescope" },
+    { "id": "instinct-travel", "questionSlugs": ["how-long-does-it-take-to-get-to-mars", "what-is-a-light-year", "how-long-does-sunlight-take-to-reach-earth"], "playHref": "/play/light-speed" },
+    { "id": "mystery-moon-faces", "mysterySlug": "moon-faces", "playHref": "/play/echo", "questionSlugs": ["why-do-we-see-only-one-side-of-the-moon", "how-far-is-the-moon", "why-does-the-moon-turn-red"] },
+    { "id": "mystery-mars-methane", "mysterySlug": "mars-methane", "playHref": "/play/mars", "questionSlugs": ["why-is-mars-red", "how-long-does-it-take-to-get-to-mars", "can-humans-live-on-mars"] },
+    { "id": "mystery-solar-corona", "mysterySlug": "solar-corona", "playHref": "/play/telescope", "questionSlugs": ["how-hot-is-the-sun", "when-will-the-sun-die", "how-long-does-sunlight-take-to-reach-earth"] },
+    { "id": "mystery-dark-energy", "mysterySlug": "dark-energy", "playHref": "/labs/scale", "questionSlugs": ["what-is-the-universe-expanding-into", "how-old-is-the-universe", "how-big-is-the-universe"] },
+    { "id": "mystery-ocean-worlds", "mysterySlug": "ocean-worlds", "playHref": "/play/planet", "questionSlugs": ["is-there-life-on-other-planets", "how-many-planets-are-there", "how-many-moons-does-each-planet-have"] }
+  ]
+}

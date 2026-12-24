@@ -2,8 +2,9 @@ import Link from 'next/link'
 import { getSiteUrl } from '@/utils/seo'
 
 /** The way back up, for visitors and (as structured data) for search engines. */
-export default function Breadcrumbs({ items, lang = 'en' }: { items: [name: string, href: string][]; lang?: 'en' | 'ar' }) {
-  const all: [string, string][] = [lang === 'ar' ? ['الرئيسية', '/ar'] : ['Home', '/'], ...items]
+export default function Breadcrumbs({ items, lang = 'en' }: { items: [name: string, href: string][]; lang?: 'en' | 'ar' | 'es' | 'zh' }) {
+  const home: [string, string] = lang === 'ar' ? ['الرئيسية', '/ar'] : lang === 'es' ? ['Inicio', '/es'] : lang === 'zh' ? ['首页', '/zh'] : ['Home', '/']
+  const all: [string, string][] = [home, ...items]
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

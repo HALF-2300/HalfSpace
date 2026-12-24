@@ -6,7 +6,7 @@ import styles from './Opening.module.css'
 
 /**
  * The site's opening: a launch from the edge of the observable universe down to Earth, then the home
- * page. It launches by itself, can be skipped at any moment, and plays at most once a day. Visitors
+ * page. It stays available as “Take a tour” and no longer covers the home page on arrival. Visitors
  * who prefer reduced motion never get it, and without JavaScript the home page simply shows.
  */
 const SEEN_KEY = 'halfspace_opening_seen'
@@ -17,8 +17,8 @@ const AUTO_LAUNCH_MS = 3500
 const FLIGHT_MS = 7600
 const FADE_MS = 700
 
-// Runs while the page is still being parsed, so the home page never flashes before the opening.
-const DECIDE = `try{if(+localStorage.getItem('${SEEN_KEY}')<Date.now()-864e5&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&self===top&&!location.hash)document.documentElement.setAttribute('data-opening','')}catch(e){}`
+// The home page stays open. The tour starts only when the visitor asks for it.
+const DECIDE = `try{document.documentElement.removeAttribute('data-opening')}catch(e){}`
 
 const STOPS = {
   en: [

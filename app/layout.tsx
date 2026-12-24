@@ -18,11 +18,13 @@ import BackToTop from '@/components/BackToTop'
 import PageNavigation from '@/components/PageNavigation'
 import { ShortcutManager } from '@/components/keyboard'
 import { Onboarding } from '@/components/onboarding'
-import CommandBar from '@/components/command/CommandBar'
+import GlobalSearch from '@/components/search/GlobalSearch'
 import { pageMetadata } from '@/utils/pageMetadata'
 import GameHUD from '@/components/game/GameHUD'
 import SetLocaleFromPath from '@/components/SetLocaleFromPath'
 import ClerkProvider from '@/components/ClerkProvider'
+import SkipLink from '@/components/SkipLink'
+import ThreePathFooter from '@/components/platform/ThreePathFooter'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -44,6 +46,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body className={inter.className} style={{ position: 'relative' }}>
         <SetLocaleFromPath />
+        <SkipLink />
         <ClerkProvider>
         <StructuredData />
         <StarfieldCanvas />
@@ -56,10 +59,11 @@ export default function RootLayout({
                 <div data-site-chrome>
                   <Navbar />
                 </div>
-                <main className="relative z-10">
+                <main id="main-content" className="relative z-10" tabIndex={-1}>
                   {children}
                   <div data-site-chrome>
                     <RelatedTools />
+                    <ThreePathFooter />
                   </div>
                   <div data-site-chrome className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <PageNavigation position="bottom" showLabels={true} />
@@ -75,7 +79,7 @@ export default function RootLayout({
                   <TwinVerseSignature position="bottom-right" minimal={true} />
                   <GameHUD />
                 </div>
-                <CommandBar />
+                <GlobalSearch />
               </div>
               <div data-site-widgets>
                 <Onboarding />

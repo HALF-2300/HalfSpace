@@ -1,0 +1,278 @@
+import type { Fact, Reference } from './types.ts'
+
+const CHECKED = '2026-12-16'
+const fact = (en: string, ar: string, valueEn: string, valueAr: string, noteEn?: string, noteAr?: string): Fact => ({
+  label: { en, ar },
+  value: { en: valueEn, ar: valueAr },
+  ...(noteEn && noteAr ? { note: { en: noteEn, ar: noteAr } } : {}),
+})
+
+/** Stars, what they leave behind, galaxies and planets around other stars. */
+export const COSMOS: Reference[] = [
+  {
+    slug: 'stars', group: 'stars', explore: 'stars', lab: 'star', checked: CHECKED,
+    facts: [
+      fact('Nearest star', 'أقرب نجم', 'Proxima Centauri', 'بروكسيما سنتوري', '4.25 light-years away, after the Sun', 'على بعد 4.25 سنة ضوئية، بعد الشمس'),
+      fact('Smallest mass', 'أصغر كتلة', 'about 0.08 Suns', 'نحو 0.08 شمس', 'below this, hydrogen fusion can’t keep going', 'دون ذلك لا يستمر اندماج الهيدروجين'),
+      fact('Surface temperature', 'حرارة السطح', '2,400 to 50,000 K', '2,400 إلى 50,000 كلفن', 'most normal stars', 'لمعظم النجوم العادية'),
+      fact('Most common kind', 'النوع الأكثر شيوعًا', 'Red dwarfs', 'الأقزام الحمراء', 'about three in four stars', 'نحو ثلاثة من كل أربعة نجوم'),
+      fact('Stars in the Milky Way', 'نجوم درب التبانة', '100 to 400 billion', '100 إلى 400 مليار', 'an estimate: faint ones are hard to count', 'تقدير، لأن الخافتة يصعب عدّها'),
+    ],
+    leads: ['/proxima-centauri', '/sirius', '/betelgeuse', '/polaris', '/orion-nebula', '/pleiades', '/nebulae', '/star-clusters', '/neutron-stars', '/black-holes', '/white-dwarfs', '/exoplanets'],
+    sources: [
+      ['NASA: Stars', 'https://science.nasa.gov/universe/stars/'],
+      ['ESA: Gaia mission', 'https://www.cosmos.esa.int/web/gaia'],
+      ['SIMBAD astronomical database', 'https://simbad.cds.unistra.fr/'],
+      ['Mamajek: properties of main-sequence stars', 'https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt'],
+    ],
+    en: {
+      title: 'Stars', kind: 'Balls of gas that make their own light',
+      summary: 'A star is a ball of hot gas held together by its own gravity and lit by nuclear fusion in its core. One number decides almost everything about it, from its colour to how it dies: the mass it is born with.',
+      sections: [
+        { title: 'A balance that lasts', body: ['Gravity pulls a star inwards, and the pressure of the hot gas pushes back. If the core makes too little heat the star shrinks, which heats it up; too much and it swells, which cools it. That is why a star can shine steadily for millions or billions of years.'] },
+        { title: 'Colour is temperature', body: ['Cool stars glow red, at about 3,000 K. The Sun, at 5,772 K, is white, and looks yellow only through our air. The hottest stars, above 10,000 K, are blue-white. Astronomers sort them from hot to cool with the letters O, B, A, F, G, K and M.'] },
+        { title: 'Heavy stars live fast', body: ['A star ten times as heavy as the Sun has ten times the fuel but burns it thousands of times faster. It is gone after some 20 to 30 million years. A red dwarf can last for trillions of years, far longer than the universe has existed, so none has ever died of old age.'] },
+        { title: 'How they end', body: ['Stars up to about eight Suns swell into red giants, lose their outer layers and leave a white dwarf. Heavier ones build up an iron core that collapses. Most of those explode as supernovae and leave a neutron star or a black hole, and scatter the elements that planets and people are made of.'] },
+      ],
+      maths: [
+        'Light output: L = 4πR²σT⁴. Twice the temperature gives sixteen times the light from the same area.',
+        'The experiment above uses textbook rules: L grows as M⁴ near the Sun’s mass (M³·⁵ for heavier stars), R as M⁰·⁸ or M⁰·⁵⁷, and lifetime as 10 billion years × M ÷ L. They are good to a factor of two or three. Real stars also depend on their chemistry, their spin and their companions.',
+        'The limits of 8 and 20 Suns are rounded. Where exactly neutron stars give way to black holes is not settled, and doesn’t depend on mass alone.',
+      ],
+      measured: ['Distances to nearly two billion stars, by the Gaia spacecraft.', 'Temperature and chemistry, from the pattern of colours in starlight.', 'Mass, from pairs of stars that orbit each other.'],
+      inferred: ['What happens inside, and how long each stage lasts, from models checked against whole star clusters of the same age.'],
+      open: ['What the very first stars were like. None has been seen for certain.', 'Which heavy stars collapse into a black hole without exploding.'],
+    },
+    ar: {
+      title: 'النجوم', kind: 'كرات من الغاز تصنع ضوءها بنفسها',
+      summary: 'النجم كرة من الغاز الحار تمسكها جاذبيتها ويضيئها اندماج نووي في لبّها. ورقم واحد يحدد كل شيء تقريبًا فيها، من لونها إلى طريقة موتها: الكتلة التي تولد بها.',
+      sections: [
+        { title: 'توازن يدوم', body: ['تشد الجاذبية النجم إلى الداخل، ويدفعه ضغط الغاز الحار إلى الخارج. إذا قلّت حرارة اللب انكمش النجم فسخن، وإذا زادت تمدد فبرد. ولهذا يستطيع النجم أن يضيء بثبات ملايين السنين أو ملياراتها.'] },
+        { title: 'اللون هو الحرارة', body: ['تتوهج النجوم الباردة بالأحمر عند نحو 3,000 كلفن. أما الشمس، عند 5,772 كلفن، فبيضاء ولا تبدو صفراء إلا من خلال هوائنا. وأشد النجوم حرارة، فوق 10,000 كلفن، بيضاء مائلة إلى الزرقة. ويرتبها الفلكيون من الأحر إلى الأبرد بالأحرف O وB وA وF وG وK وM.'] },
+        { title: 'النجوم الثقيلة تعيش بسرعة', body: ['نجم أثقل من الشمس بعشر مرات لديه عشرة أضعاف الوقود، لكنه يحرقه أسرع بآلاف المرات، فينتهي بعد نحو 20 إلى 30 مليون سنة. أما القزم الأحمر فقد يدوم تريليونات السنين، أطول بكثير من عمر الكون، ولذلك لم يمت أي منها بالشيخوخة بعد.'] },
+        { title: 'كيف تنتهي؟', body: ['النجوم التي تصل كتلتها إلى نحو ثماني شموس تنتفخ إلى عمالقة حمراء ثم تفقد طبقاتها الخارجية وتترك قزمًا أبيض. والأثقل منها تبني لبًّا من الحديد ثم ينهار. وينفجر معظمها مستعرًا أعظم يترك نجمًا نيوترونيًا أو ثقبًا أسود، وينثر العناصر التي صُنعت منها الكواكب والبشر.'] },
+      ],
+      maths: [
+        'القدرة الضوئية: L = 4πR²σT⁴. ضعف الحرارة يعطي ستة عشر ضعفًا من الضوء من المساحة نفسها.',
+        'تستخدم التجربة أعلاه قواعد الكتب الدراسية: تزداد L مع M⁴ قرب كتلة الشمس (وM³·⁵ للأثقل)، وR مع M⁰·⁸ أو M⁰·⁵⁷، والعمر يساوي 10 مليارات سنة × M ÷ L. وهي صحيحة في حدود ضعفين أو ثلاثة. وتعتمد النجوم الحقيقية أيضًا على تركيبها ودورانها ورفاقها.',
+        'الحدان 8 و20 شمسًا مقرّبان. أما أين تنتهي النجوم النيوترونية وتبدأ الثقوب السوداء بالضبط فلم يُحسم، ولا يعتمد على الكتلة وحدها.',
+      ],
+      measured: ['المسافات إلى نحو ملياري نجم، بمركبة غايا.', 'الحرارة والتركيب الكيميائي، من نمط الألوان في ضوء النجوم.', 'الكتلة، من أزواج النجوم التي يدور بعضها حول بعض.'],
+      inferred: ['ما يحدث في الداخل ومدة كل مرحلة، من نماذج تُقارن بعناقيد كاملة من النجوم المتساوية في العمر.'],
+      open: ['كيف كانت النجوم الأولى؟ لم يُرَ أي منها على وجه اليقين.', 'أي النجوم الثقيلة ينهار إلى ثقب أسود دون انفجار؟'],
+    },
+  },
+  {
+    slug: 'neutron-stars', group: 'stars', lab: 'squeeze', checked: CHECKED,
+    facts: [
+      fact('Width', 'العرض', 'about 24 km', 'نحو 24 كم', 'measured by the NICER telescope; 22 to 28 km is possible', 'قاسه تلسكوب نايسر، والمدى الممكن 22 إلى 28 كم'),
+      fact('Typical mass', 'الكتلة المعتادة', '1.4 Suns', '1.4 شمس'),
+      fact('Heaviest well measured', 'أثقل ما قيس بدقة', '2.08 ± 0.07 Suns', '2.08 ± 0.07 شمس', 'PSR J0740+6620', 'PSR J0740+6620'),
+      fact('Fastest spin', 'أسرع دوران', '716 turns a second', '716 دورة في الثانية', 'PSR J1748−2446ad', 'PSR J1748−2446ad'),
+      fact('A teaspoon would weigh', 'وزن ملعقة صغيرة منه', 'billions of tonnes', 'مليارات الأطنان', 'at Earth’s gravity', 'بجاذبية الأرض'),
+      fact('Found', 'الاكتشاف', '1967', '1967', 'as a pulsar, by Jocelyn Bell Burnell', 'على هيئة نجم نابض، على يد جوسلين بيل بيرنل'),
+    ],
+    leads: ['/pulsars', '/supernovae', '/black-holes', '/gravitational-waves', '/stars'],
+    sources: [
+      ['NASA: Neutron stars and pulsars', 'https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html'],
+      ['NASA: NICER', 'https://science.nasa.gov/mission/nicer/'],
+      ['Fonseca et al. 2021: mass of PSR J0740+6620', 'https://doi.org/10.3847/2041-8213/ac03b8'],
+      ['Hessels et al. 2006: a pulsar spinning at 716 Hz', 'https://doi.org/10.1126/science.1123430'],
+      ['Abbott et al. 2017: two neutron stars merging', 'https://doi.org/10.1103/PhysRevLett.119.161101'],
+    ],
+    en: {
+      title: 'Neutron stars', kind: 'The crushed cores of exploded stars',
+      summary: 'A neutron star packs more mass than the Sun into a ball the width of a city. It is what remains when the core of a heavy star collapses, and nothing denser is known apart from black holes.',
+      sections: [
+        { title: 'How a star gets that small', body: ['When a heavy star’s iron core can no longer hold itself up, it falls in on itself in less than a second. Electrons are pressed into protons and make neutrons. At about 12 km in radius the neutrons push back, the collapse stops, and the rest of the star is blown away in a supernova.'] },
+        { title: 'Spin and magnetism', body: ['A skater who pulls in their arms spins faster. A star that shrinks from the width of a planet to the width of a city does the same, and can end up turning many times a second. Its magnetic field is squeezed too, and becomes billions of times stronger than a fridge magnet, or far more in the kind called magnetars.'] },
+        { title: 'Pulsars', body: ['Many neutron stars send out beams of radio waves. If a beam sweeps across Earth we see a regular pulse. The best of them keep time almost as well as atomic clocks, and astronomers use them to look for gravitational waves.'] },
+        { title: 'When two collide', body: ['On 17 August 2017, gravitational waves and then light arrived from two neutron stars merging about 130 million light-years away. The glow showed that such collisions make heavy elements, gold among them.'] },
+      ],
+      maths: [
+        'The experiment above squeezes one Sun’s mass. Surface gravity is GM ÷ R², escape speed √(2GM ÷ R), and the length of a turn shrinks with R² because angular momentum is kept.',
+        'These are Newton’s formulas. For a real neutron star Einstein’s corrections matter: gravity at the surface is about a quarter stronger than shown.',
+        'A real core loses most of its mass and spin on the way, and only the core, not the whole star, takes part in the collapse.',
+      ],
+      measured: ['Mass, from pulsars in pairs, to better than 1% for some.', 'Spin, to more than ten decimal places.', 'Radius, from X-ray hot spots turning in and out of view.'],
+      inferred: ['Density, from mass and radius.', 'That they form in supernovae: we find them inside the remains, as in the Crab Nebula.'],
+      open: ['What the matter in the centre is. It may still be neutrons, or may break down into quarks.', 'How heavy one can be before it becomes a black hole: somewhere above two Suns.'],
+    },
+    ar: {
+      title: 'النجوم النيوترونية', kind: 'أنوية مسحوقة لنجوم انفجرت',
+      summary: 'يجمع النجم النيوتروني كتلة أكبر من كتلة الشمس في كرة بعرض مدينة. إنه ما يبقى حين ينهار لب نجم ثقيل، ولا نعرف ما هو أكثف منه إلا الثقوب السوداء.',
+      sections: [
+        { title: 'كيف يصغر نجم إلى هذا الحد؟', body: ['حين لا يعود لب الحديد في نجم ثقيل قادرًا على حمل نفسه، ينهار على ذاته في أقل من ثانية. وتُضغط الإلكترونات داخل البروتونات فتتكون النيوترونات. وعند نصف قطر يقارب 12 كم تقاوم النيوترونات فيتوقف الانهيار، ويتطاير باقي النجم في انفجار مستعر أعظم.'] },
+        { title: 'الدوران والمغناطيسية', body: ['المتزلج الذي يضم ذراعيه يدور أسرع. وكذلك نجم ينكمش من عرض كوكب إلى عرض مدينة، فقد يدور مرات كثيرة في الثانية. وينضغط مجاله المغناطيسي أيضًا فيصبح أقوى من مغناطيس الثلاجة بمليارات المرات، وأكثر من ذلك بكثير في النوع المسمى «النجوم المغناطيسية».'] },
+        { title: 'النجوم النابضة', body: ['ترسل نجوم نيوترونية كثيرة حزمًا من موجات الراديو. وإذا مرت حزمة على الأرض رأينا نبضة منتظمة. وأفضلها يضبط الوقت بدقة تقارب الساعات الذرية، ويستخدمها الفلكيون للبحث عن موجات الجاذبية.'] },
+        { title: 'حين يتصادم اثنان', body: ['في 17 أغسطس 2017 وصلت موجات جاذبية ثم ضوء من اندماج نجمين نيوترونيين على بعد نحو 130 مليون سنة ضوئية. وأظهر التوهج أن مثل هذه التصادمات يصنع العناصر الثقيلة، ومنها الذهب.'] },
+      ],
+      maths: [
+        'تضغط التجربة أعلاه كتلة شمس واحدة. جاذبية السطح هي GM ÷ R²، وسرعة الإفلات √(2GM ÷ R)، ومدة الدورة تتناقص مع R² لأن الزخم الزاوي محفوظ.',
+        'هذه معادلات نيوتن. أما في نجم نيوتروني حقيقي فتصحيحات أينشتاين مهمة: جاذبية السطح أقوى بنحو الربع مما هو معروض.',
+        'يفقد اللب الحقيقي معظم كتلته ودورانه في الطريق، ولا يشارك في الانهيار إلا اللب، لا النجم كله.',
+      ],
+      measured: ['الكتلة، من النجوم النابضة في أزواج، وبدقة أفضل من 1٪ لبعضها.', 'الدوران، إلى أكثر من عشرة أرقام عشرية.', 'نصف القطر، من بقع حارة تشع بالأشعة السينية وتظهر وتختفي مع الدوران.'],
+      inferred: ['الكثافة، من الكتلة ونصف القطر.', 'أنها تتكون في المستعرات العظمى: إذ نجدها داخل البقايا كما في سديم السرطان.'],
+      open: ['ما المادة الموجودة في المركز؟ قد تبقى نيوترونات وقد تتفكك إلى كواركات.', 'كم يمكن أن تبلغ كتلته قبل أن يصبح ثقبًا أسود؟ في مكان ما فوق شمسين.'],
+    },
+  },
+  {
+    slug: 'black-holes', group: 'stars', lab: 'horizon', checked: CHECKED,
+    facts: [
+      fact('Horizon radius', 'نصف قطر الأفق', '2.95 km for each Sun of mass', '2.95 كم لكل كتلة شمس', 'if it doesn’t spin', 'إذا لم يكن يدور'),
+      fact('Our galaxy’s centre', 'مركز مجرتنا', '4.3 million Suns', '4.3 مليون شمس', 'Sagittarius A*', 'القوس A*'),
+      fact('First one pictured', 'أول ثقب صُوّر', '6.5 ± 0.7 billion Suns', '6.5 ± 0.7 مليار شمس', 'M87*, shown in 2019', 'M87*، نُشرت صورته عام 2019'),
+      fact('Nearest known', 'أقرب ثقب معروف', 'about 1,560 light-years', 'نحو 1,560 سنة ضوئية', 'Gaia BH1, 9.6 Suns', 'Gaia BH1، وكتلته 9.6 شمس'),
+      fact('First merger detected', 'أول اندماج رُصد', '14 September 2015', '14 سبتمبر 2015', 'by LIGO, as gravitational waves', 'رصده ليغو على هيئة موجات جاذبية'),
+    ],
+    leads: ['/questions/what-happens-if-you-fall-into-a-black-hole', '/neutron-stars', '/quasars', '/gravitational-waves', '/relativity', '/library/black-holes-deep'],
+    sources: [
+      ['NASA: Black holes', 'https://science.nasa.gov/universe/black-holes/'],
+      ['Event Horizon Telescope 2019: M87*', 'https://doi.org/10.3847/2041-8213/ab0ec7'],
+      ['GRAVITY Collaboration 2022: mass of Sagittarius A*', 'https://doi.org/10.1051/0004-6361/202142465'],
+      ['El-Badry et al. 2023: Gaia BH1', 'https://doi.org/10.1093/mnras/stac3140'],
+      ['Abbott et al. 2016: first gravitational waves', 'https://doi.org/10.1103/PhysRevLett.116.061102'],
+    ],
+    en: {
+      title: 'Black holes', kind: 'Places that light can’t leave',
+      summary: 'A black hole is a region where gravity is so strong that nothing that enters can come out, not even light. It has no surface: its edge, the event horizon, is simply the point of no return.',
+      sections: [
+        { title: 'They don’t suck things in', body: ['From a distance, a black hole pulls just as hard as anything else of the same mass. If the Sun were swapped for a black hole of equal mass, Earth would keep circling exactly as it does now, in the dark. Only close to the horizon does anything unusual happen.'] },
+        { title: 'Small ones and giants', body: ['Some form when heavy stars collapse, with masses from a few Suns to a hundred or so. Others, with millions or billions of Suns, sit in the centres of most large galaxies. How the giants grew so big so early is one of astronomy’s open questions.'] },
+        { title: 'How we see something black', body: ['Gas falling in forms a disc, heats to millions of degrees and shines. Stars circle an invisible mass, as they do at the centre of our galaxy. Merging pairs shake space itself, and detectors on Earth feel it. And in 2019 the Event Horizon Telescope showed the shadow of one against the glowing gas around it.'] },
+        { title: 'Falling in', body: ['Close to a small black hole, gravity pulls so much harder on your feet than on your head that it would tear you apart well before the horizon. At a giant one the difference is gentle, and you would cross the edge without noticing. Either way, there is no way back.'] },
+      ],
+      maths: [
+        'Horizon radius: r = 2GM ÷ c². It grows in step with mass, so the average density inside falls: for a billion Suns it is less than that of water.',
+        'The stretch between head and feet is 2GMh ÷ r³. At the horizon it is proportional to 1 ÷ M², which is why giants are gentler.',
+        'A clock held still at distance r runs slow by √(1 − r_horizon ÷ r). All the numbers above are for a black hole that doesn’t spin. Real ones do, which makes the horizon smaller.',
+      ],
+      measured: ['The orbits of stars around the centre of the Milky Way, followed for over 30 years.', 'Gravitational waves from hundreds of mergers.', 'The ring of light around M87* and Sagittarius A*.'],
+      inferred: ['The horizon itself. Everything seen so far agrees with Einstein’s theory, but by its nature the inside can’t be observed.'],
+      open: ['What happens at the centre, where the theory stops working.', 'Whether black holes slowly evaporate, as Stephen Hawking predicted in 1974. For known ones the effect is far too weak to measure.'],
+    },
+    ar: {
+      title: 'الثقوب السوداء', kind: 'أماكن لا يستطيع الضوء مغادرتها',
+      summary: 'الثقب الأسود منطقة تبلغ فيها الجاذبية من القوة ما يمنع أي شيء يدخلها من الخروج، حتى الضوء. ليس له سطح: فحافته، أفق الحدث، هي ببساطة نقطة اللاعودة.',
+      sections: [
+        { title: 'إنها لا تشفط الأشياء', body: ['من بعيد يجذب الثقب الأسود تمامًا كما يجذب أي جسم آخر له الكتلة نفسها. ولو استُبدل بالشمس ثقب أسود بكتلتها لظلت الأرض تدور كما تدور الآن تمامًا، ولكن في الظلام. ولا يحدث شيء غير مألوف إلا قرب الأفق.'] },
+        { title: 'صغيرة وعملاقة', body: ['يتكون بعضها حين تنهار نجوم ثقيلة، وكتلته من بضع شموس إلى نحو مئة. وأخرى كتلتها ملايين الشموس أو ملياراتها تقع في مراكز معظم المجرات الكبيرة. وكيف كبرت العملاقة بهذه السرعة في وقت مبكر سؤال مفتوح في علم الفلك.'] },
+        { title: 'كيف نرى شيئًا أسود؟', body: ['يكوّن الغاز الساقط قرصًا ترتفع حرارته إلى ملايين الدرجات فيضيء. وتدور نجوم حول كتلة غير مرئية كما في مركز مجرتنا. ويهز اندماج الأزواج الفضاء نفسه فتشعر به أجهزة على الأرض. وفي عام 2019 أظهر تلسكوب أفق الحدث ظل أحدها أمام الغاز المتوهج من حوله.'] },
+        { title: 'السقوط فيه', body: ['قرب ثقب أسود صغير تشد الجاذبية قدميك أقوى بكثير مما تشد رأسك، فتمزقك قبل الأفق بمسافة. أما عند العملاق فالفرق لطيف، وقد تعبر الحافة دون أن تلاحظ. وفي الحالتين لا طريق للعودة.'] },
+      ],
+      maths: [
+        'نصف قطر الأفق: r = 2GM ÷ c². وهو يكبر بنسبة الكتلة نفسها، فتقل الكثافة المتوسطة في الداخل: عند مليار شمس تصبح أقل من كثافة الماء.',
+        'فرق الشد بين الرأس والقدمين هو 2GMh ÷ r³. وعند الأفق يتناسب مع 1 ÷ M²، ولهذا تكون العملاقة ألطف.',
+        'الساعة الثابتة على بعد r تتباطأ بمقدار √(1 − r الأفق ÷ r). وكل الأرقام أعلاه لثقب لا يدور. أما الحقيقية فتدور، وهذا يجعل الأفق أصغر.',
+      ],
+      measured: ['مدارات النجوم حول مركز درب التبانة، وقد تُتبّعت أكثر من 30 عامًا.', 'موجات الجاذبية من مئات الاندماجات.', 'حلقة الضوء حول M87* والقوس A*.'],
+      inferred: ['الأفق نفسه. كل ما رُصد حتى الآن يوافق نظرية أينشتاين، لكن ما بداخله لا يمكن رصده بطبيعته.'],
+      open: ['ماذا يحدث في المركز حيث تتوقف النظرية عن العمل؟', 'هل تتبخر الثقوب السوداء ببطء كما توقع ستيفن هوكينغ عام 1974؟ الأثر في المعروفة منها أضعف بكثير من أن يُقاس.'],
+    },
+  },
+  {
+    slug: 'galaxies', group: 'galaxies', explore: 'milky-way', lab: 'lookback', checked: CHECKED,
+    facts: [
+      fact('Width of the Milky Way', 'عرض درب التبانة', 'about 100,000 light-years', 'نحو 100,000 سنة ضوئية', 'the bright disc; it has no sharp edge', 'القرص اللامع، وليس له حد واضح'),
+      fact('The Sun’s place in it', 'موقع الشمس فيها', '26,700 light-years from the centre', 'على بعد 26,700 سنة ضوئية من المركز'),
+      fact('One trip around', 'دورة كاملة', 'about 230 million years', 'نحو 230 مليون سنة', 'for the Sun', 'للشمس'),
+      fact('Nearest large galaxy', 'أقرب مجرة كبيرة', 'Andromeda, 2.5 million light-years', 'أندروميدا، 2.5 مليون سنة ضوئية'),
+      fact('How many there are', 'كم عددها؟', 'hundreds of billions or more', 'مئات المليارات أو أكثر', 'in the part of the universe we can see; estimates differ widely', 'في الجزء المرئي من الكون، والتقديرات متباعدة'),
+    ],
+    leads: ['/andromeda', '/nebulae', '/star-clusters', '/universe-structure', '/dark-matter', '/black-holes', '/quasars', '/stars', '/questions/how-big-is-the-universe'],
+    sources: [
+      ['NASA: Galaxies', 'https://science.nasa.gov/universe/galaxies/'],
+      ['GRAVITY Collaboration 2019: distance to the galactic centre', 'https://doi.org/10.1051/0004-6361/201935656'],
+      ['Sawala et al. 2025: will the Milky Way and Andromeda merge?', 'https://doi.org/10.1038/s41550-025-02563-1'],
+      ['ESA: Gaia mission', 'https://www.cosmos.esa.int/web/gaia'],
+    ],
+    en: {
+      title: 'Galaxies', kind: 'Cities of stars',
+      summary: 'A galaxy is a great collection of stars, gas and dust held together by gravity, with far more mass that we can’t see. Ours, the Milky Way, is one of hundreds of billions.',
+      sections: [
+        { title: 'Three main shapes', body: ['Spirals, like ours, are flat discs where new stars form along the arms. Ellipticals are rounded swarms of mostly old stars with little gas left. Irregular galaxies have no tidy shape, and are often small or disturbed by a neighbour.'] },
+        { title: 'The Milky Way from inside', body: ['We live in the disc, about halfway out from the centre, and see it edge-on as a pale band across a dark sky. Its spiral arms were mapped by measuring distances to young stars and gas clouds, because nobody can step outside to look.'] },
+        { title: 'More than meets the eye', body: ['Stars far from the centre of a galaxy move so fast that the visible matter couldn’t hold them. Something unseen adds most of the gravity. We call it dark matter, and we don’t know what it is.'] },
+        { title: 'Collisions', body: ['Galaxies grow by merging. The stars are so far apart that they almost never hit each other, but the gas does collide, and new stars flare up. Andromeda is coming towards us, yet a study in 2025 found only about an even chance that it merges with the Milky Way in the next ten billion years.'] },
+      ],
+      maths: [
+        'Mass from motion: M = v²r ÷ G. For the Sun’s path, with v = 230 km/s and r = 26,700 light-years, the mass inside it is about 100 billion Suns.',
+        'Far from the visible matter, v should fall as 1 ÷ √r. In real galaxies it stays almost level, which is the main clue to dark matter.',
+      ],
+      measured: ['Distances to near galaxies, from stars whose true brightness is known.', 'How fast they turn and move, from shifts in their light.'],
+      inferred: ['Dark matter, from that motion and from the way galaxies bend light.', 'Our galaxy’s spiral shape, from distances inside it.'],
+      open: ['What dark matter is.', 'How the first galaxies formed as quickly as the James Webb telescope suggests.'],
+    },
+    ar: {
+      title: 'المجرات', kind: 'مدن من النجوم',
+      summary: 'المجرة تجمع هائل من النجوم والغاز والغبار تمسكه الجاذبية، ومعه كتلة أكبر بكثير لا نراها. ومجرتنا، درب التبانة، واحدة من مئات المليارات.',
+      sections: [
+        { title: 'ثلاثة أشكال رئيسية', body: ['الحلزونية مثل مجرتنا أقراص مسطحة تولد النجوم على امتداد أذرعها. والإهليلجية أسراب مستديرة معظم نجومها قديم ولم يبق فيها إلا القليل من الغاز. أما غير المنتظمة فلا شكل مرتبًا لها، وكثير منها صغير أو شوّهته جارة قريبة.'] },
+        { title: 'درب التبانة من الداخل', body: ['نعيش في القرص في منتصف المسافة تقريبًا بين المركز والحافة، ونراه من جانبه شريطًا باهتًا في السماء المظلمة. ورُسمت أذرعه بقياس المسافات إلى نجوم فتية وسحب غاز، إذ لا يستطيع أحد أن يخرج منه لينظر.'] },
+        { title: 'أكثر مما تراه العين', body: ['تتحرك النجوم البعيدة عن مركز المجرة بسرعة لا تكفي المادة المرئية للإمساك بها. وهناك شيء غير مرئي يضيف معظم الجاذبية. نسميه المادة المظلمة ولا نعرف ما هو.'] },
+        { title: 'التصادمات', body: ['تكبر المجرات بالاندماج. والنجوم متباعدة إلى حد أنها لا تتصادم تقريبًا، لكن الغاز يتصادم فتتوهج نجوم جديدة. وأندروميدا تقترب منا، إلا أن دراسة عام 2025 وجدت أن احتمال اندماجها مع درب التبانة خلال عشرة مليارات سنة لا يتجاوز النصف تقريبًا.'] },
+      ],
+      maths: [
+        'الكتلة من الحركة: M = v²r ÷ G. ولمسار الشمس، حيث v = 230 كم/ث وr = 26,700 سنة ضوئية، تبلغ الكتلة داخله نحو 100 مليار شمس.',
+        'بعيدًا عن المادة المرئية ينبغي أن تقل v مع 1 ÷ √r. لكنها في المجرات الحقيقية تبقى شبه ثابتة، وهذا أهم دليل على المادة المظلمة.',
+      ],
+      measured: ['المسافات إلى المجرات القريبة، من نجوم نعرف سطوعها الحقيقي.', 'سرعة دورانها وحركتها، من انزياح ضوئها.'],
+      inferred: ['المادة المظلمة، من تلك الحركة ومن الطريقة التي تحني بها المجرات الضوء.', 'شكل مجرتنا الحلزوني، من المسافات داخلها.'],
+      open: ['ما هي المادة المظلمة؟', 'كيف تكونت المجرات الأولى بالسرعة التي يشير إليها تلسكوب جيمس ويب؟'],
+    },
+  },
+  {
+    slug: 'exoplanets', group: 'stars', explore: 'stars', lab: 'zone', checked: CHECKED,
+    facts: [
+      fact('Confirmed', 'المؤكدة', 'more than 6,000', 'أكثر من 6,000', 'passed in September 2025, and rising', 'تجاوزت هذا العدد في سبتمبر 2025 وما زالت تزداد'),
+      fact('First around a star like the Sun', 'أول كوكب حول نجم كالشمس', '51 Pegasi b, 1995', '51 Pegasi b، عام 1995'),
+      fact('Nearest', 'الأقرب', 'Proxima Centauri b', 'بروكسيما سنتوري b', '4.25 light-years; at least 1.06 Earth masses', 'على بعد 4.25 سنة ضوئية، وكتلته 1.06 أرض على الأقل'),
+      fact('Most in Earth’s size range at one star', 'أكبر عدد بحجم الأرض حول نجم واحد', '7, at TRAPPIST-1', '7 حول ترابيست-1', '40.7 light-years away', 'على بعد 40.7 سنة ضوئية'),
+    ],
+    leads: ['/proxima-centauri', '/habitable-zone', '/questions/is-there-life-on-other-planets', '/stars', '/rogue-planets', '/exomoons', '/earth'],
+    sources: [
+      ['NASA Exoplanet Archive', 'https://exoplanetarchive.ipac.caltech.edu/'],
+      ['NASA: 6,000 planets outside our Solar System', 'https://www.nasa.gov/universe/exoplanets/nasas-tally-of-planets-outside-our-solar-system-reaches-6000/'],
+      ['Mayor & Queloz 1995: 51 Pegasi b', 'https://doi.org/10.1038/378355a0'],
+      ['Agol et al. 2021: the TRAPPIST-1 planets', 'https://doi.org/10.3847/PSJ/abd022'],
+      ['Kopparapu et al. 2013: habitable zones', 'https://doi.org/10.1088/0004-637X/765/2/131'],
+    ],
+    en: {
+      title: 'Exoplanets', kind: 'Planets around other stars',
+      summary: 'An exoplanet is a planet that circles a star other than the Sun. More than 6,000 are known, and they show that planets are normal: there are probably more of them in our galaxy than stars.',
+      sections: [
+        { title: 'Finding what you can’t see', body: ['About three quarters were found by transits: the star dims slightly each time the planet passes in front. Others give themselves away by making their star wobble. Only a few dozen have been photographed, because a planet is lost in its star’s glare.'] },
+        { title: 'Worlds we didn’t expect', body: ['The first finds were “hot Jupiters”, giants that circle their star in days. The most common size found so far, between Earth and Neptune, doesn’t exist in our Solar System at all.'] },
+        { title: 'Could any have life?', body: ['The habitable zone is where a planet with the right air could keep liquid water. Being in it proves nothing: Venus and Mars are near the edges of ours. We know the size or the mass of most planets, and the air of only a few, mainly large ones.'] },
+        { title: 'Looking at the air', body: ['When starlight shines through a planet’s atmosphere, gases leave their mark in it. The James Webb telescope has found carbon dioxide, water and methane on large planets. At TRAPPIST-1, the two innermost rocky planets seem to have little air or none.'] },
+      ],
+      maths: [
+        'A transit dims the star by (R_planet ÷ R_star)². Earth crossing the Sun would dim it by 0.008%, Jupiter by about 1%.',
+        'The experiment above finds the year from Kepler’s third law and the temperature from T = 278.6 K × (1 − A)^¼ × L^¼ ÷ √d, with 30% of the light reflected (A = 0.3) and no greenhouse effect. Earth comes out at −18 °C; its real average is +15 °C because of its air.',
+        'The zone’s edges, 0.99 and 1.70 AU for the Sun, are scaled by the star’s light. A fuller model also takes the star’s colour into account.',
+      ],
+      measured: ['The length of the year, very exactly.', 'Size from transits and mass from the wobble, compared with the star’s own.'],
+      inferred: ['What they are made of, from density. Several mixtures often fit.', 'That planets outnumber stars, after correcting for those we couldn’t have seen.'],
+      open: ['Whether any of them has life.', 'What the planets between Earth and Neptune are made of.', 'Whether rocky planets around red dwarfs can keep their air.'],
+    },
+    ar: {
+      title: 'الكواكب الخارجية', kind: 'كواكب حول نجوم أخرى',
+      summary: 'الكوكب الخارجي كوكب يدور حول نجم غير الشمس. نعرف منها أكثر من 6,000، وهي تدل على أن وجود الكواكب أمر عادي: فربما كان عددها في مجرتنا أكبر من عدد النجوم.',
+      sections: [
+        { title: 'العثور على ما لا يُرى', body: ['عُثر على نحو ثلاثة أرباعها بطريقة العبور: إذ يخفت النجم قليلًا كلما مر الكوكب أمامه. وتكشف أخرى عن نفسها بجعل نجمها يتأرجح. ولم يُصوَّر منها إلا بضع عشرات، لأن الكوكب يضيع في وهج نجمه.'] },
+        { title: 'عوالم لم نتوقعها', body: ['كانت أولى الاكتشافات «مشتريات حارة»، وهي كواكب عملاقة تدور حول نجومها في أيام. أما الحجم الأكثر شيوعًا حتى الآن، بين الأرض ونبتون، فلا وجود له في نظامنا الشمسي.'] },
+        { title: 'هل يمكن أن تكون فيها حياة؟', body: ['النطاق الصالح للسكن هو حيث يستطيع كوكب له هواء مناسب أن يحتفظ بماء سائل. ووجود الكوكب فيه لا يثبت شيئًا: فالزهرة والمريخ قرب حافتي نطاقنا. ونحن نعرف حجم معظم الكواكب أو كتلتها، لكننا لا نعرف هواء إلا القليل منها ومعظمها كبير.'] },
+        { title: 'النظر إلى الهواء', body: ['حين يمر ضوء النجم عبر غلاف الكوكب الجوي تترك الغازات أثرها فيه. وقد وجد تلسكوب جيمس ويب ثاني أكسيد الكربون والماء والميثان على كواكب كبيرة. أما في ترابيست-1 فيبدو أن الكوكبين الصخريين الأقرب إلى النجم هواؤهما قليل أو معدوم.'] },
+      ],
+      maths: [
+        'يخفت النجم أثناء العبور بمقدار مربع نسبة نصف قطر الكوكب إلى نصف قطر النجم. فعبور الأرض أمام الشمس يخفتها 0.008٪، والمشتري نحو 1٪.',
+        'تحسب التجربة أعلاه السنة من قانون كبلر الثالث، والحرارة من T = 278.6 كلفن × (1 − A)^¼ × L^¼ ÷ √d، بانعكاس 30٪ من الضوء (A = 0.3) ودون احتباس حراري. فتخرج الأرض عند −18 °م، ومتوسطها الحقيقي +15 °م بفضل هوائها.',
+        'حدا النطاق، 0.99 و1.70 وحدة فلكية للشمس، معدّلان بحسب ضوء النجم. والنموذج الأكمل يأخذ لون النجم في الحسبان أيضًا.',
+      ],
+      measured: ['طول السنة، بدقة كبيرة.', 'الحجم من العبور والكتلة من التأرجح، مقارنة بالنجم نفسه.'],
+      inferred: ['مما تتكون، من الكثافة. وكثيرًا ما يوافقها أكثر من خليط.', 'أن الكواكب أكثر من النجوم، بعد حساب ما لم يكن بإمكاننا رؤيته.'],
+      open: ['هل في أي منها حياة؟', 'مم تتكون الكواكب التي حجمها بين الأرض ونبتون؟', 'هل تستطيع الكواكب الصخرية حول الأقزام الحمراء أن تحتفظ بهوائها؟'],
+    },
+  },
+]

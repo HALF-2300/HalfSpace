@@ -12,7 +12,7 @@ interface Stop {
   body: string
 }
 
-const STOPS: Record<'en' | 'ar', Stop[]> = {
+const STOPS: Record<'en' | 'ar' | 'es' | 'zh', Stop[]> = {
   en: [
     { id: 'earth', scale: '12,756 km across', title: 'Earth', body: 'Lit for this moment, with city lights on the night side. Dive to the surface in HalfMap.' },
     { id: 'saturn', scale: '10 worlds', title: 'The planets', body: 'Every planet where it is today, from JPL orbital elements, with NASA imagery and fact sheets.' },
@@ -33,15 +33,37 @@ const STOPS: Record<'en' | 'ar', Stop[]> = {
     { id: 'cosmic-web', scale: '2 مليار سنة ضوئية', title: 'الشبكة الكونية', body: '43,000 مجرة من مسح 2MASS للانزياح الأحمر: عناقيد وخيوط وفراغات.' },
     { id: 'observable-universe', scale: '93 مليار سنة ضوئية', title: 'الكون المرئي', body: 'حافة ما يمكن رؤيته، مرسومة بخريطة WMAP من ناسا لأقدم ضوء.' },
   ],
+  es: [
+    { id: 'earth', scale: '12,756 km de ancho', title: 'La Tierra', body: 'Iluminada para este momento, con luces de ciudad en el lado nocturno. Baja a la superficie en HalfMap.' },
+    { id: 'saturn', scale: '10 mundos', title: 'Los planetas', body: 'Cada planeta donde está hoy, a partir de elementos orbitales del JPL, con imágenes y fichas de la NASA.' },
+    { id: 'solar-system', scale: '9 mil millones de km', title: 'Sistema Solar', body: 'Las ocho órbitas a escala real, y una tabla en directo de distancias y tiempos de la luz.' },
+    { id: 'stars', scale: '200 años luz', title: 'Estrellas cercanas', body: '20,000 estrellas reales situadas por paralaje. Vuela a Próxima Centauri y mira sus planetas.' },
+    { id: 'milky-way', scale: '100,000 años luz', title: 'Vía Láctea', body: 'Brazos espirales trazados por 199 regiones de formación estelar medidas, con el modelo claramente marcado.' },
+    { id: 'local-group', scale: '10 millones de años luz', title: 'Grupo Local', body: 'Andrómeda, el Triángulo, las Nubes de Magallanes y docenas de galaxias enanas.' },
+    { id: 'cosmic-web', scale: '2 mil millones de años luz', title: 'Red cósmica', body: '43,000 galaxias del sondeo 2MASS: cúmulos, filamentos y vacíos.' },
+    { id: 'observable-universe', scale: '93 mil millones de años luz', title: 'Universo observable', body: 'El borde de lo que se puede ver, pintado con el mapa WMAP de la NASA de la luz más antigua.' },
+  ],
+  zh: [
+    { id: 'earth', scale: '宽 12,756 千米', title: '地球', body: '按此刻照亮，夜面有城市灯光。可在 HalfMap 中降到地表。' },
+    { id: 'saturn', scale: '10 个世界', title: '行星', body: '每颗行星今天所在的位置，来自 JPL 轨道根数，并配有 NASA 图像和资料。' },
+    { id: 'solar-system', scale: '90 亿千米', title: '太阳系', body: '八条轨道按真实比例，并有距离和光行时间的实时表格。' },
+    { id: 'stars', scale: '200 光年', title: '附近恒星', body: '20,000 颗按视差放置的真实恒星。飞到比邻星，看看它的行星。' },
+    { id: 'milky-way', scale: '100,000 光年', title: '银河系', body: '由 199 处测得的恒星形成区勾出的旋臂，模型部分有明确标注。' },
+    { id: 'local-group', scale: '1000 万光年', title: '本星系群', body: '仙女座、三角座、麦哲伦云和数十个矮星系。' },
+    { id: 'cosmic-web', scale: '20 亿光年', title: '宇宙网', body: '来自 2MASS 红移巡天的 43,000 座星系：星系团、纤维和空洞。' },
+    { id: 'observable-universe', scale: '930 亿光年', title: '可观测宇宙', body: '可见范围的边缘，用 NASA 的 WMAP 最古老光线图绘制。' },
+  ],
 }
 
 const HEAD = {
   en: { title: 'From your planet to the edge of what can be seen', sub: 'Each stop zooms out by thousands to millions of times. Start anywhere: the 3D view opens there.', cta: 'Open' },
   ar: { title: 'من كوكبك إلى حافة ما يمكن رؤيته', sub: 'كل محطة تبتعد آلاف إلى ملايين المرات. ابدأ من أي محطة: يُفتح العرض ثلاثي الأبعاد عندها.', cta: 'افتح' },
+  es: { title: 'De tu planeta al borde de lo que se puede ver', sub: 'Cada parada se aleja miles o millones de veces. Empieza donde quieras: la vista 3D se abre allí.', cta: 'Abrir' },
+  zh: { title: '从你的行星到可见范围的边缘', sub: '每一站都会缩小数千到数百万倍。从任何一站开始：三维视图会在那里打开。', cta: '打开' },
 }
 
 export default function JourneyPreview({ locale }: { locale: Locale }) {
-  const key = locale === 'ar' ? 'ar' : 'en'
+  const key = locale === 'ar' || locale === 'es' || locale === 'zh' ? locale : 'en'
   const stops = STOPS[key]
   const head = HEAD[key]
   return (

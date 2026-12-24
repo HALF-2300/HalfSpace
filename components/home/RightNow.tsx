@@ -31,6 +31,26 @@ const PHASES_AR: Record<string, string> = {
   'Waxing Gibbous': 'أحدب متزايد',
   'Waning Gibbous': 'أحدب متناقص',
 }
+const PHASES_ES: Record<string, string> = {
+  'New Moon': 'Luna nueva',
+  'Full Moon': 'Luna llena',
+  'First Quarter': 'Cuarto creciente',
+  'Last Quarter': 'Cuarto menguante',
+  'Waxing Crescent': 'Creciente',
+  'Waning Crescent': 'Menguante',
+  'Waxing Gibbous': 'Gibosa creciente',
+  'Waning Gibbous': 'Gibosa menguante',
+}
+const PHASES_ZH: Record<string, string> = {
+  'New Moon': '新月',
+  'Full Moon': '满月',
+  'First Quarter': '上弦月',
+  'Last Quarter': '下弦月',
+  'Waxing Crescent': '娥眉月',
+  'Waning Crescent': '残月',
+  'Waxing Gibbous': '盈凸月',
+  'Waning Gibbous': '亏凸月',
+}
 
 const COPY = {
   en: {
@@ -56,6 +76,30 @@ const COPY = {
     jupiter: 'من المشتري',
     neptune: 'من نبتون',
     open: 'شاهده بالأبعاد الثلاثية ←',
+  },
+  es: {
+    title: 'Ahora mismo',
+    note: 'Calculado en tu navegador para este momento a partir de elementos orbitales del JPL.',
+    moon: 'La Luna',
+    lit: 'iluminada',
+    moonDistance: 'La Luna desde la Tierra',
+    sun: 'La Tierra desde el Sol',
+    light: 'La luz de Marte tarda',
+    jupiter: 'desde Júpiter',
+    neptune: 'desde Neptuno',
+    open: 'Verlo en 3D →',
+  },
+  zh: {
+    title: '此刻',
+    note: '根据 JPL 轨道根数，在你的浏览器中为这一刻计算。',
+    moon: '月球',
+    lit: '被照亮',
+    moonDistance: '月球到地球',
+    sun: '地球到太阳',
+    light: '火星的光需要',
+    jupiter: '来自木星',
+    neptune: '来自海王星',
+    open: '在三维中查看 →',
   },
 }
 
@@ -90,7 +134,7 @@ function MoonGlyph({ illuminated, waxing }: { illuminated: number; waxing: boole
 }
 
 export default function RightNow({ locale }: { locale: Locale }) {
-  const t = locale === 'ar' ? COPY.ar : COPY.en
+  const t = COPY[locale] ?? COPY.en
   // Computed after mount, so the server and the browser never disagree about "now".
   const [sky, setSky] = useState<Sky | null>(null)
   useEffect(() => {
@@ -115,7 +159,7 @@ export default function RightNow({ locale }: { locale: Locale }) {
             <MoonGlyph illuminated={sky.illuminated} waxing={sky.waxing} />
             <div>
               <p className="text-sm text-gray-400">{t.moon}</p>
-              <p className="text-xl font-semibold text-white">{locale === 'ar' ? PHASES_AR[sky.phase] ?? sky.phase : sky.phase}</p>
+              <p className="text-xl font-semibold text-white">{locale === 'ar' ? PHASES_AR[sky.phase] ?? sky.phase : locale === 'es' ? PHASES_ES[sky.phase] ?? sky.phase : locale === 'zh' ? PHASES_ZH[sky.phase] ?? sky.phase : sky.phase}</p>
               <p className="text-sm text-gray-300">
                 {Math.round(sky.illuminated * 100)}% {t.lit}
               </p>

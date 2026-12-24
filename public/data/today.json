@@ -1,0 +1,27 @@
+{
+  "fetchedAt": "2026-12-24T01:16:23.084Z",
+  "apod": {
+    "title": "The Missing Corpse in SNR G156.2+5.7",
+    "date": "2026-12-23",
+    "explanation": "Explanation: What is at the center of this supernova remnant? Typically, a nearby supernova remnant (SNR) is discovered with radio. When a star explodes, its expanding shock wave accelerates interstellar electrons to near light-speed! As these electrons spiral around magnetic fields, they radiate radio waves. Today’s visible-light image of SNR G156.2+5.7 required almost 400 hours of exposure. Glow",
+    "imageUrl": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+    "pageUrl": "https://science.nasa.gov/image-article/apod/",
+    "credit": "<a href=\"https://www.instagram.com/bemanastrophotography/\">Beman Astrophotography</a>",
+    "fallback": false
+  },
+  "neo": {
+    "name": "5693 (1993 EA)",
+    "approachUtc": "2026-Dec-30 10:21",
+    "missKm": 7939188.102565076,
+    "diameterM": 1894.7094310605999,
+    "hazardous": true,
+    "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2005693",
+    "fallback": false
+  },
+  "weather": {
+    "flares": [],
+    "cmes": [],
+    "sourceUrl": "https://kauai.ccmc.gsfc.nasa.gov/DONKI/",
+    "fallback": true
+  }
+}

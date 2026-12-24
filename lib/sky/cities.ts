@@ -54,6 +54,7 @@ const DATA: [string, string, number, number, string][] = [
   ['New York', 'United States', 40.71, -74.01, 'America/New_York'],
   ['Oslo', 'Norway', 59.91, 10.75, 'Europe/Oslo'],
   ['Paris', 'France', 48.86, 2.35, 'Europe/Paris'],
+  ['Portland', 'United States', 45.5152, -122.6784, 'America/Los_Angeles'],
   ['Perth', 'Australia', -31.95, 115.86, 'Australia/Perth'],
   ['Phoenix', 'United States', 33.45, -112.07, 'America/Phoenix'],
   ['Reykjavik', 'Iceland', 64.15, -21.94, 'Atlantic/Reykjavik'],
@@ -78,6 +79,96 @@ const DATA: [string, string, number, number, string][] = [
 ]
 
 export type Location = { slug: string; name: string; country: string; lat: number; lon: number; zone: string }
+
+/** Arabic names for the city picker. Slugs stay English so saved cities and share links keep working. */
+const ARABIC: Record<string, [name: string, country: string]> = {
+  'abu-dhabi': ['أبوظبي', 'الإمارات'],
+  algiers: ['الجزائر', 'الجزائر'],
+  amman: ['عمّان', 'الأردن'],
+  amsterdam: ['أمستردام', 'هولندا'],
+  athens: ['أثينا', 'اليونان'],
+  atlanta: ['أتلانتا', 'الولايات المتحدة'],
+  auckland: ['أوكلاند', 'نيوزيلندا'],
+  baghdad: ['بغداد', 'العراق'],
+  bangkok: ['بانكوك', 'تايلاند'],
+  beijing: ['بكين', 'الصين'],
+  beirut: ['بيروت', 'لبنان'],
+  berlin: ['برلين', 'ألمانيا'],
+  bogota: ['بوغوتا', 'كولومبيا'],
+  boston: ['بوسطن', 'الولايات المتحدة'],
+  brisbane: ['بريزبان', 'أستراليا'],
+  'buenos-aires': ['بوينس آيرس', 'الأرجنتين'],
+  cairo: ['القاهرة', 'مصر'],
+  'cape-town': ['كيب تاون', 'جنوب أفريقيا'],
+  casablanca: ['الدار البيضاء', 'المغرب'],
+  chicago: ['شيكاغو', 'الولايات المتحدة'],
+  dallas: ['دالاس', 'الولايات المتحدة'],
+  delhi: ['دلهي', 'الهند'],
+  denver: ['دنفر', 'الولايات المتحدة'],
+  dhaka: ['دكا', 'بنغلاديش'],
+  doha: ['الدوحة', 'قطر'],
+  dubai: ['دبي', 'الإمارات'],
+  dublin: ['دبلن', 'أيرلندا'],
+  'hong-kong': ['هونغ كونغ', 'الصين'],
+  honolulu: ['هونولولو', 'الولايات المتحدة'],
+  istanbul: ['إسطنبول', 'تركيا'],
+  jakarta: ['جاكرتا', 'إندونيسيا'],
+  jeddah: ['جدة', 'السعودية'],
+  johannesburg: ['جوهانسبرغ', 'جنوب أفريقيا'],
+  karachi: ['كراتشي', 'باكستان'],
+  'kuala-lumpur': ['كوالالمبور', 'ماليزيا'],
+  'kuwait-city': ['مدينة الكويت', 'الكويت'],
+  lagos: ['لاغوس', 'نيجيريا'],
+  lima: ['ليما', 'بيرو'],
+  lisbon: ['لشبونة', 'البرتغال'],
+  london: ['لندن', 'المملكة المتحدة'],
+  'los-angeles': ['لوس أنجلوس', 'الولايات المتحدة'],
+  madrid: ['مدريد', 'إسبانيا'],
+  manila: ['مانيلا', 'الفلبين'],
+  melbourne: ['ملبورن', 'أستراليا'],
+  'mexico-city': ['مكسيكو سيتي', 'المكسيك'],
+  miami: ['ميامي', 'الولايات المتحدة'],
+  montreal: ['مونتريال', 'كندا'],
+  moscow: ['موسكو', 'روسيا'],
+  mumbai: ['مومباي', 'الهند'],
+  muscat: ['مسقط', 'عُمان'],
+  nairobi: ['نيروبي', 'كينيا'],
+  'new-york': ['نيويورك', 'الولايات المتحدة'],
+  oslo: ['أوسلو', 'النرويج'],
+  paris: ['باريس', 'فرنسا'],
+  portland: ['بورتلاند', 'الولايات المتحدة'],
+  perth: ['بيرث', 'أستراليا'],
+  phoenix: ['فينيكس', 'الولايات المتحدة'],
+  reykjavik: ['ريكيافيك', 'آيسلندا'],
+  riyadh: ['الرياض', 'السعودية'],
+  rome: ['روما', 'إيطاليا'],
+  'san-francisco': ['سان فرانسيسكو', 'الولايات المتحدة'],
+  santiago: ['سانتياغو', 'تشيلي'],
+  'sao-paulo': ['ساو باولو', 'البرازيل'],
+  seattle: ['سياتل', 'الولايات المتحدة'],
+  seoul: ['سيول', 'كوريا الجنوبية'],
+  shanghai: ['شنغهاي', 'الصين'],
+  singapore: ['سنغافورة', 'سنغافورة'],
+  stockholm: ['ستوكهولم', 'السويد'],
+  sydney: ['سيدني', 'أستراليا'],
+  tehran: ['طهران', 'إيران'],
+  tokyo: ['طوكيو', 'اليابان'],
+  toronto: ['تورونتو', 'كندا'],
+  tunis: ['تونس', 'تونس'],
+  vancouver: ['فانكوفر', 'كندا'],
+  vienna: ['فيينا', 'النمسا'],
+  warsaw: ['وارسو', 'بولندا'],
+}
+
+export function cityName(city: Location, lang: 'en' | 'ar' = 'en') {
+  return lang === 'ar' ? ARABIC[city.slug]?.[0] ?? city.name : city.name
+}
+
+export function cityLabel(city: Location, lang: 'en' | 'ar' = 'en') {
+  if (lang !== 'ar') return `${city.name}, ${city.country}`
+  const pair = ARABIC[city.slug]
+  return pair ? `${pair[0]}، ${pair[1]}` : `${city.name}, ${city.country}`
+}
 const slugOf = (name: string) =>
   name
     .normalize('NFD')

@@ -1,42 +1,27 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import SearchModal from './SearchModal'
 
-/**
- * GlobalSearch - Keyboard-activated search
- * 
- * Features:
- * - Ctrl+K (Cmd+K on Mac) to open
- * - Optional / key to open
- * - Fast fuzzy search
- * - Grouped results
- */
+export const OPEN_SEARCH = 'halfspace:open-search'
+
+/** Opens with the button in the navigation bar, Ctrl+K (Cmd+K on a Mac), or the / key (components/keyboard/ShortcutManager). */
 export default function GlobalSearch() {
   const [isOpen, setIsOpen] = useState(false)
-
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Ctrl+K or Cmd+K
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    const open = () => setIsOpen(true)
+    const key = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setIsOpen(true)
-      }
-      // Forward slash (/) - only if not in input
-      else if (e.key === '/' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
-        e.preventDefault()
-        setIsOpen(true)
+        open()
       }
     }
-
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener('keydown', key)
+    window.addEventListener(OPEN_SEARCH, open)
+    return () => {
+      window.removeEventListener('keydown', key)
+      window.removeEventListener(OPEN_SEARCH, open)
+    }
   }, [])
-
-  return (
-    <SearchModal 
-      isOpen={isOpen} 
-      onClose={() => setIsOpen(false)} 
-    />
-  )
+  return <SearchModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
 }

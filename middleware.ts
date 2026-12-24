@@ -1,24 +1,24 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { TRANSLATED } from "./lib/locale";
 
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+  const match = pathname.match(/^\/(es|zh)(\/.*)?$/);
+  if (!match) return NextResponse.next();
 
-  // Disable these locales for launch (mixed-language content)
-  const m = pathname.match(/^\/(es|zh)(\/.*)?$/);
-  if (!m) return NextResponse.next();
+  const rest = match[2] ?? "/";
+  const bare = rest === "" ? "/" : rest;
+  // Old /es and /zh pages were mixed English, Arabic or unfinished. Only real translations stay open.
+  const open = TRANSLATED.has(bare) || bare === "/" || bare === "/deep-space-phenomena" || (bare.startsWith("/questions/") && TRANSLATED.has("/questions")) || (bare.startsWith("/mysteries/") && TRANSLATED.has("/mysteries")) || ["/missions/", "/sky/", "/atlas/", "/labs/", "/glossary/"].some((prefix) => bare.startsWith(prefix));
+  if (open) return NextResponse.next();
 
-  const rest = m[2] ?? "";
   const url = req.nextUrl.clone();
-
-  // Redirect to the same route without the locale prefix (fallback to "/")
-  url.pathname = rest.length ? rest : "/";
+  url.pathname = bare;
   url.search = search;
-
   return NextResponse.redirect(url, 302);
 }
 
 export const config = {
-  matcher: ["/es/:path*", "/zh/:path*"],
+  matcher: ["/es", "/es/:path*", "/zh", "/zh/:path*"],
 };
-
