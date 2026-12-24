@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { advance, BOARD, GOAL_R, launch, LEVELS, MAX_PULL, placeAt, PROBE_R, starsFor, STEPS_PER_SECOND, type Flight } from '@/lib/play/gravityShot'
+import { stamp } from '@/lib/play/passport'
 
 const KEY = 'halfspace_gravity_shot'
 type Result = 'aim' | 'flying' | 'goal' | 'crash' | 'lost'
@@ -200,6 +201,7 @@ export default function GravityShot() {
 
   useEffect(() => {
     if (result !== 'goal') return
+    stamp('gravity', LEVELS[index]?.name ?? 'goal')
     setBest((before) => {
       const next = LEVELS.map((_, i) => Math.max(before[i] ?? 0, i === index ? starsFor(shots) : 0))
       try {

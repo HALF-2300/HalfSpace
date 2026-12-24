@@ -1,152 +1,76 @@
-'use client'
+import PageTemplate from '@/components-ar/PageTemplate'
+import { pageMetadata } from '@/utils/pageMetadata'
 
-import Image from 'next/image'
+export const metadata = pageMetadata('/ar/telescopes')
 
 export default function TelescopesPage() {
-  const telescopes = {
-    visible: [
-      {
-        name: 'تلسكوب هابل الفضائي',
-        description: 'أشهر تلسكوب فضائي في التاريخ',
-        image: 'https://images-assets.nasa.gov/image/webbfirstimages_001_gsfc_20220711_archive_e001435/webbfirstimages_001_gsfc_20220711_archive_e001435~orig.jpg',
-        sees: 'يرى الضوء المرئي والأشعة فوق البنفسجية',
-        importance: 'غيّر فهمنا للكون بشكل جذري. صوره المذهلة كشفت عن أعماق الكون وعمره واتساعه.',
-        examples: [
-          'https://images-assets.nasa.gov/image/PIA03149/PIA03149~orig.jpg',
-          'https://images-assets.nasa.gov/image/PIA01341/PIA01341~orig.jpg',
-          'https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg',
-        ]
-      },
-    ],
-    infrared: [
-      {
-        name: 'تلسكوب جيمس ويب الفضائي',
-        description: 'أقوى تلسكوب فضائي على الإطلاق',
-        image: 'https://images-assets.nasa.gov/image/webbfirstimages_001_gsfc_20220711_archive_e001435/webbfirstimages_001_gsfc_20220711_archive_e001435~orig.jpg',
-        sees: 'يرى الأشعة تحت الحمراء - يخترق الغبار الكوني',
-        importance: 'يمكنه رؤية النجوم والمجرات الأولى في الكون. يخترق سحب الغبار ليكشف عن ولادة النجوم.',
-        examples: [
-          'https://images-assets.nasa.gov/image/PIA03149/PIA03149~orig.jpg',
-          'https://images-assets.nasa.gov/image/PIA01341/PIA01341~orig.jpg',
-          'https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg',
-        ]
-      },
-    ],
-    radio: [
-      {
-        name: 'مصفوفة أتاكاما الكبيرة',
-        description: 'أكبر تلسكوب راديوي في العالم',
-        image: 'https://images-assets.nasa.gov/image/PIA03149/PIA03149~orig.jpg',
-        sees: 'يرى موجات الراديو - يكشف عن الغاز البارد والثقوب السوداء',
-        importance: 'يكشف عن أجزاء من الكون لا يمكن رؤيتها بالضوء المرئي. صور أول ثقب أسود.',
-        examples: [
-          'https://images-assets.nasa.gov/image/PIA01341/PIA01341~orig.jpg',
-          'https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg',
-          'https://images-assets.nasa.gov/image/PIA03149/PIA03149~orig.jpg',
-        ]
-      },
-    ],
-    xray: [
-      {
-        name: 'تلسكوب شاندرا للأشعة السينية',
-        description: 'يرى الكون بالأشعة السينية',
-        image: 'https://images-assets.nasa.gov/image/PIA03149/PIA03149~orig.jpg',
-        sees: 'يرى الأشعة السينية - يكشف عن الأجسام الساخنة جدًا',
-        importance: 'يكشف عن الثقوب السوداء والنجوم النيوترونية والانفجارات النجمية.',
-        examples: [
-          'https://images-assets.nasa.gov/image/PIA01341/PIA01341~orig.jpg',
-          'https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg',
-          'https://images-assets.nasa.gov/image/PIA03149/PIA03149~orig.jpg',
-        ]
-      },
-    ],
-  }
-
-  const categories = [
-    { id: 'visible', label: 'ترى الضوء المرئي', icon: '👁️', data: telescopes.visible },
-    { id: 'infrared', label: 'تحت الأحمر', icon: '🔴', data: telescopes.infrared },
-    { id: 'radio', label: 'الراديو', icon: '📻', data: telescopes.radio },
-    { id: 'xray', label: 'الأشعة السينية', icon: '☢️', data: telescopes.xray },
-  ]
-
   return (
-    <div className="pt-20 relative min-h-screen">
-      {/* Header */}
-      <section className="py-12 px-4 text-center">
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 text-gradient">
-          التلسكوبات والمراصد
-        </h1>
-        <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-          نوافذنا على الكون
-        </p>
-      </section>
-
-      {/* Categories */}
-      <section className="px-4 pb-20">
-        <div className="max-w-7xl mx-auto space-y-16">
-          {categories.map((category) => (
-            <div key={category.id} className="glass rounded-3xl p-8 border border-purple-500/30">
-              <div className="flex items-center gap-4 mb-8">
-                <span className="text-5xl">{category.icon}</span>
-                <h2 className="text-4xl font-bold text-gradient">{category.label}</h2>
-              </div>
-
-              <div className="space-y-12">
-                {category.data.map((telescope, index) => (
-                  <div key={index} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    {/* Main Image */}
-                    <div className="relative h-64 lg:h-full rounded-xl overflow-hidden">
-                      <Image
-                        src={telescope.image}
-                        alt={telescope.name}
-                        fill
-                        className="object-cover"
-                        unoptimized={telescope.image.startsWith('http')}
-                      />
-                    </div>
-
-                    {/* Content */}
-                    <div className="space-y-6">
-                      <div>
-                        <h3 className="text-3xl font-bold text-white mb-2">{telescope.name}</h3>
-                        <p className="text-gray-400">{telescope.description}</p>
-                      </div>
-
-                      <div className="glass rounded-lg p-4 border border-purple-500/20">
-                        <div className="text-sm text-purple-400 font-semibold mb-2">يشوف وش ما نشوفه:</div>
-                        <p className="text-white">{telescope.sees}</p>
-                      </div>
-
-                      <div>
-                        <div className="text-sm text-purple-400 font-semibold mb-2">ليش مهم؟</div>
-                        <p className="text-gray-300 leading-relaxed">{telescope.importance}</p>
-                      </div>
-
-                      {/* Example Images */}
-                      <div>
-                        <div className="text-sm text-purple-400 font-semibold mb-4">3 صور مثال:</div>
-                        <div className="grid grid-cols-3 gap-3">
-                          {telescope.examples.map((img, i) => (
-                            <div key={i} className="relative h-24 rounded-lg overflow-hidden">
-                              <Image
-                                src={img}
-                                alt={`مثال ${i + 1}`}
-                                fill
-                                className="object-cover"
-                                unoptimized={img.startsWith('http')}
-                              />
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    </div>
+    <PageTemplate
+      title="التلسكوبات الفضائية"
+      subtitle="نوافذنا على الكون"
+      didYouKnow={[
+        'أُطلق تلسكوب هابل عام 1990 وما زال يعمل.',
+        'يستطيع جيمس ويب رؤية مجرات من قبل 13 مليار سنة.',
+        'التقط تلسكوب أفق الحدث أول صورة لثقب أسود.',
+        'ترى مصفوفة ألما الكون بموجات الراديو.',
+      ]}
+      sections={[
+        {
+          title: 'تلسكوب هابل الفضائي',
+          tagline: 'العين التي غيّرت نظرتنا إلى الكون',
+          shortFact: 'أُطلق عام 1990، وقد أجرى أكثر من 1.5 مليون رصد، وساعد في تقدير عمر الكون بنحو 13.8 مليار سنة.',
+          content: 'أُطلق تلسكوب هابل الفضائي عام 1990، وهو من أشهر التلسكوبات في التاريخ. ورغم مشكلة في بصرياته عند الإطلاق، صار أداة غيّرت فهمنا للكون. يرصد الضوء المرئي والأشعة فوق البنفسجية. ومن أشهر صوره أعمدة الخلق، وحقل هابل العميق، وسديم السرطان.',
+          quickFacts: [
+            { label: 'تاريخ الإطلاق', value: 'أبريل 1990' },
+            { label: 'الأرصاد', value: 'أكثر من 1.5 مليون' },
+            { label: 'ارتفاع المدار', value: 'نحو 540 كم' },
+          ],
+          cta: { text: 'شاهد الصور التاريخية', href: '/ar/historical-images', style: 'primary' },
+        },
+        {
+          title: 'تلسكوب جيمس ويب الفضائي',
+          tagline: 'ينظر إلى فجر الكون',
+          shortFact: 'مرآته قطرها 6.5 متر، أي أكبر من مرآة هابل بنحو ست مرات.',
+          content: 'جيمس ويب أقوى تلسكوب فضائي، وأُطلق عام 2021. يرصد الكون بالأشعة تحت الحمراء، فيرى مجرات مبكرة ويستطيع دراسة أغلفة بعض الكواكب خارج النظام الشمسي. ومن صوره الأولى الحقل العميق، وسديم القاعدة، وحلقات نبتون.',
+          quickFacts: [
+            { label: 'تاريخ الإطلاق', value: 'ديسمبر 2021' },
+            { label: 'قطر المرآة', value: '6.5 متر' },
+            { label: 'البعد عن الأرض', value: 'نحو 1.5 مليون كم' },
+          ],
+          cta: { text: 'استكشف المهمات', href: '/ar/missions', style: 'primary' },
+        },
+        {
+          title: 'تلسكوب أفق الحدث',
+          tagline: 'شبكة تلسكوبات تعمل كعين واحدة بحجم الأرض',
+          content: 'تلسكوب أفق الحدث ليس تلسكوبًا واحدًا، بل شبكة من التلسكوبات الراديوية حول العالم تعمل معًا. رصد موجات الراديو، والتقط عام 2019 أول صورة مباشرة لثقب أسود، هو الثقب في مركز المجرة M87.',
+          quickFacts: [
+            { label: 'أول صورة لثقب أسود', value: 'أبريل 2019' },
+            { label: 'حجم الشبكة', value: 'بحجم الأرض' },
+          ],
+          cta: { text: 'اكتشف الثقوب السوداء', href: '/ar/black-holes', style: 'secondary' },
+        },
+        {
+          title: 'ألما: مصفوفة أتاكاما المليمترية الكبيرة',
+          tagline: '66 هوائيًا تراقب ولادة النجوم والكواكب',
+          content: 'ألما أكبر مشروع فلكي أرضي، وتتكوّن من 66 هوائيًا راديويًا في صحراء أتاكاما في تشيلي. ترصد الغاز البارد والغبار، وتدرس تكوّن النجوم والكواكب. والمكان من أجفّ بقاع الأرض.',
+          quickFacts: [
+            { label: 'عدد الهوائيات', value: '66' },
+            { label: 'الموقع', value: 'صحراء أتاكاما' },
+            { label: 'الارتفاع', value: 'أكثر من 5,000 متر' },
+          ],
+        },
+        {
+          title: 'تلسكوبات قادمة',
+          tagline: 'الجيل التالي',
+          content: 'تلسكوب نانسي غريس الروماني سيبحث عن الكواكب خارج النظام الشمسي وعن الطاقة المظلمة. والتلسكوب الثلاثون مترًا مرصد أرضي بمرآة قطرها 30 مترًا. ومصفوفة الكيلومتر المربع شبكة راديوية ضخمة.',
+          cta: { text: 'المهمات المستقبلية', href: '/ar/future-missions', style: 'primary' },
+        },
+      ]}
+      relatedLinks={[
+        { name: 'الثقوب السوداء', href: '/ar/black-holes' },
+        { name: 'الصور التاريخية', href: '/ar/historical-images' },
+        { name: 'المهمات', href: '/ar/missions' },
+      ]}
+    />
   )
 }

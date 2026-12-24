@@ -25,6 +25,8 @@
     "test:journeys": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/lander.test.ts tests/orbits.test.ts",
     "test:reference": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/reference.test.ts tests/search.test.ts",
     "test:mysteries": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/mysteries.test.ts",
+    "test:science": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/worlds.test.ts",
+    "audit:translations": "node scripts/audit-translations.mjs",
     "typecheck": "tsc --noEmit --pretty false",
     "heavy-job": "node scripts/run-heavy-job-and-restart.mjs",
     "pm2:start": "pm2 start ecosystem.config.cjs",

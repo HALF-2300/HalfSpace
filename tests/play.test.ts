@@ -58,13 +58,17 @@ test('every gravity level can be solved, and only the first by aiming straight a
   })
 })
 
-test('questions: complete in both languages, with known sources and unique addresses', () => {
+test('questions: complete in every language, with known sources and unique addresses', () => {
   assert.deepEqual(QUESTIONS.map((q) => q.slug), slugs, 'data/questionSlugs.json is out of date')
   assert.equal(new Set(slugs).size, slugs.length)
   for (const q of QUESTIONS) {
     assert.ok(q.sources.length && q.sources.every((s) => s in SOURCES), q.slug)
-    assert.equal(q.en.body.length, q.ar.body.length, `${q.slug}: the two languages differ in length`)
+    for (const lang of ['ar', 'es', 'zh'] as const) {
+      assert.equal(q.en.body.length, q[lang].body.length, `${q.slug}: ${lang} differs in length`)
+    }
     assert.ok(/[؀-ۿ]/.test(q.ar.q + q.ar.short) && q.ar.body.every((p) => /[؀-ۿ]/.test(p)))
+    assert.ok(q.es.q !== q.en.q && q.es.body.every((p) => p.length > 20), `${q.slug}: Spanish`)
+    assert.ok(/[\u4e00-\u9fff]/.test(q.zh.q + q.zh.short) && q.zh.body.every((p) => /[\u4e00-\u9fff]/.test(p)), `${q.slug}: Chinese`)
     assert.ok(q.en.short.length <= 190, `${q.slug}: short answer is ${q.en.short.length} characters`)
   }
 })

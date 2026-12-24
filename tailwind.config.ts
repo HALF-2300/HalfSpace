@@ -15,7 +15,14 @@ const config: Config = {
         'nebula-gradient': 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
         'cosmic-gradient': 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
       },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'var(--font-arabic)', 'system-ui', '"PingFang SC"', '"Microsoft YaHei"', '"Noto Sans SC"', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-arabic)', '"Songti SC"', '"Noto Serif SC"', 'Georgia', 'serif'],
+      },
       colors: {
+        /** The warm white of starlight and of the horizon line: the site's accent. */
+        starlight: '#f6ecd4',
+        ink: '#04050b',
         space: {
           dark: '#0a0e27',
           deeper: '#050810',

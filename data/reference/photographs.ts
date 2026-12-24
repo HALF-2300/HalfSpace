@@ -53,7 +53,7 @@ export const PHOTOGRAPHS: Photograph[] = [
   },
   {
     year: '2014', title: { en: 'The Pillars of Creation', ar: 'أعمدة الخلق' },
-    picture: p('GSFC_20171208_Archive_e000842', 'orig', 'enhanced', 'NASA/ESA/Hubble Heritage Team', 'Columns of cold gas in the Eagle Nebula, photographed again by Hubble in 2014, nearly 20 years after its famous first view.', 'أعمدة من الغاز البارد في سديم النسر، صوّرها هابل مرة أخرى عام 2014 بعد نحو 20 عامًا من صورته الشهيرة الأولى.'),
+    picture: p('GSFC_20171208_Archive_e000842', 'small', 'enhanced', 'NASA/ESA/Hubble Heritage Team', 'Columns of cold gas in the Eagle Nebula, photographed again by Hubble in 2014, nearly 20 years after its famous first view.', 'أعمدة من الغاز البارد في سديم النسر، صوّرها هابل مرة أخرى عام 2014 بعد نحو 20 عامًا من صورته الشهيرة الأولى.'),
     story: { en: 'Each column is several light-years long, and new stars are forming inside. The colours are chosen: green for hydrogen, red for sulphur and blue for oxygen.', ar: 'يبلغ طول كل عمود عدة سنوات ضوئية، وتتكون نجوم جديدة في داخلها. والألوان مختارة: الأخضر للهيدروجين والأحمر للكبريت والأزرق للأكسجين.' },
   },
   {

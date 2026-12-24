@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useId, type ReactNode } from 'react'
 import type { CosmicLevel } from '@/lib/explorer/cosmic'
 import { LEVELS } from '@/lib/explorer/cosmicCatalog'
@@ -15,6 +16,15 @@ interface Props {
   onReturnToSolarSystem: () => void
   onDeselect: () => void
   onClose: () => void
+}
+
+/** The page that explains what each scale shows. */
+const READ: Record<CosmicLevel, [href: string, name: string]> = {
+  stars: ['/stars', 'Stars, and how they live and die'],
+  'milky-way': ['/galaxies', 'Galaxies, and our place in one'],
+  'local-group': ['/galaxies', 'Galaxies, and how they collide'],
+  'cosmic-web': ['/universe-structure', 'How the universe is arranged'],
+  'observable-universe': ['/cosmic-microwave-background', 'The oldest light there is'],
 }
 
 const grouped = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
@@ -342,6 +352,10 @@ export default function CosmicPanel({ level, snapshot, onFlyTo, onReturnToSolarS
             <p className="mt-1 text-sm leading-relaxed text-gray-300">{section.body}</p>
           </div>
         ))}
+
+        <Link href={READ[level][0]} className="mt-5 flex min-h-11 items-center justify-between rounded-xl border border-purple-300/50 bg-purple-600/30 px-4 py-2 font-semibold text-white hover:bg-purple-600/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-300">
+          {READ[level][1]} <span aria-hidden="true">→</span>
+        </Link>
 
         <h3 className="mt-5 text-xs font-semibold uppercase tracking-widest text-gray-400">Sources</h3>
         <ul className="mt-1 space-y-1 text-sm">

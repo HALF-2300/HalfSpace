@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import SimplePageLayout from '@/components/SimplePageLayout'
+import ProgressTracker from '@/components/platform/ProgressTracker'
 
 export const metadata = {
   title: 'Explorar el espacio: guía completa | HalfSPACE',
@@ -45,7 +46,8 @@ const spaceTopicsEs = [
     topics: [
       { name: 'Agujeros negros', url: '/black-holes', icon: '⚫', description: 'Donde la gravedad lo gobierna todo' },
       { name: 'Ondas gravitacionales', url: '/gravitational-waves', icon: '〰️', description: 'Ondulaciones en el espacio-tiempo' },
-      { name: 'Materia y energía oscuras', url: '/dark-matter', icon: '🌑', description: 'Los componentes ocultos del universo' },
+      { name: 'Materia y energía oscuras', url: '/es/mysteries/dark-matter', icon: '🌑', description: 'Los componentes ocultos del universo' },
+      { name: 'Misterios del espacio', url: '/es/mysteries', icon: '❓', description: 'Veinticuatro preguntas abiertas en cinco salas' },
       { name: 'Nebulosas', url: '/nebulae', icon: '🌫️', description: 'Nubes cósmicas asombrosas' },
       { name: 'Cuásares', url: '/quasars', icon: '✨', description: 'Los objetos más brillantes del universo' },
     ],
@@ -109,6 +111,7 @@ export default function ExplorePageEs() {
       subtitle="Todo lo que necesitas saber sobre el cosmos — desde nuestro sistema solar hasta el borde del universo observable"
     >
       <div className="space-y-12">
+        <div className="max-w-sm"><ProgressTracker /></div>
         <section className="text-center bg-gradient-to-r from-blue-900/30 to-purple-900/30 backdrop-blur-sm rounded-lg p-8 border border-blue-500/20">
           <div className="text-6xl mb-4">🌌</div>
           <h2 className="text-3xl font-bold mb-4">Tu enciclopedia espacial completa</h2>

@@ -22,7 +22,7 @@ export function JourneyIndex({ lang }: { lang: Lang }) {
           <li key={journey.slug}>
             <Link href={`${base(lang)}/${journey.slug}`} className="flex flex-col gap-6 rounded-3xl border border-purple-300/30 bg-gradient-to-br from-purple-800/50 to-blue-900/50 p-6 hover:border-purple-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:flex-row sm:items-center sm:p-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/moon-near-side.jpg" alt="" width={140} height={140} className="h-28 w-28 shrink-0 rounded-full" />
+              <img src={journey.image} alt="" width={140} height={140} className="h-28 w-28 shrink-0 rounded-full object-cover" />
               <span className="flex-1">
                 <span className="block text-lg text-purple-100">{journey[lang].question}</span>
                 <span className="block text-3xl font-bold text-white">{journey[lang].title}</span>
@@ -44,7 +44,7 @@ export function JourneyPage({ journey, lang }: { journey: JourneyData; lang: Lan
     <div className="relative z-10 mx-auto max-w-5xl px-4 pb-16 pt-28 sm:px-6">
       <Breadcrumbs lang={lang} items={[[t.all, base(lang)], [journey[lang].title, `${base(lang)}/${journey.slug}`]]} />
       <p className="mt-6 text-xl text-purple-200">{journey[lang].question}</p>
-      <h1 className="mt-1 text-5xl font-bold text-white sm:text-6xl">{journey[lang].title}</h1>
+      <h1 className="mt-1 text-4xl font-bold text-white sm:text-6xl">{journey[lang].title}</h1>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-gray-200">{journey[lang].summary}</p>
       <Journey journey={journey} lang={lang} />
     </div>

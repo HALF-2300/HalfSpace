@@ -132,12 +132,12 @@ function DescentGraph({ lines, lang }: { lines: { name: string; color: string; d
         {Array.from({ length: Math.floor(top / rise) + 1 }, (_, i) => i * rise).map((h) => (
           <g key={h}>
             <line x1={L} x2={W - 12} y1={y(h)} y2={y(h)} stroke="rgba(255,255,255,0.13)" />
-            <text x={L - 8} y={y(h) + 4} textAnchor="end" fontSize="13" fill="#c7cbe6">{h}</text>
+            <text x={L - 8} y={y(h) + 4} textAnchor="end" className="text-[20px] sm:text-[13px]" fill="#c7cbe6">{h}</text>
           </g>
         ))}
-        {Array.from({ length: Math.floor(end / step) + 1 }, (_, i) => i * step).map((t) => <text key={t} x={x(t)} y={H - B + 18} textAnchor="middle" fontSize="13" fill="#c7cbe6">{t}</text>)}
-        <text x={(W + L) / 2} y={H - 4} textAnchor="middle" fontSize="13" fill="#fff">{ar ? 'الزمن بالثواني' : 'Time, seconds'}</text>
-        <text x={14} y={(H - B) / 2} textAnchor="middle" fontSize="13" fill="#fff" transform={`rotate(-90 14 ${(H - B) / 2})`}>{ar ? 'الارتفاع بالأمتار' : 'Height, metres'}</text>
+        {Array.from({ length: Math.floor(end / step) + 1 }, (_, i) => i * step).map((t) => <text key={t} x={x(t)} y={H - B + 18} textAnchor="middle" className="text-[20px] sm:text-[13px]" fill="#c7cbe6">{t}</text>)}
+        <text x={(W + L) / 2} y={H - 4} textAnchor="middle" className="text-[20px] sm:text-[13px]" fill="#fff">{ar ? 'الزمن بالثواني' : 'Time, seconds'}</text>
+        <text x={14} y={(H - B) / 2} textAnchor="middle" className="text-[20px] sm:text-[13px]" fill="#fff" transform={`rotate(-90 14 ${(H - B) / 2})`}>{ar ? 'الارتفاع بالأمتار' : 'Height, metres'}</text>
         {lines.map((line) => <polyline key={line.name} fill="none" stroke={line.color} strokeWidth="3" strokeLinejoin="round" strokeDasharray={line.dashed ? '7 6' : undefined} points={line.track.map((p) => `${x(p.t).toFixed(1)},${y(p.h).toFixed(1)}`).join(' ')} />)}
       </svg>
       <figcaption dir={ar ? 'rtl' : 'ltr'} className="flex flex-wrap gap-x-5 gap-y-1 px-2 pt-2 text-sm text-gray-200">

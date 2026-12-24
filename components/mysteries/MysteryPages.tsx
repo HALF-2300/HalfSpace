@@ -37,6 +37,20 @@ const MORE: Record<string, Record<Lang, string>> = {
   '/enceladus': { en: 'Enceladus', ar: 'إنسيلادوس', es: 'Encélado', zh: '土卫二' },
   '/exoplanets': { en: 'Exoplanets', ar: 'الكواكب الخارجية', es: 'Exoplanetas', zh: '系外行星' },
   '/black-holes': { en: 'Black holes', ar: 'الثقوب السوداء', es: 'Agujeros negros', zh: '黑洞' },
+  '/relativity': { en: 'Relativity', ar: 'النسبية', es: 'Relatividad', zh: '相对论' },
+  '/neutron-stars': { en: 'Neutron stars', ar: 'النجوم النيوترونية', es: 'Estrellas de neutrones', zh: '中子星' },
+  '/pulsars': { en: 'Pulsars', ar: 'النجوم النابضة', es: 'Púlsares', zh: '脉冲星' },
+  '/stars': { en: 'Stars', ar: 'النجوم', es: 'Estrellas', zh: '恒星' },
+  '/interstellar-space': { en: 'Interstellar space', ar: 'الفضاء بين النجوم', es: 'El espacio interestelar', zh: '星际空间' },
+  '/saturn': { en: 'Saturn', ar: 'زحل', es: 'Saturno', zh: '土星' },
+  '/titan': { en: 'Titan', ar: 'تيتان', es: 'Titán', zh: '土卫六' },
+  '/asteroids': { en: 'Asteroids', ar: 'الكويكبات', es: 'Asteroides', zh: '小行星' },
+  '/cosmology': { en: 'Cosmology', ar: 'علم الكون', es: 'Cosmología', zh: '宇宙学' },
+  '/kuiper-belt': { en: 'The Kuiper Belt', ar: 'حزام كايبر', es: 'El cinturón de Kuiper', zh: '柯伊伯带' },
+  '/pluto': { en: 'Pluto', ar: 'بلوتو', es: 'Plutón', zh: '冥王星' },
+  '/space-weather': { en: 'Space weather', ar: 'طقس الفضاء', es: 'El clima espacial', zh: '空间天气' },
+  '/solar-wind': { en: 'The solar wind', ar: 'الرياح الشمسية', es: 'El viento solar', zh: '太阳风' },
+  '/moon-phases': { en: 'Phases of the Moon', ar: 'أطوار القمر', es: 'Las fases de la Luna', zh: '月相' },
 }
 
 function Picture({ mystery, lang }: { mystery: Mystery; lang: Lang }) {

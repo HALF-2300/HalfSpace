@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import SimplePageLayout from '@/components/SimplePageLayout'
 import { pageMetadata } from '@/utils/pageMetadata'
+import ProgressTracker from '@/components/platform/ProgressTracker'
 
 export const metadata = pageMetadata('/ar/explore')
 
@@ -29,7 +30,13 @@ const spaceTopicsAr = [
     topics: [
       { name: 'النجوم البعيدة', url: '/distant-stars', icon: '⭐', description: 'من أقرب الجيران إلى منارات الكون' },
       { name: 'أنواع النجوم', url: '/stars', icon: '💫', description: 'من الأقزام الحمراء إلى العمالقة' },
+      { name: 'بروكسيما سنتوري', url: '/proxima-centauri', icon: '⭐', description: 'أقرب نجم بعد الشمس' },
+      { name: 'سيريوس', url: '/sirius', icon: '✨', description: 'ألمع نجم في سماء الليل' },
+      { name: 'منكب الجوزاء', url: '/betelgeuse', icon: '🔴', description: 'العملاق الأحمر الفائق في الجبار' },
+      { name: 'النجم القطبي', url: '/polaris', icon: '🌟', description: 'نجم الشمال' },
       { name: 'المدارس النجمية', url: '/nebulae', icon: '🌫️', description: 'حيث تولد النجوم' },
+      { name: 'سديم الجبار', url: '/orion-nebula', icon: '🌫️', description: 'أقرب حضانة كبيرة للنجوم' },
+      { name: 'الثريا', url: '/pleiades', icon: '✨', description: 'عنقود الأخوات السبع' },
       { name: 'المستعرات العظمى', url: '/supernovae', icon: '💥', description: 'الموت النجمي الانفجاري' },
       { name: 'النجوم النيوترونية والنجوم النابضة', url: '/pulsars', icon: '📡', description: 'بقايا نجمية فائقة الكثافة' },
       { name: 'الأقزام البيضاء', url: '/white-dwarfs', icon: '⚪', description: 'المراحل النهائية للنجوم' },
@@ -43,7 +50,8 @@ const spaceTopicsAr = [
     topics: [
       { name: 'الثقوب السوداء', url: '/black-holes', icon: '⚫', description: 'حيث تحكم الجاذبية' },
       { name: 'الموجات الثقالية', url: '/gravitational-waves', icon: '〰️', description: 'تموجات في الزمكان' },
-      { name: 'المادة والطاقة المظلمتين', url: '/dark-matter', icon: '🌑', description: 'مكونات الكون الخفية' },
+      { name: 'المادة والطاقة المظلمتين', url: '/ar/mysteries/dark-matter', icon: '🌑', description: 'مكونات الكون الخفية' },
+      { name: 'ألغاز الفضاء', url: '/ar/mysteries', icon: '❓', description: 'أربعة وعشرون سؤالًا مفتوحًا في خمس غرف' },
       { name: 'السدم', url: '/nebulae', icon: '🌫️', description: 'سحب كونية رائعة' },
       { name: 'الكوازارات', url: '/quasars', icon: '✨', description: 'ألمع الأجرام في الكون' },
     ],
@@ -56,7 +64,12 @@ const spaceTopicsAr = [
     topics: [
       { name: 'نظرة عامة على النظام الشمسي', url: '/solar-system', icon: '🪐', description: 'جوارنا الكوني' },
       { name: 'الكواكب', url: '/planets', icon: '🌍', description: 'ثمانية عوالم، عجائب لا نهائية' },
+      { name: 'أقمار النظام الشمسي', url: '/solar-system-moons', icon: '🌙', description: 'عوالم مسماة، من فوبوس إلى تيتان' },
+      { name: 'الكواكب القزمة', url: '/dwarf-planets', icon: '🪨', description: 'سيريس وبلوتو وهاوميا وماكيماكي وإيريس' },
       { name: 'الكويكبات والمذنبات', url: '/asteroids', icon: '☄️', description: 'أجسام صغيرة، أهمية كبيرة' },
+      { name: 'سيريس', url: '/ceres', icon: '⚪', description: 'الكوكب القزم في حزام الكويكبات' },
+      { name: 'فيستا', url: '/vesta', icon: '🪨', description: 'كويكب طبقي دارت حوله دون' },
+      { name: 'مذنب هالي', url: '/halleys-comet', icon: '☄️', description: 'الزائر الشهير الذي يعود عام 2061' },
       { name: 'الشمس', url: '/sun', icon: '☀️', description: 'نجمنا ومنبع الحياة' },
       { name: 'طقس الفضاء', url: '/space-weather', icon: '🌤️', description: 'العواصف الشمسية وتأثيراتها' },
     ],
@@ -95,6 +108,7 @@ const spaceTopicsAr = [
     topics: [
       { name: 'المجرات', url: '/galaxies', icon: '🌌', description: 'جزر من النجوم' },
       { name: 'درب التبانة', url: '/galaxy-map', icon: '🌀', description: 'مجرتنا الأم' },
+      { name: 'أندروميدا', url: '/andromeda', icon: '🌌', description: 'أقرب مجرة كبيرة إلينا' },
       { name: 'الفضاء بين النجمي', url: '/interstellar-medium', icon: '🌌', description: 'ما بين النجوم' },
     ],
   },
@@ -107,6 +121,7 @@ export default function ExplorePageAr() {
       subtitle="كل ما تحتاج معرفته عن الكون — من نظامنا الشمسي إلى حافة الكون المرئي"
     >
       <div className="space-y-12">
+        <div className="max-w-sm"><ProgressTracker /></div>
         <section className="text-center bg-gradient-to-r from-blue-900/30 to-purple-900/30 backdrop-blur-sm rounded-lg p-8 border border-blue-500/20">
           <div className="text-6xl mb-4">🌌</div>
           <h2 className="text-3xl font-bold mb-4">موسوعة الفضاء بين يديك</h2>

@@ -4,28 +4,28 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useRef, useEffect } from 'react'
 import { hasArabic } from '@/lib/arabicHref'
+import { LOCALES as CODES, LOCALE_META, localeFromPath, localeHref, stripLocale } from '@/lib/locale'
 
 /**
- * The site's one language selector: a compact menu in the navigation bar. Only the languages
- * that are live are offered; /es and /zh redirect to English for now (see middleware.ts).
+ * The site's one language selector. Spanish and Chinese open the same page when that page
+ * has a real translation; otherwise they open that language's home page.
  */
-const LOCALES = [
-  { code: 'en', label: 'English', short: 'EN' },
-  { code: 'ar', label: 'العربية', short: 'ع' },
-] as const
+const LOCALES = CODES.map((code) => ({ code, label: LOCALE_META[code].label, short: LOCALE_META[code].short }))
 
 export default function LanguageSwitcher({ fullWidth = false }: { fullWidth?: boolean }) {
   const pathname = usePathname() ?? '/'
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
-  const currentLocale = LOCALES.find((l) => l.code !== 'en' && (pathname === `/${l.code}` || pathname.startsWith(`/${l.code}/`)))?.code ?? 'en'
-  const pathWithoutLocale = currentLocale === 'en' ? pathname : pathname.replace(new RegExp(`^/${currentLocale}`), '') || '/'
-  const pathSuffix = pathWithoutLocale === '/' ? '' : pathWithoutLocale
+  const currentLocale = localeFromPath(pathname)
+  const pathWithoutLocale = stripLocale(pathname)
   const options = LOCALES.map((l) => ({
     ...l,
-    // A page with no Arabic version leads to the Arabic home page.
-    href: l.code === 'en' ? pathWithoutLocale : hasArabic(pathWithoutLocale) ? `/ar${pathSuffix}` : '/ar',
+    href: l.code === 'en'
+      ? pathWithoutLocale
+      : l.code === 'ar'
+        ? (hasArabic(pathWithoutLocale) ? `/ar${pathWithoutLocale === '/' ? '' : pathWithoutLocale}` : '/ar')
+        : localeHref(pathWithoutLocale, l.code),
     current: currentLocale === l.code,
   }))
   const current = options.find((o) => o.current) ?? options[0]
@@ -52,7 +52,7 @@ export default function LanguageSwitcher({ fullWidth = false }: { fullWidth?: bo
         onClick={() => setOpen(!open)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`${isAr ? 'اللغة' : 'Language'}: ${current.label}`}
+        aria-label={`${currentLocale === 'ar' ? 'اللغة' : currentLocale === 'es' ? 'Idioma' : currentLocale === 'zh' ? '语言' : 'Language'}: ${current.label}`}
         className={`flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-purple-400/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${fullWidth ? 'w-full justify-between' : ''}`}
       >
         <span className="flex items-center gap-1.5">

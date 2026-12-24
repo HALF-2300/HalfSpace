@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
 import { BODIES, GALILEAN, PLANETS } from '@/lib/explorer/catalog'
 import { distance, GALILEAN_MOONS, moonPhase } from '@/lib/explorer/ephemeris'
@@ -252,6 +253,10 @@ export default function InfoPanel({ body, snapshot, imagery, onOpenHalfMap, onVi
             <p className="mt-1 text-sm leading-relaxed text-gray-300">{section.body}</p>
           </div>
         ))}
+
+        <Link href={`/${body}`} className="mt-5 flex min-h-11 items-center justify-between rounded-xl border border-purple-300/50 bg-purple-600/30 px-4 py-2 font-semibold text-white hover:bg-purple-600/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-300">
+          More about {body === 'sun' || body === 'moon' ? `the ${info.name}` : info.name}: how we know, and things to try <span aria-hidden="true">→</span>
+        </Link>
 
         {info.imagery && (
           <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-relaxed text-gray-400">

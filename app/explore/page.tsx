@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import SimplePageLayout from '@/components/SimplePageLayout'
 import { pageMetadata } from '@/utils/pageMetadata'
+import ProgressTracker from '@/components/platform/ProgressTracker'
 
 export const metadata = pageMetadata('/explore')
 
@@ -26,7 +27,13 @@ const spaceTopics = [
     topics: [
       { name: "Distant Stars", url: "/distant-stars", icon: "⭐", description: "From nearest neighbors to cosmic beacons" },
       { name: "Star Types", url: "/stars", icon: "💫", description: "Red dwarfs to supergiants" },
+      { name: "Proxima Centauri", url: "/proxima-centauri", icon: "⭐", description: "The nearest star after the Sun" },
+      { name: "Sirius", url: "/sirius", icon: "✨", description: "The brightest star in the night sky" },
+      { name: "Betelgeuse", url: "/betelgeuse", icon: "🔴", description: "Orion’s red supergiant" },
+      { name: "Polaris", url: "/polaris", icon: "🌟", description: "The North Star" },
       { name: "Stellar Nurseries", url: "/nebulae", icon: "🌫️", description: "Where stars are born" },
+      { name: "Orion Nebula", url: "/orion-nebula", icon: "🌫️", description: "The nearest large nursery of stars" },
+      { name: "Pleiades", url: "/pleiades", icon: "✨", description: "The Seven Sisters star cluster" },
       { name: "Supernovae", url: "/supernovae", icon: "💥", description: "Explosive stellar deaths" },
       { name: "Neutron Stars & Pulsars", url: "/pulsars", icon: "📡", description: "Ultra-dense stellar remnants" },
       { name: "White Dwarfs", url: "/white-dwarfs", icon: "⚪", description: "Stellar end stages" },
@@ -41,7 +48,7 @@ const spaceTopics = [
       { name: "Deep Space Phenomena", url: "/deep-space-phenomena", icon: "🌟", description: "Gamma-ray bursts, FRBs, cosmic extremes" },
       { name: "Black Holes", url: "/black-holes", icon: "⚫", description: "Where gravity rules supreme" },
       { name: "Gravitational Waves", url: "/gravitational-waves", icon: "〰️", description: "Ripples in spacetime" },
-      { name: "Dark Matter & Energy", url: "/dark-matter", icon: "🌑", description: "The universe's hidden components" },
+      { name: "Dark Matter & Energy", url: "/mysteries/dark-matter", icon: "🌑", description: "The universe's hidden components" },
       { name: "Nebulae", url: "/nebulae", icon: "🌫️", description: "Cosmic clouds of wonder" },
       { name: "Quasars", url: "/quasars", icon: "✨", description: "Brightest objects in universe" },
     ]
@@ -53,8 +60,12 @@ const spaceTopics = [
     borderColor: "border-blue-500/20",
     topics: [
       { name: "Solar System Overview", url: "/solar-system", icon: "🪐", description: "Our cosmic neighborhood" },
-      { name: "Moons of Solar System", url: "/solar-system-moons", icon: "🌙", description: "200+ diverse worlds" },
+      { name: "Moons of the Solar System", url: "/solar-system-moons", icon: "🌙", description: "Named worlds, from Phobos to Titan" },
+      { name: "Dwarf Planets", url: "/dwarf-planets", icon: "🪨", description: "Ceres, Pluto, Haumea, Makemake and Eris" },
       { name: "Asteroids & Comets", url: "/asteroids", icon: "☄️", description: "Small bodies, big importance" },
+      { name: "Ceres", url: "/ceres", icon: "⚪", description: "The dwarf planet in the asteroid belt" },
+      { name: "Vesta", url: "/vesta", icon: "🪨", description: "A layered asteroid Dawn orbited" },
+      { name: "Halley’s Comet", url: "/halleys-comet", icon: "☄️", description: "The famous visitor that returns in 2061" },
       { name: "The Sun", url: "/sun", icon: "☀️", description: "Our star and life-giver" },
       { name: "Space Weather", url: "/space-weather", icon: "🌤️", description: "Solar storms and their effects" },
       { name: "Planets", url: "/planets", icon: "🌍", description: "8 worlds, infinite wonder" },
@@ -96,7 +107,7 @@ const spaceTopics = [
     topics: [
       { name: "Galaxies", url: "/galaxies", icon: "🌌", description: "Island universes of stars" },
       { name: "Milky Way", url: "/space/encyclopedia/milky-way", icon: "🌀", description: "Our home galaxy" },
-      { name: "Andromeda", url: "/space/encyclopedia/andromeda", icon: "🌌", description: "Our nearest major neighbor" },
+      { name: "Andromeda", url: "/andromeda", icon: "🌌", description: "Our nearest large galaxy" },
       { name: "Galaxy Clusters", url: "/space/encyclopedia/galaxy-clusters", icon: "✨", description: "Groups of galaxies" },
       { name: "Interstellar Space", url: "/interstellar-space", icon: "🌌", description: "Between the stars" },
     ]
@@ -110,7 +121,7 @@ const spaceTopics = [
       { name: "Cosmic Scale", url: "/space/numbers", icon: "🔢", description: "Mind-boggling numbers" },
       { name: "Strange Planets", url: "/exoplanets#exotic", icon: "👽", description: "Bizarre exoworlds" },
       { name: "Record Holders", url: "/distant-stars#records", icon: "🏆", description: "Cosmic extremes" },
-      { name: "Space Mysteries", url: "/myths-vs-reality", icon: "❓", description: "Unsolved questions" },
+      { name: "Space Mysteries", url: "/mysteries", icon: "❓", description: "Twenty-four open questions in five rooms" },
     ]
   },
 ];
@@ -122,6 +133,7 @@ export default function ExplorePage() {
       subtitle="Everything you need to know about the cosmos - from our solar system to the edge of the universe"
     >
       <div className="space-y-12">
+        <div className="max-w-sm"><ProgressTracker /></div>
         {/* Hero Section */}
         <section className="text-center bg-gradient-to-r from-blue-900/30 to-purple-900/30 backdrop-blur-sm rounded-lg p-8 border border-blue-500/20">
           <div className="text-6xl mb-4">🌌</div>

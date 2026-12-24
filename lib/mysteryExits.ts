@@ -18,4 +18,10 @@ export const MYSTERY_EXITS: Record<string, { play: string; look: string }> = {
   'fermi-question': { play: '/labs/instinct', look: '/tonight' },
   'great-filter': { play: '/labs/instinct', look: '/tonight' },
   'ocean-worlds': { play: '/play/planet', look: '/missions/europa-clipper' },
+  'black-hole-information': { play: '/space/black-hole-lab', look: '/black-holes' },
+  'slow-radio-pulses': { play: '/play/light-speed', look: '/neutron-stars' },
+  'tabbys-star': { play: '/play/spectrum', look: '/tonight' },
+  'interstellar-comet-atlas': { play: '/play/gravity', look: '/comets' },
+  'saturn-rings': { play: '/play/gravity', look: '/saturn' },
+  'earths-water': { play: '/play/planet', look: '/earth' },
 }

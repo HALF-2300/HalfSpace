@@ -8,6 +8,7 @@
 // - data/arabicRoutes.json lists the Arabic pages that exist, so links never point to missing ones.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { findReference } from '../data/reference/index.ts'
 
 const read = (file) => readFileSync(file, 'utf8')
 const skip = new Set(['/[chapterId]', '/[slug]', '/[id]'])
@@ -34,9 +35,16 @@ const ARABIC_FALLBACK = {
   '/ar/journeys': ['رحلات فضائية تفاعلية: تعلّم بالتجربة', 'دروس فضائية تفاعلية تبدأ بسؤال وتدعك تجرّب بنفسك: اهبط على القمر، واشعر بجاذبيته، وصمّم هبوطًا أفضل.'],
   '/ar/questions': ['أسئلة الفضاء وإجاباتها', 'كم يستغرق السفر إلى المريخ؟ وماذا يوجد داخل الثقب الأسود؟ إجابات قصيرة وواضحة عن أكثر أسئلة الفضاء شيوعًا، مع المصادر.'],
   '/ar/play/daily': ['ترتيب الكون: تحدٍّ فضائي يومي', 'لغز فضائي جديد كل يوم: رتّب خمسة كواكب أو نجوم أو اكتشافات، وحافظ على سلسلتك وشارك نتيجتك.'],
+  '/ar/half': ['نصف سمائك الآن', 'اعرف أي الكواكب والنجوم اللامعة فوق أفقك الآن، وأي نصف من الكون تخفيه الأرض عنك.'],
+  '/ar/light-now': ['الضوء الذي يصل الآن', 'كم عمر ضوء القمر والشمس والكواكب والنجوم حين يصل إليك؟ المسافات الحية للكواكب، وقيم فهرسية للنجوم.'],
+  '/ar/you-are-here': ['أنت هنا: عنوانك في الكون', 'من مدينتك إلى الأرض والنظام الشمسي ودرب التبانة حتى الكون المرئي، مع جانب النهار أو الليل لمدينتك الآن.'],
   '/ar/nebulae': ['السدم: أنواعها وأشهرها', 'سحب تولد فيها النجوم أو تموت: أنواع السدم، وكيف تضيء، وأشهرها مثل سديم الجبار.'],
   '/ar': ['HalfSPACE: استكشف الكون بالأبعاد الثلاثية', 'سافر من الأرض إلى حافة الكون المرئي، وتعرّف على الكواكب والنجوم والمجرات ببيانات حقيقية من ناسا ووكالة الفضاء الأوروبية.'],
   '/ar/solar-system': ['النظام الشمسي: الكواكب والأقمار', 'جولة في النظام الشمسي: الشمس والكواكب الثمانية والأقمار والكويكبات والمذنبات.'],
+  '/ar/planets': ['الكواكب بالترتيب وحقائق عن كل منها', 'الكواكب الثمانية من عطارد إلى نبتون: أحجامها وأبعادها وحرارتها وأقمارها، وما يميز كلًا منها.'],
+  '/ar/solar-system-moons': ['أقمار النظام الشمسي: أسماؤها وما نعرفه', 'قمر الأرض وفوبوس وآيو ويوروبا وتيتان وإنسيلادوس وترايتون وشارون: ما كل عالم منها، وكيف عرفنا ذلك.'],
+  '/ar/dwarf-planets': ['الكواكب القزمة: العوالم الخمسة المعترف بها', 'سيريس وبلوتو وهاوميا وماكيماكي وإيريس: ما الكوكب القزم، وما الذي يميز كلًا من الخمسة.'],
+  '/ar/planet-comparison': ['قارن بين الكواكب: الحجم والجاذبية والبعد', 'قارن الكواكب الثمانية في الحجم والجاذبية والحرارة واليوم والسنة، وضع أي عالمين جنبًا إلى جنب بحجميهما الحقيقيين.'],
   '/ar/missions': ['مهمات الفضاء', 'أهم مهمات استكشاف الفضاء في الماضي والحاضر.'],
   '/ar/telescopes': ['التلسكوبات: كيف تعمل وأشهرها', 'كيف تجمع التلسكوبات الضوء، وما الذي كشفه هابل وجيمس ويب وغيرهما.'],
   '/ar/glossary': ['قاموس المصطلحات الفلكية', 'شرح مبسّط لأهم مصطلحات الفلك والفضاء.'],
@@ -52,7 +60,7 @@ const ARABIC_FALLBACK = {
   '/ar/about': ['عن HalfSPACE', 'ما هو HalfSPACE ولماذا أُنشئ.'],
   '/ar/space': ['قطاع الفضاء', 'مدخل إلى مختبرات HalfSPACE وتجاربها.'],
   '/ar/quizzes': ['اختبارات الفضاء', 'اختبر معلوماتك عن الفضاء.'],
-  '/ar/historic-images': ['صور فضائية تاريخية', 'صور غيّرت نظرتنا إلى الفضاء.'],
+  '/ar/historic-images': ['أشهر صور الفضاء وقصصها', 'عشر صور غيّرت نظرة الناس إلى الكون، من شروق الأرض إلى جيمس ويب، والقصص التي وراءها.'],
   '/ar/all-pages': ['كل الصفحات', 'كل صفحات HalfSPACE بالعربية.'],
 }
 
@@ -79,7 +87,9 @@ for (const dir of routes) {
     const title = source.match(/^\s+title="([^"]+)"/m)?.[1]
     const subtitle = source.match(/^\s+subtitle="([^"]+)"/m)?.[1]
     const content = source.match(/content: "((?:[^"\\]|\\.)+)"/)?.[1]?.replace(/\\"/g, '"')
-    if (untranslated.includes(route)) {
+    const reference = findReference(route.slice(4))
+    if (reference) arabic[route] = [reference.ar.title.length < 14 ? `${reference.ar.title}: ${reference.ar.kind}` : reference.ar.title, short(reference.ar.summary)]
+    else if (untranslated.includes(route)) {
       // No Arabic title for an English page.
     } else if (ARABIC_FALLBACK[route]) arabic[route] = ARABIC_FALLBACK[route]
     else if (title && content) arabic[route] = [subtitle && `${title}: ${subtitle}`.length < 55 ? `${title}: ${subtitle}` : title, short(content)]

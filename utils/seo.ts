@@ -33,10 +33,10 @@ export function generateMetadata(config: SEOConfig): Metadata {
   const {
     title,
     description,
-    image = 'https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000136/GSFC_20171208_Archive_e000136~orig.jpg',
+    image = 'https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~large.jpg',
     url,
     type = 'website',
-    siteName = 'Space Explorer',
+    siteName = 'HalfSPACE',
     locale = 'en',
     keywords = []
   } = config
@@ -49,9 +49,9 @@ export function generateMetadata(config: SEOConfig): Metadata {
     title: fullTitle,
     description,
     keywords: keywords.length > 0 ? keywords : undefined,
-    authors: [{ name: 'Space Explorer Team' }],
-    creator: 'Space Explorer',
-    publisher: 'Space Explorer',
+    authors: [{ name: 'HalfSPACE Team' }],
+    creator: 'HalfSPACE',
+    publisher: 'HalfSPACE',
     robots: {
       index: true,
       follow: true,
@@ -154,7 +154,7 @@ export function generateArticleSchema(config: {
   const {
     title,
     description,
-    image = 'https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000136/GSFC_20171208_Archive_e000136~orig.jpg',
+    image = 'https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~large.jpg',
     url,
     author = 'HalfSPACE Team',
     datePublished,

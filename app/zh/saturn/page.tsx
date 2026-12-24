@@ -1,1 +1,8 @@
-export { default } from '@/app/saturn/page'
+import ReferencePage from '@/components/reference/ReferencePage'
+import { pageMetadata } from '@/utils/pageMetadata'
+
+export const metadata = pageMetadata('/zh/saturn')
+
+export default function Page() {
+  return <ReferencePage slug="saturn" lang="zh" />
+}

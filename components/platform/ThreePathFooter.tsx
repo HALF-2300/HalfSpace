@@ -50,7 +50,7 @@ export default function ThreePathFooter() {
         <span className="text-xs font-semibold uppercase tracking-wide text-purple-200">{t.deeper}</span>
         <span className="mt-2 text-white">{deeperLabel}</span>
       </Link>
-      <Link href={pageHref(playHref, lang)} className={card}>
+      <Link href={playHref.startsWith('/play/') && lang === 'ar' && !['/play/daily', '/play/rocket', '/play/planet', '/play/mars', '/play/station', '/play/echo', '/play/spectrum', '/play/telescope'].includes(playHref) ? playHref : pageHref(playHref, lang)} className={card}>
         <span className="text-xs font-semibold uppercase tracking-wide text-purple-200">{t.play}</span>
         <span className="mt-2 text-white">{playLabel}</span>
       </Link>

@@ -1,9 +1,8 @@
-import HistoricalImagesGallery from '@/components/HistoricalImagesGallery'
+import { FamousPage } from '@/components/reference/PicturePages'
 import { pageMetadata } from '@/utils/pageMetadata'
 
 export const metadata = pageMetadata('/historical-images')
 
-export default function HistoricalImagesPage() {
-  return <HistoricalImagesGallery />
+export default function Page() {
+  return <FamousPage lang="en" />
 }
-

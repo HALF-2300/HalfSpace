@@ -3,10 +3,10 @@ import { MYSTERIES } from '@/data/mysteries'
 import { pageHref, type Locale } from '@/lib/locale'
 
 const COPY: Record<Locale, { title: string; lead: string; all: string }> = {
-  en: { title: 'Space mysteries', lead: 'Eighteen open questions in five rooms: what is known, what is still open, and a picture with its source.', all: 'All mysteries →' },
-  ar: { title: 'ألغاز الفضاء', lead: 'ثمانية عشر سؤالًا مفتوحًا في خمس غرف: ما هو معروف، وما زال مفتوحًا، وصورة مع مصدرها.', all: 'كل الألغاز ←' },
-  es: { title: 'Misterios del espacio', lead: 'Dieciocho preguntas abiertas en cinco salas: qué se sabe, qué sigue abierto, y una imagen con su fuente.', all: 'Todos los misterios →' },
-  zh: { title: '太空之谜', lead: '五个展厅里的十八个未解问题：已知什么、仍未解决什么，以及附有来源的图片。', all: '全部谜题 →' },
+  en: { title: 'Space mysteries', lead: 'Twenty-four open questions in five rooms: what is known, what is still open, and a picture with its source.', all: 'All mysteries →' },
+  ar: { title: 'ألغاز الفضاء', lead: 'أربعة وعشرون سؤالًا مفتوحًا في خمس غرف: ما هو معروف، وما زال مفتوحًا، وصورة مع مصدرها.', all: 'كل الألغاز ←' },
+  es: { title: 'Misterios del espacio', lead: 'Veinticuatro preguntas abiertas en cinco salas: qué se sabe, qué sigue abierto, y una imagen con su fuente.', all: 'Todos los misterios →' },
+  zh: { title: '太空之谜', lead: '五个展厅里的二十四个未解问题：已知什么、仍未解决什么，以及附有来源的图片。', all: '全部谜题 →' },
 }
 
 const FEATURED = ['dark-matter', 'fast-radio-bursts', 'oumuamua', 'mars-methane']

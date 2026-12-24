@@ -54,7 +54,7 @@ export default function SubscribeModal({ isOpen, onClose, youtubeUrl = 'https://
         <div className="text-center">
           <div className="text-6xl mb-4">📺</div>
           <h2 className="text-3xl font-bold mb-4 text-gradient space-heading-glow">
-            اشترك في القناة
+            Subscribe to the channel
           </h2>
           <p className="text-gray-300 mb-6">
             Subscribe to our YouTube channel for the latest space discoveries and updates

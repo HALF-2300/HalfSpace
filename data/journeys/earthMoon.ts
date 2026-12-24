@@ -8,6 +8,7 @@ const ROCKET: [string, string] = ['NASA Glenn: The rocket equation', 'https://ww
 export const earthMoon: Journey = {
   slug: 'earth-and-moon',
   minutes: 12,
+  image: '/images/moon-near-side.jpg',
   en: {
     title: 'Land on the Moon',
     question: 'Why is it so hard to land on the Moon?',
@@ -178,6 +179,7 @@ export const earthMoon: Journey = {
     },
   ],
   next: [
+    { href: '/journeys/understanding-orbits', en: 'Understanding orbits', ar: 'كيف تعمل المدارات؟', why: { en: 'Throw a ball around the world, and find out why satellites don’t fall.', ar: 'ارمِ كرة حول العالم، واكتشف لماذا لا تسقط الأقمار الصناعية.' } },
     { href: '/play/gravity', en: 'Bend a path with gravity', ar: 'احنِ مسارًا بالجاذبية', why: { en: 'You fought gravity. Now let it do the work.', ar: 'قاومت الجاذبية، والآن دعها تعمل لصالحك.' } },
     { href: '/tools/weight-on-other-planets', en: 'Your weight on the Moon', ar: 'وزنك على القمر', why: { en: 'And how high you could jump there.', ar: 'وإلى أي ارتفاع تستطيع القفز هناك.' } },
     { href: '/questions/why-do-we-see-only-one-side-of-the-moon', en: 'Why do we see only one side of the Moon?', ar: 'لماذا نرى وجهًا واحدًا فقط من القمر؟', why: { en: 'All the Apollo landings were on it.', ar: 'كل هبوط لأبولو كان عليه.' } },

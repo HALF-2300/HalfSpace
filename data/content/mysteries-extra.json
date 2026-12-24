@@ -1,4 +1,4 @@
 {
-  "_comment": "Agent 2 overlay. Keys are mystery slugs. Empty arrays/strings hide the section.",
+  "_comment": "Agent 2 overlay. Keys are mystery slugs. The runtime reader in lib/content.ts accepts only status, relatedIds, timeline, and text. It does not read a visual field, so picture swaps cannot be made here without a code change. Flagged for review, not changed: cosmic-rays still uses the Fermi gamma-ray map; faint-young-sun still uses modern Earth; great-filter still duplicates Webb’s deep field. Planck, comet C/2018 Y1, and Europa’s ice stay as they are. Simulation stays unused.",
   "entries": {}
 }

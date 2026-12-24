@@ -8,7 +8,8 @@ type Props = { params: { slug: string } }
 export const dynamicParams = false
 export const generateStaticParams = () => MISSIONS.map((item) => ({ slug: item.slug }))
 export function generateMetadata({ params }: Props) {
-  return pageMetadata('/es/missions/' + params.slug)
+  const found = MISSIONS.find((item) => item.slug === params.slug)
+  return found ? pageMetadata('/es/missions/' + params.slug, { title: found.name.es, description: found.summary.es }) : {}
 }
 
 export default function Page({ params }: Props) {

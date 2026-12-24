@@ -1,28 +1,28 @@
 {
-  "checked": "16 December 2026",
+  "checked": "23 December 2026",
   "missions": [
     {
       "id": "juice",
       "slug": "juice",
       "agency": "ESA",
       "status": "active",
-      "launchDate": null,
-      "launchLabel": { "en": "Launched April 2023, arrives 2031", "ar": "Launched April 2023, arrives 2031", "es": "Launched April 2023, arrives 2031", "zh": "Launched April 2023, arrives 2031" },
+      "launchDate": "2023-04-14",
+      "launchLabel": { "en": "Launched 14 April 2023", "ar": "أُطلقت في 14 أبريل 2023", "es": "Lanzada el 14 de abril de 2023", "zh": "2023年4月14日发射" },
       "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Arrives 2031", "ar": "Arrives 2031", "es": "Arrives 2031", "zh": "Arrives 2031" },
+      "nextMilestoneLabel": { "en": "Earth flyby, January 2029; Jupiter arrival July 2031", "ar": "تحليق قرب الأرض في يناير 2029؛ الوصول إلى المشتري في يوليو 2031", "es": "Sobrevuelo de la Tierra en enero de 2029; llegada a Júpiter en julio de 2031", "zh": "2029年1月地球飞掠；2031年7月抵达木星" },
       "keyTargets": {
         "en": ["Ganymede", "Callisto", "Europa"],
-        "ar": ["Ganymede", "Callisto", "Europa"],
-        "es": ["Ganymede", "Callisto", "Europa"],
-        "zh": ["Ganymede", "Callisto", "Europa"]
+        "ar": ["غانيميد", "كاليستو", "أوروبا"],
+        "es": ["Ganímedes", "Calisto", "Europa"],
+        "zh": ["木卫三", "木卫四", "木卫二"]
       },
-      "officialUrl": "https://www.esa.int/Science_Exploration/Space_Science/Juice_factsheet",
-      "name": { "en": "Juice", "ar": "Juice", "es": "Juice", "zh": "Juice" },
+      "officialUrl": "https://www.esa.int/Science_Exploration/Space_Science/Juice",
+      "name": { "en": "Juice", "ar": "جوس", "es": "Juice", "zh": "木星冰卫星探测器" },
       "summary": {
-        "en": "On its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede.",
-        "ar": "On its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede.",
-        "es": "On its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede.",
-        "zh": "On its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede."
+        "en": "ESA’s Jupiter Icy Moons Explorer is on its way to study Ganymede, Callisto and Europa, and then to orbit Ganymede. ESA lists arrival at Jupiter in July 2031. The next listed flyby is Earth in January 2029; ESA does not give a day, so the countdown stays off.",
+        "ar": "مستكشف أقمار المشتري الجليدية التابع لوكالة الفضاء الأوروبية في طريقه لدراسة غانيميد وكاليستو وأوروبا، ثم للدوران حول غانيميد. تدرج الوكالة الوصول إلى المشتري في يوليو 2031. والتحليق التالي المدرج هو الأرض في يناير 2029؛ ولا تعطي الوكالة يومًا، لذلك يبقى العد التنازلي متوقفًا.",
+        "es": "El explorador de lunas heladas de Júpiter de la ESA va camino de estudiar Ganímedes, Calisto y Europa, y después de orbitar Ganímedes. La ESA indica la llegada a Júpiter en julio de 2031. El siguiente sobrevuelo listado es la Tierra en enero de 2029; la ESA no da un día, así que la cuenta atrás permanece apagada.",
+        "zh": "欧洲空间局的木星冰卫星探测器正在前往研究木卫三、木卫四和木卫二，随后将环绕木卫三。欧空局列出的抵达木星时间是 2031 年 7 月。下一个列出的飞掠是 2029 年 1 月的地球；欧空局没有给出日期，因此倒计时保持关闭。"
       }
     },
     {
@@ -30,18 +30,18 @@
       "slug": "psyche",
       "agency": "NASA",
       "status": "active",
-      "launchDate": null,
-      "launchLabel": { "en": "Launched October 2023, arrives 2029", "ar": "Launched October 2023, arrives 2029", "es": "Launched October 2023, arrives 2029", "zh": "Launched October 2023, arrives 2029" },
+      "launchDate": "2023-10-13",
+      "launchLabel": { "en": "Launched 13 October 2023", "ar": "أُطلقت في 13 أكتوبر 2023", "es": "Lanzada el 13 de octubre de 2023", "zh": "2023年10月13日发射" },
       "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Arrives 2029", "ar": "Arrives 2029", "es": "Arrives 2029", "zh": "Arrives 2029" },
-      "keyTargets": { "en": ["Asteroid Psyche"], "ar": ["Asteroid Psyche"], "es": ["Asteroid Psyche"], "zh": ["Asteroid Psyche"] },
+      "nextMilestoneLabel": { "en": "Prime mission begins August 2029", "ar": "تبدأ المهمة الأساسية في أغسطس 2029", "es": "La misión principal empieza en agosto de 2029", "zh": "主任务于 2029 年 8 月开始" },
+      "keyTargets": { "en": ["Asteroid Psyche"], "ar": ["الكويكب سايكي"], "es": ["Asteroide Psyche"], "zh": ["灵神星"] },
       "officialUrl": "https://science.nasa.gov/mission/psyche/",
-      "name": { "en": "Psyche", "ar": "Psyche", "es": "Psyche", "zh": "Psyche" },
+      "name": { "en": "Psyche", "ar": "سايكي", "es": "Psyche", "zh": "灵神星探测器" },
       "summary": {
-        "en": "Travelling to an asteroid rich in metal, which may be part of the core of a small early planet.",
-        "ar": "Travelling to an asteroid rich in metal, which may be part of the core of a small early planet.",
-        "es": "Travelling to an asteroid rich in metal, which may be part of the core of a small early planet.",
-        "zh": "Travelling to an asteroid rich in metal, which may be part of the core of a small early planet."
+        "en": "Travelling to a metal-rich asteroid that may be part of the core of an early small planet. NASA says the spacecraft will begin exploring asteroid Psyche by August 2029. No exact arrival day is published, so the countdown stays off.",
+        "ar": "في طريقها إلى كويكب غني بالمعدن قد يكون جزءًا من لب كوكب صغير مبكر. تقول ناسا إن المركبة ستبدأ استكشاف الكويكب سايكي بحلول أغسطس 2029. لا يُنشر يوم وصول محدد، لذلك يبقى العد التنازلي متوقفًا.",
+        "es": "Viaja hacia un asteroide rico en metal que puede ser parte del núcleo de un planeta pequeño temprano. La NASA dice que la nave empezará a explorar el asteroide Psyche en agosto de 2029. No hay un día exacto de llegada publicado, así que la cuenta atrás permanece apagada.",
+        "zh": "正在飞往一颗富含金属的小行星，它可能是早期小型行星核心的一部分。NASA 表示，探测器将在 2029 年 8 月开始探测灵神星。没有公布确切抵达日，因此倒计时保持关闭。"
       }
     },
     {
@@ -50,17 +50,17 @@
       "agency": "NASA",
       "status": "active",
       "launchDate": "2024-10-14",
-      "launchLabel": { "en": "Launched October 2024, arrives 2030", "ar": "Launched October 2024, arrives 2030", "es": "Launched October 2024, arrives 2030", "zh": "Launched October 2024, arrives 2030" },
-      "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Arrives 2030", "ar": "Arrives 2030", "es": "Arrives 2030", "zh": "Arrives 2030" },
-      "keyTargets": { "en": ["Europa"], "ar": ["Europa"], "es": ["Europa"], "zh": ["Europa"] },
+      "launchLabel": { "en": "Launched 14 October 2024", "ar": "أُطلقت في 14 أكتوبر 2024", "es": "Lanzada el 14 de octubre de 2024", "zh": "2024年10月14日发射" },
+      "nextMilestoneDate": "2030-04-11",
+      "nextMilestoneLabel": { "en": "Jupiter orbit insertion, 11 April 2030", "ar": "الدخول في مدار المشتري، 11 أبريل 2030", "es": "Inserción en órbita de Júpiter, 11 de abril de 2030", "zh": "2030年4月11日进入木星轨道" },
+      "keyTargets": { "en": ["Europa"], "ar": ["أوروبا"], "es": ["Europa"], "zh": ["木卫二"] },
       "officialUrl": "https://science.nasa.gov/mission/europa-clipper/",
-      "name": { "en": "Europa Clipper", "ar": "Europa Clipper", "es": "Europa Clipper", "zh": "Europa Clipper" },
+      "name": { "en": "Europa Clipper", "ar": "يوروبا كليبر", "es": "Europa Clipper", "zh": "欧罗巴快船" },
       "summary": {
-        "en": "Will fly past Europa dozens of times to learn whether the ocean under its ice could support life.",
-        "ar": "Will fly past Europa dozens of times to learn whether the ocean under its ice could support life.",
-        "es": "Will fly past Europa dozens of times to learn whether the ocean under its ice could support life.",
-        "zh": "Will fly past Europa dozens of times to learn whether the ocean under its ice could support life."
+        "en": "Will orbit Jupiter and fly past Europa dozens of times to learn whether the ocean under its ice could support life. NASA’s mission page says it reaches Jupiter in April 2030. JPL’s press kit fixes Jupiter orbit insertion on 11 April 2030.",
+        "ar": "ستدور حول المشتري وتحلق قرب أوروبا عشرات المرات لمعرفة ما إذا كان المحيط تحت جليدها يمكن أن يدعم الحياة. تقول صفحة المهمة لدى ناسا إنها تصل إلى المشتري في أبريل 2030. ويحدد ملف الصحافة لدى مختبر الدفع النفاث الدخول في مدار المشتري في 11 أبريل 2030.",
+        "es": "Orbitará Júpiter y pasará junto a Europa decenas de veces para saber si el océano bajo su hielo podría albergar vida. La página de la misión de la NASA dice que llega a Júpiter en abril de 2030. El dossier de prensa del JPL fija la inserción en órbita de Júpiter el 11 de abril de 2030.",
+        "zh": "将环绕木星，并数十次飞掠木卫二，以了解其冰层下的海洋是否可能支持生命。NASA 任务页称它将在 2030 年 4 月抵达木星。喷气推进实验室的新闻资料把进入木星轨道的日期定为 2030 年 4 月 11 日。"
       }
     },
     {
@@ -69,17 +69,17 @@
       "agency": "NASA",
       "status": "completed",
       "launchDate": null,
-      "launchLabel": { "en": "Flown in April 2026", "ar": "Flown in April 2026", "es": "Flown in April 2026", "zh": "Flown in April 2026" },
+      "launchLabel": { "en": "Flown in April 2026", "ar": "نُفذت في أبريل 2026", "es": "Voló en abril de 2026", "zh": "2026年4月飞行" },
       "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Completed", "ar": "Completed", "es": "Completed", "zh": "Completed" },
-      "keyTargets": { "en": ["Moon flyby"], "ar": ["Moon flyby"], "es": ["Moon flyby"], "zh": ["Moon flyby"] },
-      "officialUrl": "https://www.nasa.gov/mission/artemis-ii/",
-      "name": { "en": "Artemis II", "ar": "Artemis II", "es": "Artemis II", "zh": "Artemis II" },
+      "nextMilestoneLabel": { "en": "Completed", "ar": "اكتملت", "es": "Completada", "zh": "已完成" },
+      "keyTargets": { "en": ["Moon flyby"], "ar": ["تحليق حول القمر"], "es": ["Sobrevuelo de la Luna"], "zh": ["绕月飞行"] },
+      "officialUrl": "https://www.nasa.gov/humans-in-space/artemis/",
+      "name": { "en": "Artemis II", "ar": "أرتميس 2", "es": "Artemis II", "zh": "阿耳忒弥斯二号" },
       "summary": {
-        "en": "Took four astronauts around the Moon and home again.",
-        "ar": "Took four astronauts around the Moon and home again.",
-        "es": "Took four astronauts around the Moon and home again.",
-        "zh": "Took four astronauts around the Moon and home again."
+        "en": "In April 2026 Artemis II launched on a nearly 10-day voyage around the Moon, the first crewed flight of Orion. NASA’s Artemis page records the flight but does not give the launch day on the page checked, so the launch date stays blank.",
+        "ar": "في أبريل 2026 انطلقت أرتميس 2 في رحلة قاربت عشرة أيام حول القمر، وهي أول رحلة مأهولة لأوريون. تسجل صفحة أرتميس لدى ناسا الرحلة لكنها لا تعطي يوم الإطلاق في الصفحة التي روجعت، لذلك يبقى تاريخ الإطلاق فارغًا.",
+        "es": "En abril de 2026 Artemis II despegó en un viaje de casi 10 días alrededor de la Luna, el primer vuelo tripulado de Orión. La página Artemis de la NASA registra el vuelo, pero no da el día de lanzamiento en la página revisada, así que la fecha de lanzamiento queda en blanco.",
+        "zh": "2026 年 4 月，阿耳忒弥斯二号启程，进行了近 10 天的绕月飞行，这是猎户座飞船的首次载人飞行。NASA 的阿耳忒弥斯页面记录了这次飞行，但所核对的页面没有给出发射日，因此发射日期留空。"
       }
     },
     {
@@ -88,17 +88,17 @@
       "agency": "NASA",
       "status": "active",
       "launchDate": "2026-08-30",
-      "launchLabel": { "en": "Launched August 2026", "ar": "Launched August 2026", "es": "Launched August 2026", "zh": "Launched August 2026" },
-      "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Science operations", "ar": "Science operations", "es": "Science operations", "zh": "Science operations" },
-      "keyTargets": { "en": ["Dark energy", "Exoplanets", "Galaxies"], "ar": ["Dark energy", "Exoplanets", "Galaxies"], "es": ["Dark energy", "Exoplanets", "Galaxies"], "zh": ["Dark energy", "Exoplanets", "Galaxies"] },
-      "officialUrl": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/",
-      "name": { "en": "Nancy Grace Roman Space Telescope", "ar": "Nancy Grace Roman Space Telescope", "es": "Nancy Grace Roman Space Telescope", "zh": "Nancy Grace Roman Space Telescope" },
+      "launchLabel": { "en": "Launched 30 August 2026", "ar": "أُطلق في 30 أغسطس 2026", "es": "Lanzado el 30 de agosto de 2026", "zh": "2026年8月30日发射" },
+      "nextMilestoneDate": "2027-01-01",
+      "nextMilestoneLabel": { "en": "Science operations begin, 1 January 2027", "ar": "تبدأ العمليات العلمية في 1 يناير 2027", "es": "Las operaciones científicas empiezan el 1 de enero de 2027", "zh": "2027年1月1日开始科学运行" },
+      "keyTargets": { "en": ["Dark energy", "Exoplanets", "Galaxies"], "ar": ["الطاقة المظلمة", "الكواكب الخارجية", "المجرات"], "es": ["Energía oscura", "Exoplanetas", "Galaxias"], "zh": ["暗能量", "系外行星", "星系"] },
+      "officialUrl": "https://science.nasa.gov/mission/roman-space-telescope/",
+      "name": { "en": "Nancy Grace Roman Space Telescope", "ar": "تلسكوب نانسي غريس رومان الفضائي", "es": "Telescopio espacial Nancy Grace Roman", "zh": "南希·格蕾丝·罗曼空间望远镜" },
       "summary": {
-        "en": "Takes wide, sharp infrared pictures of the sky.",
-        "ar": "Takes wide, sharp infrared pictures of the sky.",
-        "es": "Takes wide, sharp infrared pictures of the sky.",
-        "zh": "Takes wide, sharp infrared pictures of the sky."
+        "en": "A wide-field infrared observatory. ESA’s Roman page says it launched on 30 August 2026. STScI says science operations formally start on 1 January 2027.",
+        "ar": "مرصد يعمل بالأشعة تحت الحمراء بمجال رؤية واسع. تقول صفحة رومان لدى وكالة الفضاء الأوروبية إنه أُطلق في 30 أغسطس 2026. ويقول معهد علوم تلسكوب الفضاء إن العمليات العلمية تبدأ رسميًا في 1 يناير 2027.",
+        "es": "Un observatorio infrarrojo de campo amplio. La página de Roman de la ESA dice que se lanzó el 30 de agosto de 2026. El STScI dice que las operaciones científicas empiezan formalmente el 1 de enero de 2027.",
+        "zh": "一台宽视场红外天文台。欧空局的罗曼页面称它于 2026 年 8 月 30 日发射。空间望远镜科学研究所称，科学运行于 2027 年 1 月 1 日正式开始。"
       }
     },
     {
@@ -107,17 +107,17 @@
       "agency": "NASA",
       "status": "planned",
       "launchDate": null,
-      "launchLabel": { "en": "Planned for 2027", "ar": "Planned for 2027", "es": "Planned for 2027", "zh": "Planned for 2027" },
+      "launchLabel": { "en": "Planned for 2027", "ar": "مخطط لها في 2027", "es": "Prevista para 2027", "zh": "计划于 2027 年" },
       "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Planned for 2027", "ar": "Planned for 2027", "es": "Planned for 2027", "zh": "Planned for 2027" },
-      "keyTargets": { "en": ["Earth orbit"], "ar": ["Earth orbit"], "es": ["Earth orbit"], "zh": ["Earth orbit"] },
-      "officialUrl": "https://www.nasa.gov/mission/artemis-iii/",
-      "name": { "en": "Artemis III", "ar": "Artemis III", "es": "Artemis III", "zh": "Artemis III" },
+      "nextMilestoneLabel": { "en": "Planned for 2027; no launch day published", "ar": "مخطط لها في 2027؛ لا يوم إطلاق منشور", "es": "Prevista para 2027; no hay día de lanzamiento publicado", "zh": "计划于 2027 年；尚未公布发射日" },
+      "keyTargets": { "en": ["Earth orbit"], "ar": ["مدار الأرض"], "es": ["Órbita terrestre"], "zh": ["地球轨道"] },
+      "officialUrl": "https://www.nasa.gov/humans-in-space/artemis/",
+      "name": { "en": "Artemis III", "ar": "أرتميس 3", "es": "Artemis III", "zh": "阿耳忒弥斯三号" },
       "summary": {
-        "en": "A crew will practise docking with the new Moon landers while still close to home. It is no longer planned to land.",
-        "ar": "A crew will practise docking with the new Moon landers while still close to home. It is no longer planned to land.",
-        "es": "A crew will practise docking with the new Moon landers while still close to home. It is no longer planned to land.",
-        "zh": "A crew will practise docking with the new Moon landers while still close to home. It is no longer planned to land."
+        "en": "NASA says Artemis III will launch in 2027 as a demonstration in low Earth orbit, to test rendezvous and docking between Orion and commercial lunar landers. It is no longer planned to land on the Moon. No exact launch date is published, so the countdown stays off.",
+        "ar": "تقول ناسا إن أرتميس 3 ستنطلق في 2027 كمهمة تجريبية في مدار أرضي منخفض، لاختبار الالتقاء والالتحام بين أوريون ومركبات الهبوط القمرية التجارية. لم تعد مخططة للهبوط على القمر. لا يوجد تاريخ إطلاق محدد منشور، لذلك يبقى العد التنازلي متوقفًا.",
+        "es": "La NASA dice que Artemis III se lanzará en 2027 como una demostración en órbita baja terrestre, para probar el encuentro y el acoplamiento entre Orión y los módulos de alunizaje comerciales. Ya no está prevista para aterrizar en la Luna. No hay una fecha exacta de lanzamiento publicada, así que la cuenta atrás permanece apagada.",
+        "zh": "NASA 表示，阿耳忒弥斯三号将于 2027 年发射，作为近地轨道演示任务，测试猎户座飞船与商业登月器之间的交会和对接。它已不再计划登陆月球。没有公布确切发射日期，因此倒计时保持关闭。"
       }
     },
     {
@@ -126,17 +126,17 @@
       "agency": "NASA",
       "status": "planned",
       "launchDate": null,
-      "launchLabel": { "en": "Planned for 2028", "ar": "Planned for 2028", "es": "Planned for 2028", "zh": "Planned for 2028" },
+      "launchLabel": { "en": "Planned for 2028", "ar": "مخطط لها في 2028", "es": "Prevista para 2028", "zh": "计划于 2028 年" },
       "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Planned for 2028", "ar": "Planned for 2028", "es": "Planned for 2028", "zh": "Planned for 2028" },
-      "keyTargets": { "en": ["Moon south pole"], "ar": ["Moon south pole"], "es": ["Moon south pole"], "zh": ["Moon south pole"] },
-      "officialUrl": "https://www.nasa.gov/mission/artemis-iv/",
-      "name": { "en": "Artemis IV", "ar": "Artemis IV", "es": "Artemis IV", "zh": "Artemis IV" },
+      "nextMilestoneLabel": { "en": "Planned for 2028; no launch day published", "ar": "مخطط لها في 2028؛ لا يوم إطلاق منشور", "es": "Prevista para 2028; no hay día de lanzamiento publicado", "zh": "计划于 2028 年；尚未公布发射日" },
+      "keyTargets": { "en": ["Moon south pole"], "ar": ["القطب الجنوبي للقمر"], "es": ["Polo sur de la Luna"], "zh": ["月球南极"] },
+      "officialUrl": "https://www.nasa.gov/humans-in-space/artemis/",
+      "name": { "en": "Artemis IV", "ar": "أرتميس 4", "es": "Artemis IV", "zh": "阿耳忒弥斯四号" },
       "summary": {
-        "en": "Planned as the first landing of people on the Moon since 1972.",
-        "ar": "Planned as the first landing of people on the Moon since 1972.",
-        "es": "Planned as the first landing of people on the Moon since 1972.",
-        "zh": "Planned as the first landing of people on the Moon since 1972."
+        "en": "NASA says the first crewed Moon landing under Artemis will take place in 2028, and its architecture note says the aim is to explore the lunar south pole. No launch day is published, so the countdown stays off.",
+        "ar": "تقول ناسا إن أول هبوط مأهول على القمر ضمن أرتميس سيتم في 2028، وتقول مذكرة بنيتها إن الهدف استكشاف القطب الجنوبي للقمر. لا يوجد يوم إطلاق منشور، لذلك يبقى العد التنازلي متوقفًا.",
+        "es": "La NASA dice que el primer alunizaje tripulado de Artemis tendrá lugar en 2028, y su nota de arquitectura dice que el objetivo es explorar el polo sur lunar. No hay un día de lanzamiento publicado, así que la cuenta atrás permanece apagada.",
+        "zh": "NASA 表示，阿耳忒弥斯计划的首次载人登月将在 2028 年进行，其架构说明称目标是探索月球南极。没有公布发射日，因此倒计时保持关闭。"
       }
     },
     {
@@ -145,36 +145,36 @@
       "agency": "NASA",
       "status": "planned",
       "launchDate": null,
-      "launchLabel": { "en": "Planned for July 2028, arrives 2034", "ar": "Planned for July 2028, arrives 2034", "es": "Planned for July 2028, arrives 2034", "zh": "Planned for July 2028, arrives 2034" },
+      "launchLabel": { "en": "No earlier than July 2028", "ar": "ليس قبل يوليو 2028", "es": "No antes de julio de 2028", "zh": "不早于 2028 年 7 月" },
       "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Planned for July 2028", "ar": "Planned for July 2028", "es": "Planned for July 2028", "zh": "Planned for July 2028" },
-      "keyTargets": { "en": ["Titan"], "ar": ["Titan"], "es": ["Titan"], "zh": ["Titan"] },
+      "nextMilestoneLabel": { "en": "Launch window 5–25 July 2028; no single launch day", "ar": "نافذة الإطلاق من 5 إلى 25 يوليو 2028؛ لا يوم إطلاق واحد", "es": "Ventana de lanzamiento del 5 al 25 de julio de 2028; no hay un solo día de lanzamiento", "zh": "发射窗口为 2028 年 7 月 5 日至 25 日；没有单一发射日" },
+      "keyTargets": { "en": ["Titan"], "ar": ["تيتان"], "es": ["Titán"], "zh": ["土卫六"] },
       "officialUrl": "https://science.nasa.gov/mission/dragonfly/",
-      "name": { "en": "Dragonfly", "ar": "Dragonfly", "es": "Dragonfly", "zh": "Dragonfly" },
+      "name": { "en": "Dragonfly", "ar": "دراغونفلاي", "es": "Dragonfly", "zh": "蜻蜓号" },
       "summary": {
-        "en": "A car-sized drone with eight rotors that will fly from place to place in Titan’s thick air.",
-        "ar": "A car-sized drone with eight rotors that will fly from place to place in Titan’s thick air.",
-        "es": "A car-sized drone with eight rotors that will fly from place to place in Titan’s thick air.",
-        "zh": "A car-sized drone with eight rotors that will fly from place to place in Titan’s thick air."
+        "en": "A rotorcraft that will fly from place to place in Titan’s thick air. NASA’s mission page says launch is no earlier than July 2028 and arrival is late 2034. NASA’s launch-services release gives a window of 5 to 25 July 2028, not a single day, so the countdown stays off.",
+        "ar": "مركبة دوّارة ستطير من مكان إلى آخر في هواء تيتان الكثيف. تقول صفحة المهمة لدى ناسا إن الإطلاق ليس قبل يوليو 2028 والوصول في أواخر 2034. ويعطي بيان خدمات الإطلاق نافذة من 5 إلى 25 يوليو 2028، لا يومًا واحدًا، لذلك يبقى العد التنازلي متوقفًا.",
+        "es": "Un giroavión que volará de un lugar a otro en el aire denso de Titán. La página de la misión de la NASA dice que el lanzamiento no será antes de julio de 2028 y la llegada a finales de 2034. El comunicado de servicios de lanzamiento da una ventana del 5 al 25 de julio de 2028, no un solo día, así que la cuenta atrás permanece apagada.",
+        "zh": "一架旋翼飞行器，将在土卫六浓厚的大气中从一个地点飞到另一个地点。NASA 任务页称发射不早于 2028 年 7 月，抵达时间为 2034 年末。NASA 的发射服务公告给出的窗口是 2028 年 7 月 5 日至 25 日，不是单一日期，因此倒计时保持关闭。"
       }
     },
     {
       "id": "tianwen-3",
       "slug": "tianwen-3",
-      "agency": "China",
+      "agency": "CNSA",
       "status": "planned",
       "launchDate": null,
-      "launchLabel": { "en": "Planned for 2028", "ar": "Planned for 2028", "es": "Planned for 2028", "zh": "Planned for 2028" },
+      "launchLabel": { "en": "Planned around 2028", "ar": "مخطط لها نحو 2028", "es": "Prevista hacia 2028", "zh": "计划于 2028 年前后" },
       "nextMilestoneDate": null,
-      "nextMilestoneLabel": { "en": "Planned for 2028", "ar": "Planned for 2028", "es": "Planned for 2028", "zh": "Planned for 2028" },
-      "keyTargets": { "en": ["Mars sample return"], "ar": ["Mars sample return"], "es": ["Mars sample return"], "zh": ["Mars sample return"] },
-      "officialUrl": "https://www.planetary.org/space-missions/mars-sample-return",
-      "name": { "en": "Tianwen-3", "ar": "Tianwen-3", "es": "Tianwen-3", "zh": "Tianwen-3" },
+      "nextMilestoneLabel": { "en": "Launch around 2028; no launch day published", "ar": "الإطلاق نحو 2028؛ لا يوم إطلاق منشور", "es": "Lanzamiento hacia 2028; no hay día de lanzamiento publicado", "zh": "计划于 2028 年前后发射；尚未公布发射日" },
+      "keyTargets": { "en": ["Mars sample return"], "ar": ["إعادة عينات من المريخ"], "es": ["Retorno de muestras de Marte"], "zh": ["火星采样返回"] },
+      "officialUrl": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10743241/content.html",
+      "name": { "en": "Tianwen-3", "ar": "تيانوين-3", "es": "Tianwen-3", "zh": "天问三号" },
       "summary": {
-        "en": "Aims to bring the first samples from Mars to Earth, around 2031.",
-        "ar": "Aims to bring the first samples from Mars to Earth, around 2031.",
-        "es": "Aims to bring the first samples from Mars to Earth, around 2031.",
-        "zh": "Aims to bring the first samples from Mars to Earth, around 2031."
+        "en": "China’s Mars sample-return mission. CNSA says it will launch around 2028 and return samples to Earth around 2031. No launch day is published, so the countdown stays off.",
+        "ar": "مهمة الصين لإعادة عينات من المريخ. تقول إدارة الفضاء الوطنية الصينية إنها ستُطلق نحو 2028 وتعيد العينات إلى الأرض نحو 2031. لا يوجد يوم إطلاق منشور، لذلك يبقى العد التنازلي متوقفًا.",
+        "es": "La misión china de retorno de muestras de Marte. La CNSA dice que se lanzará hacia 2028 y devolverá muestras a la Tierra hacia 2031. No hay un día de lanzamiento publicado, así que la cuenta atrás permanece apagada.",
+        "zh": "中国的火星采样返回任务。国家航天局表示将于 2028 年前后发射，并在 2031 年前后把样品送回地球。没有公布发射日，因此倒计时保持关闭。"
       }
     }
   ]

@@ -1,21 +1,213 @@
 {
-  "_comment": "Seeded from the existing glossary UI. Agent 2 should add sources and ES/ZH.",
+  "_comment": "Glossary terms aligned with the site reference summaries. Checked 23 December 2026. Spanish and Chinese definitions are localized; Arabic was already present and was kept where it matched the reference.",
   "terms": [
-    { "id": "light-year", "slug": "light-year", "aliases": ["light year", "light-year", "سنة ضوئية"], "sources": [], "term": { "en": "Light Year", "ar": "سنة ضوئية", "es": "Light Year", "zh": "Light Year" }, "definition": { "en": "The distance light travels in one year, about 9.46 trillion kilometers", "ar": "المسافة التي يقطعها الضوء في سنة واحدة، حوالي 9.46 تريليون كيلومتر", "es": "The distance light travels in one year, about 9.46 trillion kilometers", "zh": "The distance light travels in one year, about 9.46 trillion kilometers" } },
-    { "id": "spectrum", "slug": "spectrum", "aliases": ["spectrum", "طيف"], "sources": [], "term": { "en": "Spectrum", "ar": "طيف", "es": "Spectrum", "zh": "Spectrum" }, "definition": { "en": "The range of wavelengths of electromagnetic radiation", "ar": "مجموعة أطوال موجات الإشعاع الكهرومغناطيسي", "es": "The range of wavelengths of electromagnetic radiation", "zh": "The range of wavelengths of electromagnetic radiation" } },
-    { "id": "redshift", "slug": "redshift", "aliases": ["redshift", "انزياح أحمر"], "sources": [], "term": { "en": "Redshift", "ar": "انزياح أحمر", "es": "Redshift", "zh": "Redshift" }, "definition": { "en": "The increase in wavelength of light from distant objects, indicating they are moving away", "ar": "زيادة طول موجة الضوء من الأجسام البعيدة، مما يشير إلى أنها تبتعد", "es": "The increase in wavelength of light from distant objects, indicating they are moving away", "zh": "The increase in wavelength of light from distant objects, indicating they are moving away" } },
-    { "id": "nebula", "slug": "nebula", "aliases": ["nebula", "سديم"], "sources": [], "term": { "en": "Nebula", "ar": "سديم", "es": "Nebula", "zh": "Nebula" }, "definition": { "en": "A cloud of gas and dust in space, where stars are born", "ar": "سحابة من الغاز والغبار في الفضاء، حيث تولد النجوم", "es": "A cloud of gas and dust in space, where stars are born", "zh": "A cloud of gas and dust in space, where stars are born" } },
-    { "id": "exoplanet", "slug": "exoplanet", "aliases": ["exoplanet", "كوكب خارجي"], "sources": [], "term": { "en": "Exoplanet", "ar": "كوكب خارجي", "es": "Exoplanet", "zh": "Exoplanet" }, "definition": { "en": "A planet that orbits a star outside our solar system", "ar": "كوكب يدور حول نجم خارج نظامنا الشمسي", "es": "A planet that orbits a star outside our solar system", "zh": "A planet that orbits a star outside our solar system" } },
-    { "id": "black-hole", "slug": "black-hole", "aliases": ["black hole", "ثقب أسود"], "sources": [], "term": { "en": "Black Hole", "ar": "ثقب أسود", "es": "Black Hole", "zh": "Black Hole" }, "definition": { "en": "A region of space where gravity is so strong that nothing can escape", "ar": "منطقة في الفضاء حيث الجاذبية قوية جداً لدرجة أن لا شيء يمكنه الهروب", "es": "A region of space where gravity is so strong that nothing can escape", "zh": "A region of space where gravity is so strong that nothing can escape" } },
-    { "id": "event-horizon", "slug": "event-horizon", "aliases": ["event horizon", "أفق الحدث"], "sources": [], "term": { "en": "Event Horizon", "ar": "أفق الحدث", "es": "Event Horizon", "zh": "Event Horizon" }, "definition": { "en": "The boundary around a black hole beyond which nothing can escape", "ar": "الحدود حول الثقب الأسود التي بعدها لا شيء يمكنه الهروب", "es": "The boundary around a black hole beyond which nothing can escape", "zh": "The boundary around a black hole beyond which nothing can escape" } },
-    { "id": "supernova", "slug": "supernova", "aliases": ["supernova", "مستعر أعظم"], "sources": [], "term": { "en": "Supernova", "ar": "مستعر أعظم", "es": "Supernova", "zh": "Supernova" }, "definition": { "en": "The explosive death of a massive star", "ar": "الموت الانفجاري لنجم ضخم", "es": "The explosive death of a massive star", "zh": "The explosive death of a massive star" } },
-    { "id": "galaxy", "slug": "galaxy", "aliases": ["galaxy", "مجرة"], "sources": [], "term": { "en": "Galaxy", "ar": "مجرة", "es": "Galaxy", "zh": "Galaxy" }, "definition": { "en": "A massive system of stars, gas, dust, and dark matter held together by gravity", "ar": "نظام ضخم من النجوم والغاز والغبار والمادة المظلمة متماسك بالجاذبية", "es": "A massive system of stars, gas, dust, and dark matter held together by gravity", "zh": "A massive system of stars, gas, dust, and dark matter held together by gravity" } },
-    { "id": "asteroid", "slug": "asteroid", "aliases": ["asteroid", "كويكب"], "sources": [], "term": { "en": "Asteroid", "ar": "كويكب", "es": "Asteroid", "zh": "Asteroid" }, "definition": { "en": "A rocky object orbiting the Sun, smaller than a planet", "ar": "جسم صخري يدور حول الشمس، أصغر من الكوكب", "es": "A rocky object orbiting the Sun, smaller than a planet", "zh": "A rocky object orbiting the Sun, smaller than a planet" } },
-    { "id": "comet", "slug": "comet", "aliases": ["comet", "مذنب"], "sources": [], "term": { "en": "Comet", "ar": "مذنب", "es": "Comet", "zh": "Comet" }, "definition": { "en": "An icy body that releases gas and dust, forming a tail when near the Sun", "ar": "جسم جليدي يطلق الغاز والغبار، مكوناً ذيلاً عند اقترابه من الشمس", "es": "An icy body that releases gas and dust, forming a tail when near the Sun", "zh": "An icy body that releases gas and dust, forming a tail when near the Sun" } },
-    { "id": "orbit", "slug": "orbit", "aliases": ["orbit", "مدار"], "sources": [], "term": { "en": "Orbit", "ar": "مدار", "es": "Orbit", "zh": "Orbit" }, "definition": { "en": "The path an object takes around another object due to gravity", "ar": "المسار الذي يسلكه جسم حول جسم آخر بسبب الجاذبية", "es": "The path an object takes around another object due to gravity", "zh": "The path an object takes around another object due to gravity" } },
-    { "id": "solar-system", "slug": "solar-system", "aliases": ["solar system", "نظام شمسي"], "sources": [], "term": { "en": "Solar System", "ar": "نظام شمسي", "es": "Solar System", "zh": "Solar System" }, "definition": { "en": "The Sun and all objects that orbit it, including planets, moons, asteroids, and comets", "ar": "الشمس وجميع الأجسام التي تدور حولها، بما في ذلك الكواكب والأقمار والكويكبات والمذنبات", "es": "The Sun and all objects that orbit it, including planets, moons, asteroids, and comets", "zh": "The Sun and all objects that orbit it, including planets, moons, asteroids, and comets" } },
-    { "id": "cmb", "slug": "cosmic-microwave-background", "aliases": ["cosmic microwave background", "CMB"], "sources": [], "term": { "en": "Cosmic Microwave Background", "ar": "إشعاع الخلفية الكوني", "es": "Cosmic Microwave Background", "zh": "Cosmic Microwave Background" }, "definition": { "en": "The leftover radiation from the Big Bang, visible as microwave light", "ar": "الإشعاع المتبقي من الانفجار العظيم، مرئي كضوء ميكروويف", "es": "The leftover radiation from the Big Bang, visible as microwave light", "zh": "The leftover radiation from the Big Bang, visible as microwave light" } },
-    { "id": "dark-matter", "slug": "dark-matter", "aliases": ["dark matter", "مادة مظلمة"], "sources": [], "term": { "en": "Dark Matter", "ar": "مادة مظلمة", "es": "Dark Matter", "zh": "Dark Matter" }, "definition": { "en": "Invisible matter that makes up about 27% of the universe", "ar": "مادة غير مرئية تشكل حوالي 27% من الكون", "es": "Invisible matter that makes up about 27% of the universe", "zh": "Invisible matter that makes up about 27% of the universe" } },
-    { "id": "dark-energy", "slug": "dark-energy", "aliases": ["dark energy", "طاقة مظلمة"], "sources": [], "term": { "en": "Dark Energy", "ar": "طاقة مظلمة", "es": "Dark Energy", "zh": "Dark Energy" }, "definition": { "en": "A mysterious force causing the universe to expand faster", "ar": "قوة غامضة تسبب توسع الكون بشكل أسرع", "es": "A mysterious force causing the universe to expand faster", "zh": "A mysterious force causing the universe to expand faster" } }
+    {
+      "id": "light-year",
+      "slug": "light-year",
+      "aliases": ["light year", "light-year", "سنة ضوئية", "año luz", "光年"],
+      "sources": [{ "name": "NASA: Universe glossary", "url": "https://science.nasa.gov/universe/glossary/" }, { "name": "NASA Space Place: What is a light-year?", "url": "https://spaceplace.nasa.gov/light-year/en/" }],
+      "term": { "en": "Light year", "ar": "سنة ضوئية", "es": "Año luz", "zh": "光年" },
+      "definition": {
+        "en": "The distance light travels in one year, about 9.5 trillion kilometres. It is a unit of distance, not of time.",
+        "ar": "المسافة التي يقطعها الضوء في سنة واحدة، حوالي 9.5 تريليون كيلومتر. وهي وحدة مسافة وليست وحدة زمن.",
+        "es": "La distancia que recorre la luz en un año, unos 9,5 billones de kilómetros. Es una unidad de distancia, no de tiempo.",
+        "zh": "光在一年中走过的距离，约 9.5 万亿千米。它是距离单位，不是时间单位。"
+      }
+    },
+    {
+      "id": "spectrum",
+      "slug": "spectrum",
+      "aliases": ["spectrum", "طيف", "espectro", "光谱"],
+      "sources": [{ "name": "NASA: Universe glossary", "url": "https://science.nasa.gov/universe/glossary/" }, { "name": "NASA: The electromagnetic spectrum", "url": "https://science.nasa.gov/ems/" }],
+      "term": { "en": "Spectrum", "ar": "طيف", "es": "Espectro", "zh": "光谱" },
+      "definition": {
+        "en": "The range of wavelengths of electromagnetic radiation, from radio waves to gamma rays. Visible light is only a narrow part of it.",
+        "ar": "مجموعة أطوال موجات الإشعاع الكهرومغناطيسي، من موجات الراديو إلى أشعة غاما. والضوء المرئي جزء ضيق منها فقط.",
+        "es": "El conjunto de longitudes de onda de la radiación electromagnética, desde las ondas de radio hasta los rayos gamma. La luz visible es solo una franja estrecha.",
+        "zh": "电磁辐射的波长范围，从射电波到伽马射线。可见光只是其中很窄的一段。"
+      }
+    },
+    {
+      "id": "redshift",
+      "slug": "redshift",
+      "aliases": ["redshift", "انزياح أحمر", "corrimiento al rojo", "红移"],
+      "sources": [{ "name": "NASA: Universe glossary", "url": "https://science.nasa.gov/universe/glossary/" }],
+      "term": { "en": "Redshift", "ar": "انزياح أحمر", "es": "Corrimiento al rojo", "zh": "红移" },
+      "definition": {
+        "en": "An increase in the wavelength of light. For distant galaxies it is caused mainly by the expansion of space, which stretches the light on its way to us.",
+        "ar": "زيادة طول موجة الضوء. وبالنسبة إلى المجرات البعيدة يكون سببها أساسًا تمدد الفضاء، الذي يمط الضوء في طريقه إلينا.",
+        "es": "Un aumento de la longitud de onda de la luz. En las galaxias lejanas lo causa sobre todo la expansión del espacio, que estira la luz en su camino hacia nosotros.",
+        "zh": "光的波长变长。对遥远星系来说，主要原因是空间膨胀，光在传来的路上被拉长。"
+      }
+    },
+    {
+      "id": "nebula",
+      "slug": "nebula",
+      "aliases": ["nebula", "سديم", "nebulosa", "星云"],
+      "sources": [{ "name": "NASA: Decoding nebulae", "url": "https://science.nasa.gov/universe/stories/quick-reads/decoding-nebulae/" }],
+      "term": { "en": "Nebula", "ar": "سديم", "es": "Nebulosa", "zh": "星云" },
+      "definition": {
+        "en": "A cloud of gas and dust, mostly hydrogen and helium. Some nebulae are nurseries where stars form. Others are gas thrown off by dying stars, or the remains of a supernova.",
+        "ar": "سحابة من الغاز والغبار، معظمها هيدروجين وهيليوم. بعض السدم حضانات تولد فيها النجوم. وأخرى غاز تقذفه نجوم تحتضر، أو بقايا مستعر أعظم.",
+        "es": "Una nube de gas y polvo, sobre todo hidrógeno y helio. Algunas nebulosas son cunas donde se forman estrellas. Otras son el gas que lanzan estrellas moribundas, o los restos de una supernova.",
+        "zh": "一团气体和尘埃云，主要是氢和氦。有些星云是恒星形成的摇篮。另一些是垂死恒星抛出的气体，或超新星的残骸。"
+      }
+    },
+    {
+      "id": "exoplanet",
+      "slug": "exoplanet",
+      "aliases": ["exoplanet", "كوكب خارجي", "exoplaneta", "系外行星"],
+      "sources": [{ "name": "NASA: 6,000 planets outside our Solar System", "url": "https://www.nasa.gov/universe/exoplanets/nasas-tally-of-planets-outside-our-solar-system-reaches-6000/" }],
+      "term": { "en": "Exoplanet", "ar": "كوكب خارجي", "es": "Exoplaneta", "zh": "系外行星" },
+      "definition": {
+        "en": "A planet that orbits a star other than the Sun. More than 6,000 are known.",
+        "ar": "كوكب يدور حول نجم غير الشمس. نعرف منها أكثر من 6,000.",
+        "es": "Un planeta que gira alrededor de una estrella distinta del Sol. Se conocen más de 6.000.",
+        "zh": "绕太阳以外恒星运行的行星。已知的超过 6,000 颗。"
+      }
+    },
+    {
+      "id": "black-hole",
+      "slug": "black-hole",
+      "aliases": ["black hole", "ثقب أسود", "agujero negro", "黑洞"],
+      "sources": [{ "name": "NASA: Black holes", "url": "https://science.nasa.gov/universe/black-holes/" }],
+      "term": { "en": "Black hole", "ar": "ثقب أسود", "es": "Agujero negro", "zh": "黑洞" },
+      "definition": {
+        "en": "A region where gravity is so strong that nothing that enters can come out, not even light. It has no surface.",
+        "ar": "منطقة تبلغ فيها الجاذبية من القوة ما يمنع أي شيء يدخلها من الخروج، حتى الضوء. ليس لها سطح.",
+        "es": "Una región donde la gravedad es tan fuerte que nada de lo que entra puede salir, ni siquiera la luz. No tiene superficie.",
+        "zh": "一个引力强到任何进入的东西都无法出来的区域，连光也不例外。它没有表面。"
+      }
+    },
+    {
+      "id": "event-horizon",
+      "slug": "event-horizon",
+      "aliases": ["event horizon", "أفق الحدث", "horizonte de sucesos", "事件视界"],
+      "sources": [{ "name": "NASA: Universe glossary", "url": "https://science.nasa.gov/universe/glossary/" }, { "name": "NASA: Black holes", "url": "https://science.nasa.gov/universe/black-holes/" }],
+      "term": { "en": "Event horizon", "ar": "أفق الحدث", "es": "Horizonte de sucesos", "zh": "事件视界" },
+      "definition": {
+        "en": "The edge of a black hole: the point of no return, beyond which nothing can escape.",
+        "ar": "حافة الثقب الأسود: نقطة اللاعودة، التي بعدها لا شيء يمكنه الهروب.",
+        "es": "El borde de un agujero negro: el punto de no retorno, más allá del cual nada puede escapar.",
+        "zh": "黑洞的边缘：有去无回的那一点，越过之后没有任何东西能够逃出。"
+      }
+    },
+    {
+      "id": "supernova",
+      "slug": "supernova",
+      "aliases": ["supernova", "مستعر أعظم", "supernova", "超新星"],
+      "sources": [{ "name": "NASA: Universe glossary", "url": "https://science.nasa.gov/universe/glossary/" }],
+      "term": { "en": "Supernova", "ar": "مستعر أعظم", "es": "Supernova", "zh": "超新星" },
+      "definition": {
+        "en": "The explosive end of a star. A massive star can collapse and explode; a white dwarf can explode if it gains too much mass.",
+        "ar": "النهاية الانفجارية لنجم. قد ينهار نجم ضخم وينفجر، وقد ينفجر قزم أبيض إذا اكتسب كتلة زائدة.",
+        "es": "El final explosivo de una estrella. Una estrella masiva puede colapsar y explotar; una enana blanca puede explotar si gana demasiada masa.",
+        "zh": "恒星的爆炸结局。大质量恒星可能坍缩并爆发；白矮星如果获得过多质量也可能爆发。"
+      }
+    },
+    {
+      "id": "galaxy",
+      "slug": "galaxy",
+      "aliases": ["galaxy", "مجرة", "galaxia", "星系"],
+      "sources": [{ "name": "NASA: Galaxies", "url": "https://science.nasa.gov/universe/galaxies/" }],
+      "term": { "en": "Galaxy", "ar": "مجرة", "es": "Galaxia", "zh": "星系" },
+      "definition": {
+        "en": "A great collection of stars, gas and dust held together by gravity, with far more mass that we cannot see.",
+        "ar": "تجمع هائل من النجوم والغاز والغبار تمسكه الجاذبية، ومعه كتلة أكبر بكثير لا نراها.",
+        "es": "Una gran colección de estrellas, gas y polvo sujeta por la gravedad, con mucha más masa que no podemos ver.",
+        "zh": "由引力维系的大量恒星、气体和尘埃的集合，还有多得多我们看不见的质量。"
+      }
+    },
+    {
+      "id": "asteroid",
+      "slug": "asteroid",
+      "aliases": ["asteroid", "كويكب", "asteroide", "小行星"],
+      "sources": [{ "name": "NASA: Asteroids", "url": "https://science.nasa.gov/solar-system/asteroids/" }],
+      "term": { "en": "Asteroid", "ar": "كويكب", "es": "Asteroide", "zh": "小行星" },
+      "definition": {
+        "en": "A rocky leftover from the formation of the Solar System. Most orbit the Sun between Mars and Jupiter. Ceres is now treated as a dwarf planet, so Vesta is listed as the largest asteroid.",
+        "ar": "بقايا صخرية من تكوّن النظام الشمسي. يدور معظمها حول الشمس بين المريخ والمشتري. وتُعامل سيريس الآن كوكبًا قزمًا، لذا تُدرج فيستا أكبر كويكب.",
+        "es": "Un resto rocoso de la formación del Sistema Solar. La mayoría orbitan el Sol entre Marte y Júpiter. La NASA trata ahora a Ceres como planeta enano, así que Vesta figura como el asteroide más grande.",
+        "zh": "太阳系形成时留下的岩石残余。大多数在火星与木星之间绕太阳运行。NASA 现在把谷神星当作矮行星，所以灶神星被列为最大的小行星。"
+      }
+    },
+    {
+      "id": "comet",
+      "slug": "comet",
+      "aliases": ["comet", "مذنب", "cometa", "彗星"],
+      "sources": [{ "name": "NASA: Comets", "url": "https://science.nasa.gov/solar-system/comets/" }],
+      "term": { "en": "Comet", "ar": "مذنب", "es": "Cometa", "zh": "彗星" },
+      "definition": {
+        "en": "An icy leftover from the early Solar System. Near the Sun the ice turns to gas, and sunlight and the solar wind blow out a tail.",
+        "ar": "بقايا جليدية من النظام الشمسي المبكر. قرب الشمس يتحول الجليد إلى غاز، ويدفع ضوء الشمس والرياح الشمسية ذيلًا.",
+        "es": "Un resto helado del Sistema Solar temprano. Cerca del Sol el hielo se convierte en gas, y la luz solar y el viento solar soplan una cola.",
+        "zh": "早期太阳系留下的冰质残骸。靠近太阳时冰变成气体，阳光和太阳风吹出一条尾巴。"
+      }
+    },
+    {
+      "id": "orbit",
+      "slug": "orbit",
+      "aliases": ["orbit", "مدار", "órbita", "轨道"],
+      "sources": [{ "name": "NASA: Universe glossary", "url": "https://science.nasa.gov/universe/glossary/" }],
+      "term": { "en": "Orbit", "ar": "مدار", "es": "Órbita", "zh": "轨道" },
+      "definition": {
+        "en": "The path an object follows around another object because of gravity.",
+        "ar": "المسار الذي يسلكه جسم حول جسم آخر بسبب الجاذبية.",
+        "es": "El camino que sigue un objeto alrededor de otro por efecto de la gravedad.",
+        "zh": "一个物体因引力而绕另一个物体运行的路径。"
+      }
+    },
+    {
+      "id": "solar-system",
+      "slug": "solar-system",
+      "aliases": ["solar system", "نظام شمسي", "sistema solar", "太阳系"],
+      "sources": [{ "name": "NASA: Solar System", "url": "https://science.nasa.gov/solar-system/" }],
+      "term": { "en": "Solar System", "ar": "النظام الشمسي", "es": "Sistema Solar", "zh": "太阳系" },
+      "definition": {
+        "en": "The Sun and everything held by its gravity: eight planets, hundreds of moons, and countless smaller pieces of rock and ice.",
+        "ar": "الشمس وكل ما تمسكه جاذبيتها: ثمانية كواكب، ومئات الأقمار، وقطع لا تُحصى أصغر من الصخر والجليد.",
+        "es": "El Sol y todo lo que sujeta su gravedad: ocho planetas, cientos de lunas e incontables piezas más pequeñas de roca y hielo.",
+        "zh": "太阳以及被它的引力维系的一切：八颗行星、数百颗卫星，以及无数较小的岩石和冰块。"
+      }
+    },
+    {
+      "id": "cmb",
+      "slug": "cosmic-microwave-background",
+      "aliases": ["cosmic microwave background", "CMB", "إشعاع الخلفية الكوني", "fondo cósmico de microondas", "宇宙微波背景"],
+      "sources": [{ "name": "NASA: Universe glossary", "url": "https://science.nasa.gov/universe/glossary/" }],
+      "term": { "en": "Cosmic microwave background", "ar": "إشعاع الخلفية الكوني", "es": "Fondo cósmico de microondas", "zh": "宇宙微波背景" },
+      "definition": {
+        "en": "The leftover radiation from when the universe first became transparent, now seen as microwave light from every direction.",
+        "ar": "الإشعاع المتبقي من الوقت الذي صار فيه الكون شفافًا لأول مرة، ويُرى الآن ضوء ميكروويف من كل اتجاه.",
+        "es": "La radiación que quedó cuando el universo se volvió transparente por primera vez, y que ahora se ve como luz de microondas desde todas las direcciones.",
+        "zh": "宇宙第一次变得透明时留下的辐射，现在表现为来自各个方向的微波。"
+      }
+    },
+    {
+      "id": "dark-matter",
+      "slug": "dark-matter",
+      "aliases": ["dark matter", "مادة مظلمة", "materia oscura", "暗物质"],
+      "sources": [{ "name": "NASA: Dark matter", "url": "https://science.nasa.gov/universe/dark-matter-dark-energy/" }],
+      "term": { "en": "Dark matter", "ar": "مادة مظلمة", "es": "Materia oscura", "zh": "暗物质" },
+      "definition": {
+        "en": "Invisible matter whose gravity holds galaxies together. Stars far from a galaxy’s centre move too fast for the visible matter alone to keep them. Dark matter makes up about 27% of the universe. What it is remains unknown.",
+        "ar": "مادة غير مرئية تمسك جاذبيتها المجرات. النجوم البعيدة عن مركز المجرة تتحرك بسرعة أكبر مما تستطيع المادة المرئية وحدها أن تبقيها. تشكل المادة المظلمة نحو 27% من الكون. وما هي يبقى مجهولًا.",
+        "es": "Materia invisible cuya gravedad mantiene unidas las galaxias. Las estrellas lejos del centro de una galaxia se mueven demasiado rápido para que la materia visible sola las retenga. La materia oscura forma alrededor del 27% del universo. Todavía no se sabe qué es.",
+        "zh": "一种看不见的物质，它的引力把星系维系在一起。远离星系中心的恒星运动太快，单靠可见物质留不住它们。暗物质约占宇宙的 27%。它究竟是什么仍然未知。"
+      }
+    },
+    {
+      "id": "dark-energy",
+      "slug": "dark-energy",
+      "aliases": ["dark energy", "طاقة مظلمة", "energía oscura", "暗能量"],
+      "sources": [{ "name": "NASA: Dark energy", "url": "https://science.nasa.gov/universe/dark-matter-dark-energy/" }],
+      "term": { "en": "Dark energy", "ar": "طاقة مظلمة", "es": "Energía oscura", "zh": "暗能量" },
+      "definition": {
+        "en": "The name for whatever is making the expansion of the universe speed up. It makes up about 68% of the universe. What it is remains unknown.",
+        "ar": "الاسم الذي نطلقه على ما يجعل تمدد الكون يتسارع. تشكل نحو 68% من الكون. وما هي يبقى مجهولًا.",
+        "es": "El nombre de lo que hace que la expansión del universo se acelere. Forma alrededor del 68% del universo. Todavía no se sabe qué es.",
+        "zh": "我们给正在使宇宙膨胀加速的那种东西起的名字。它约占宇宙的 68%。它究竟是什么仍然未知。"
+      }
+    }
   ]
 }

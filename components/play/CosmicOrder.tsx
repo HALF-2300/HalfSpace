@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { guess, puzzle, puzzleNumber, readSaved, shareText, TRIES, type Lang, type Saved } from '@/lib/play/cosmicOrder'
+import { stamp } from '@/lib/play/passport'
 
 const KEY = 'halfspace_cosmic_order'
 const T = {
@@ -66,6 +67,8 @@ export default function CosmicOrder({ lang }: { lang: Lang }) {
     } catch {
       // Not remembered, that's all.
     }
+    const last = next.rows[next.rows.length - 1]
+    if (last?.every(Boolean)) stamp('daily', `puzzle ${next.number}`)
   }
   const swap = (a: number, b: number) => {
     const order = [...saved.order]

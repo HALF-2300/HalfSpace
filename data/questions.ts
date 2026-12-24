@@ -3,12 +3,18 @@
  * own), the explanation, and its sources. English and Arabic are written separately, not machine pairs:
  * keep both in step when a fact changes.
  */
+import { QUESTIONS_ES } from './questions-es.ts'
+import { QUESTIONS_ZH } from './questions-zh.ts'
+
 export type Answer = { q: string; short: string; body: string[] }
+export type QuestionLang = 'en' | 'ar' | 'es' | 'zh'
 export type Question = {
   slug: string
   topic: 'solar-system' | 'stars' | 'universe' | 'travel'
   en: Answer
   ar: Answer
+  es: Answer
+  zh: Answer
   sources: (keyof typeof SOURCES)[]
   /** Pages to continue with. */
   more: string[]
@@ -39,13 +45,13 @@ export const SOURCES = {
 } as const
 
 export const TOPICS = {
-  'solar-system': { en: 'The Solar System', ar: 'النظام الشمسي' },
-  stars: { en: 'Stars and black holes', ar: 'النجوم والثقوب السوداء' },
-  universe: { en: 'The universe', ar: 'الكون' },
-  travel: { en: 'Space travel', ar: 'السفر في الفضاء' },
+  'solar-system': { en: 'The Solar System', ar: 'النظام الشمسي', es: 'El Sistema Solar', zh: '太阳系' },
+  stars: { en: 'Stars and black holes', ar: 'النجوم والثقوب السوداء', es: 'Estrellas y agujeros negros', zh: '恒星与黑洞' },
+  universe: { en: 'The universe', ar: 'الكون', es: 'El universo', zh: '宇宙' },
+  travel: { en: 'Space travel', ar: 'السفر في الفضاء', es: 'Viajes espaciales', zh: '太空旅行' },
 } as const
 
-export const QUESTIONS: Question[] = [
+const RAW: Omit<Question, 'es' | 'zh'>[] = [
   {
     slug: 'how-long-does-it-take-to-get-to-mars', topic: 'travel', live: 'mars', sources: ['marsFacts', 'planetSheet'], more: ['/mars', '/tools/orbit-calculator', '/future-missions'],
     en: {
@@ -259,7 +265,7 @@ export const QUESTIONS: Question[] = [
     },
   },
   {
-    slug: 'why-is-pluto-not-a-planet', topic: 'solar-system', sources: ['dwarfPlanets', 'plutoFacts'], more: ['/pluto', '/kuiper-belt', '/planets'],
+    slug: 'why-is-pluto-not-a-planet', topic: 'solar-system', sources: ['dwarfPlanets', 'plutoFacts'], more: ['/pluto', '/dwarf-planets', '/eris', '/kuiper-belt'],
     en: {
       q: 'Why is Pluto no longer a planet?',
       short: 'Because it shares its part of space with many similar objects. In 2006 astronomers agreed that a planet must have cleared its orbit, and Pluto hasn’t.',
@@ -301,7 +307,7 @@ export const QUESTIONS: Question[] = [
     },
   },
   {
-    slug: 'what-is-the-closest-star-to-earth', topic: 'stars', sources: ['gaia', 'stars'], more: ['/universe#stars', '/stars', '/questions/what-is-a-light-year'],
+    slug: 'what-is-the-closest-star-to-earth', topic: 'stars', sources: ['gaia', 'stars'], more: ['/proxima-centauri', '/universe#stars', '/stars', '/questions/what-is-a-light-year'],
     en: {
       q: 'What is the closest star to Earth?',
       short: 'The Sun. After it comes Proxima Centauri, about 4.24 light-years away, which is too faint to see without a telescope.',
@@ -574,12 +580,12 @@ export const QUESTIONS: Question[] = [
     },
   },
   {
-    slug: 'how-many-moons-does-each-planet-have', topic: 'solar-system', sources: ['planetSheet', 'moonFacts'], more: ['/planets', '/jupiter', '/saturn'],
+    slug: 'how-many-moons-does-each-planet-have', topic: 'solar-system', sources: ['planetSheet', 'moonFacts'], more: ['/solar-system-moons', '/planets', '/jupiter', '/saturn'],
     en: {
       q: 'How many moons does each planet have?',
       short: 'Mercury and Venus have none, Earth has 1 and Mars 2. Saturn leads with more than 290 known, and Jupiter has more than 110.',
       body: [
-        'Uranus has at least 28 and Neptune 16. The totals for the giant planets keep changing, because telescopes find ever smaller moons. These figures are from 2026, and Saturn’s alone has doubled in a few years.',
+        'Uranus has 29 and Neptune 16. The totals for the giant planets keep changing, because telescopes find ever smaller moons. These figures are from 2026, and Saturn’s alone has doubled in a few years.',
         'Most of those new moons are only a few kilometres wide. They are probably asteroids or comets that were captured long ago, or pieces of larger moons that were broken up.',
         'Just seven moons are really large: our own, Jupiter’s Io, Europa, Ganymede and Callisto, Saturn’s Titan, and Neptune’s Triton. Ganymede and Titan are wider than the planet Mercury.',
       ],
@@ -588,7 +594,7 @@ export const QUESTIONS: Question[] = [
       q: 'كم قمرًا لكل كوكب؟',
       short: 'لا أقمار لعطارد والزهرة، وللأرض قمر واحد وللمريخ قمران. ويتصدر زحل بأكثر من 290 قمرًا معروفًا، وللمشتري أكثر من 110.',
       body: [
-        'لأورانوس 28 قمرًا على الأقل ولنبتون 16. وتتغير أعداد أقمار الكواكب العملاقة باستمرار لأن التلسكوبات تكتشف أقمارًا أصغر فأصغر. هذه الأرقام من عام 2026، وقد تضاعف عدد أقمار زحل وحده خلال سنوات قليلة.',
+        'لأورانوس 29 قمرًا ولنبتون 16. وتتغير أعداد أقمار الكواكب العملاقة باستمرار لأن التلسكوبات تكتشف أقمارًا أصغر فأصغر. هذه الأرقام من عام 2026، وقد تضاعف عدد أقمار زحل وحده خلال سنوات قليلة.',
         'ومعظم هذه الأقمار الجديدة لا يتجاوز عرضها بضعة كيلومترات. والأرجح أنها كويكبات أو مذنبات أُسرت منذ زمن بعيد، أو شظايا أقمار أكبر تحطمت.',
         'أما الأقمار الكبيرة حقًا فسبعة فقط: قمرنا، وأقمار المشتري آيو وأوروبا وغانيميد وكاليستو، وقمر زحل تيتان، وقمر نبتون تريتون. وغانيميد وتيتان أعرض من كوكب عطارد.',
       ],
@@ -721,4 +727,11 @@ export const QUESTIONS: Question[] = [
     },
   },
 ]
+
+export const QUESTIONS: Question[] = RAW.map((question) => {
+  const es = QUESTIONS_ES[question.slug]
+  const zh = QUESTIONS_ZH[question.slug]
+  if (!es || !zh) throw new Error(`Missing Spanish or Chinese text for ${question.slug}`)
+  return { ...question, es, zh }
+})
 export const findQuestion = (slug: string) => QUESTIONS.find((question) => question.slug === slug)

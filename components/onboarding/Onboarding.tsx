@@ -54,8 +54,8 @@ const STEPS: OnboardingStep[] = [
 export default function Onboarding() {
   const router = useRouter()
   const pathname = usePathname()
-  // The home page introduces the site itself; don't cover it with the full-screen intro.
-  const isHome = pathname === '/' || pathname === '/ar'
+  // Home and shared Moon links open the requested content directly.
+  const isHome = pathname === '/' || pathname === '/ar' || pathname === '/moon-phases' || pathname === '/ar/moon-phases' || pathname === '/moon' || pathname === '/ar/moon'
   const [show, setShow] = useState(false)
   const [step, setStep] = useState(0)
   const [animating, setAnimating] = useState(false)

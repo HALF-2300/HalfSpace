@@ -1,4 +1,675 @@
 {
-  "_comment": "Agent 2 overlay for /sky. Empty until viewing notes and safety text are written in all languages.",
-  "events": []
+  "_comment": "Agent 2 overlay for /sky. Checked 23 December 2026 against NASA eclipse catalogs, NASA Science eclipse and supermoon pages, the IMO 2027 Meteor Shower Calendar, and NAOJ/JPL opposition times. Solar safety notes are translated in all four languages.",
+  "events": [
+    {
+      "id": "annular-solar-eclipse-february-2027",
+      "slug": "annular-solar-eclipse-february-2027",
+      "dateUtc": "2027-02-06T15:59:36Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Annular solar eclipse, 6 February 2027",
+        "ar": "كسوف شمسي حلقي، 6 فبراير 2027",
+        "es": "Eclipse solar anular, 6 de febrero de 2027",
+        "zh": "2027年2月6日日环食"
+      },
+      "bestViewingRegions": {
+        "en": "The ring is seen from Chile, Argentina, Uruguay, and the southern coast of West Africa near sunset. A partial eclipse is seen from much of South America and large parts of Africa.",
+        "ar": "تُرى الحلقة من تشيلي والأرجنتين والأوروغواي، ومن الساحل الجنوبي لغرب أفريقيا قرب الغروب. ويُرى كسوف جزئي من معظم أمريكا الجنوبية وأجزاء واسعة من أفريقيا.",
+        "es": "El anillo se ve desde Chile, Argentina, Uruguay y la costa sur de África occidental cerca de la puesta del Sol. Un eclipse parcial se ve desde gran parte de Sudamérica y amplias zonas de África.",
+        "zh": "智利、阿根廷、乌拉圭，以及西非南岸在日落附近可见环食。南美洲大部和非洲广大地区可见日偏食。"
+      },
+      "visibilityNote": {
+        "en": "Greatest eclipse is at 15:59:36 UTC over the South Atlantic, at 31.3°S, 48.5°W. The ring lasts about 7 minutes 51 seconds at greatest eclipse. The Moon is too far away to cover the whole Sun, so a bright ring remains.",
+        "ar": "يبلغ الكسوف ذروته عند 15:59:36 UTC فوق جنوب المحيط الأطلسي، عند 31.3° جنوبًا و48.5° غربًا. تدوم الحلقة نحو 7 دقائق و51 ثانية عند الذروة. القمر أبعد من أن يغطي الشمس كلها، فتبقى حلقة مضيئة.",
+        "es": "El máximo ocurre a las 15:59:36 UTC sobre el Atlántico Sur, en 31,3°S y 48,5°O. El anillo dura unos 7 minutos y 51 segundos en el máximo. La Luna está demasiado lejos para cubrir todo el Sol, así que queda un anillo brillante.",
+        "zh": "食甚发生在 15:59:36 UTC，地点在南大西洋 31.3°S、48.5°W。食甚时环食约持续 7 分 51 秒。月球距离太远，无法遮住整个太阳，因此留下一圈亮环。"
+      },
+      "safetyNote": {
+        "en": "Never look at the Sun without a proper solar filter. During an annular eclipse the Sun is never fully covered, so eye protection is required for the whole event, including the ring.",
+        "ar": "لا تنظر إلى الشمس أبدًا من دون مرشح شمسي مناسب. في الكسوف الحلقي لا تُغطى الشمس بالكامل، لذا تلزم حماية العين طوال الحدث، بما في ذلك أثناء الحلقة.",
+        "es": "Nunca mires al Sol sin un filtro solar adecuado. En un eclipse anular el Sol nunca queda del todo cubierto, así que hay que proteger los ojos durante todo el evento, también durante el anillo.",
+        "zh": "没有合格的太阳滤光片，绝不要直视太阳。日环食期间太阳从未被完全遮住，因此整个过程都要保护眼睛，包括环食阶段。"
+      },
+      "sourceUrl": "https://science.nasa.gov/moon/eclipses/"
+    },
+    {
+      "id": "penumbral-lunar-eclipse-february-2027",
+      "slug": "penumbral-lunar-eclipse-february-2027",
+      "dateUtc": "2027-02-20T23:12:57Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Penumbral lunar eclipse, 20 February 2027",
+        "ar": "خسوف شبه ظلي، 20 فبراير 2027",
+        "es": "Eclipse lunar penumbral, 20 de febrero de 2027",
+        "zh": "2027年2月20日半影月食"
+      },
+      "bestViewingRegions": {
+        "en": "Visible where the Moon is up: eastern North America, South America, Europe, and Africa. NASA’s decade table also lists Asia.",
+        "ar": "يُرى حيث يكون القمر فوق الأفق: شرق أمريكا الشمالية وأمريكا الجنوبية وأوروبا وأفريقيا. ويذكر جدول العقد لدى ناسا آسيا أيضًا.",
+        "es": "Visible donde la Luna esté sobre el horizonte: el este de Norteamérica, Sudamérica, Europa y África. La tabla de la década de la NASA también incluye Asia.",
+        "zh": "月球在地平线上的地方可见：北美东部、南美洲、欧洲和非洲。NASA 的十年表也列出亚洲。"
+      },
+      "visibilityNote": {
+        "en": "Greatest eclipse is listed by NASA at 23:14:06 TD on 20 February 2027. The Moon passes through the faint outer part of Earth’s shadow. One side looks slightly smoky, and many people would not notice without being told. This full Moon is also listed by NASA as a supermoon, at 23:24 UTC.",
+        "ar": "تدرج ناسا ذروة الخسوف عند 23:14:06 بتوقيت TD في 20 فبراير 2027. يمر القمر في الجزء الخارجي الخافت من ظل الأرض. يبدو أحد جانبيه مدخنًا قليلًا، وقد لا يلاحظه كثيرون إن لم يُنبَّهوا. وتدرج ناسا هذا البدر أيضًا قمرًا عملاقًا عند 23:24 UTC.",
+        "es": "La NASA sitúa el máximo a las 23:14:06 TD del 20 de febrero de 2027. La Luna atraviesa la parte exterior y tenue de la sombra de la Tierra. Un lado se ve un poco ahumado, y mucha gente no lo notaría si no se lo dicen. La NASA también lista esta Luna llena como superluna, a las 23:24 UTC.",
+        "zh": "NASA 将食甚列为 2027 年 2 月 20 日 23:14:06 TD。月球穿过地球阴影外侧较淡的部分。一侧会略显灰暗，若不事先知道，许多人可能注意不到。NASA 也把这次满月列为超级月亮，时刻为 23:24 UTC。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://science.nasa.gov/moon/eclipses/"
+    },
+    {
+      "id": "penumbral-lunar-eclipse-july-2027",
+      "slug": "penumbral-lunar-eclipse-july-2027",
+      "dateUtc": "2027-07-18T16:02:53Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Penumbral lunar eclipse, 18 July 2027",
+        "ar": "خسوف شبه ظلي، 18 يوليو 2027",
+        "es": "Eclipse lunar penumbral, 18 de julio de 2027",
+        "zh": "2027年7月18日半影月食"
+      },
+      "bestViewingRegions": {
+        "en": "NASA Science says this eclipse is so subtle that it is not visible to observers on Earth. The decade table lists eastern Africa, Asia, Australia, and the Pacific as the geometric region.",
+        "ar": "تقول صفحة ناسا العلمية إن هذا الخسوف خافت إلى حد أنه لا يُرى للمراقبين على الأرض. ويذكر جدول العقد شرق أفريقيا وآسيا وأستراليا والمحيط الهادئ بوصفها المنطقة الهندسية.",
+        "es": "NASA Science dice que este eclipse es tan sutil que no es visible para observadores en la Tierra. La tabla de la década indica el este de África, Asia, Australia y el Pacífico como región geométrica.",
+        "zh": "NASA Science 表示这次月食非常微弱，地面观测者看不见。十年表把东非、亚洲、澳大利亚和太平洋列为几何可见区域。"
+      },
+      "visibilityNote": {
+        "en": "NASA lists greatest eclipse at 16:04:09 TD on 18 July 2027, with ΔT of 76 seconds, so the UTC instant used here is 16:02:53. Earth’s shadow only grazes the Moon and does not noticeably darken its surface. The penumbral duration is about 12 minutes.",
+        "ar": "تدرج ناسا ذروة الخسوف عند 16:04:09 بتوقيت TD في 18 يوليو 2027، مع ΔT قدره 76 ثانية، لذا فإن لحظة UTC المستخدمة هنا هي 16:02:53. ظل الأرض يلامس القمر فقط ولا يُعتّم سطحه بشكل ملحوظ. مدة شبه الظل نحو 12 دقيقة.",
+        "es": "La NASA sitúa el máximo a las 16:04:09 TD del 18 de julio de 2027, con un ΔT de 76 segundos, así que el instante UTC usado aquí es 16:02:53. La sombra de la Tierra solo roza la Luna y no oscurece su superficie de forma apreciable. La fase penumbral dura unos 12 minutos.",
+        "zh": "NASA 将食甚列为 2027 年 7 月 18 日 16:04:09 TD，ΔT 为 76 秒，因此这里使用的 UTC 时刻是 16:02:53。地球阴影只是掠过月球，不会明显使月面变暗。半影阶段约 12 分钟。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://science.nasa.gov/moon/eclipses/"
+    },
+    {
+      "id": "total-solar-eclipse-august-2027",
+      "slug": "total-solar-eclipse-august-2027",
+      "dateUtc": "2027-08-02T10:06:34Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Total solar eclipse, 2 August 2027",
+        "ar": "كسوف شمسي كلي، 2 أغسطس 2027",
+        "es": "Eclipse solar total, 2 de agosto de 2027",
+        "zh": "2027年8月2日日全食"
+      },
+      "bestViewingRegions": {
+        "en": "Totality is visible from parts of Spain, Morocco, Algeria, Tunisia, Libya, Egypt, Sudan, Saudi Arabia, Yemen, and Somalia. A partial eclipse is visible in most of Europe, Africa, and South and Southeast Asia.",
+        "ar": "تُرى مرحلة الكلية من أجزاء من إسبانيا والمغرب والجزائر وتونس وليبيا ومصر والسودان والسعودية واليمن والصومال. ويُرى كسوف جزئي في معظم أوروبا وأفريقيا وجنوب آسيا وجنوب شرقها.",
+        "es": "La totalidad se ve desde partes de España, Marruecos, Argelia, Túnez, Libia, Egipto, Sudán, Arabia Saudí, Yemen y Somalia. Un eclipse parcial se ve en la mayor parte de Europa, África y el sur y el sureste de Asia.",
+        "zh": "西班牙、摩洛哥、阿尔及利亚、突尼斯、利比亚、埃及、苏丹、沙特阿拉伯、也门和索马里的部分地区可见全食。欧洲、非洲以及南亚和东南亚大部分地区可见偏食。"
+      },
+      "visibilityNote": {
+        "en": "Greatest eclipse is at 10:06:34 UTC, at 25.5°N, 33.2°E, near Luxor in Egypt. Totality lasts 6 minutes 23 seconds at greatest eclipse, with the Sun 81.7° above the horizon and a path about 258 km wide. During totality, and only then, the Sun’s outer atmosphere can be seen without a filter. Outside the narrow path, the eclipse is partial and filters are required the whole time.",
+        "ar": "يبلغ الكسوف ذروته عند 10:06:34 UTC، عند 25.5° شمالًا و33.2° شرقًا، قرب الأقصر في مصر. تدوم الكلية 6 دقائق و23 ثانية عند الذروة، والشمس على ارتفاع 81.7°، وعرض المسار نحو 258 كم. أثناء الكلية فقط يمكن رؤية الغلاف الخارجي للشمس من دون مرشح. خارج المسار الضيق يكون الكسوف جزئيًا، وتلزم المرشحات طوال الوقت.",
+        "es": "El máximo ocurre a las 10:06:34 UTC, en 25,5°N y 33,2°E, cerca de Luxor, en Egipto. La totalidad dura 6 minutos y 23 segundos en el máximo, con el Sol a 81,7° sobre el horizonte y una franja de unos 258 km de ancho. Solo durante la totalidad se puede ver la atmósfera exterior del Sol sin filtro. Fuera de la franja estrecha el eclipse es parcial y hacen falta filtros todo el tiempo.",
+        "zh": "食甚发生在 10:06:34 UTC，地点在埃及卢克索附近的 25.5°N、33.2°E。食甚时全食持续 6 分 23 秒，太阳高度 81.7°，全食带约宽 258 公里。只有在全食期间，才能不用滤光片看到太阳外层大气。在狭窄的全食带之外，看到的是偏食，全程都需要滤光片。"
+      },
+      "safetyNote": {
+        "en": "Never look at the Sun without a proper solar filter during the partial phases, including just before and just after totality. Remove the filter only while the Sun is completely covered, and put it back on as soon as the first bright bead of sunlight returns.",
+        "ar": "لا تنظر إلى الشمس أبدًا من دون مرشح شمسي مناسب أثناء المراحل الجزئية، بما في ذلك اللحظات التي تسبق الكلية مباشرة والتي تليها. انزع المرشح فقط عندما تكون الشمس مغطاة بالكامل، وأعده فور عودة أول خرزة مضيئة من ضوء الشمس.",
+        "es": "Nunca mires al Sol sin un filtro solar adecuado durante las fases parciales, tampoco justo antes ni justo después de la totalidad. Quita el filtro solo mientras el Sol esté completamente cubierto, y vuelve a ponértelo en cuanto reaparezca el primer destello de luz solar.",
+        "zh": "在偏食阶段，包括全食即将开始前和刚刚结束后，绝不要在没有合格太阳滤光片的情况下看太阳。只有太阳被完全遮住时才可以取下滤光片，第一缕阳光重新出现时必须立刻戴回。"
+      },
+      "sourceUrl": "https://eclipse.gsfc.nasa.gov/SEsearch/SEdata.php?Ecl=+20270802"
+    },
+    {
+      "id": "penumbral-lunar-eclipse-august-2027",
+      "slug": "penumbral-lunar-eclipse-august-2027",
+      "dateUtc": "2027-08-17T07:13:50Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Penumbral lunar eclipse, 17 August 2027",
+        "ar": "خسوف شبه ظلي، 17 أغسطس 2027",
+        "es": "Eclipse lunar penumbral, 17 de agosto de 2027",
+        "zh": "2027年8月17日半影月食"
+      },
+      "bestViewingRegions": {
+        "en": "Attentive observers in the Americas might notice a slight darkening on one side of the Moon. NASA’s decade table lists the Pacific and the Americas.",
+        "ar": "قد يلاحظ المراقبون المنتبهون في الأمريكتين اعتامًا خفيفًا على أحد جانبي القمر. ويذكر جدول العقد لدى ناسا المحيط الهادئ والأمريكتين.",
+        "es": "Observadores atentos en América podrían notar un leve oscurecimiento en un lado de la Luna. La tabla de la década de la NASA indica el Pacífico y América.",
+        "zh": "美洲细心的观测者可能注意到月球一侧略微变暗。NASA 十年表列出太平洋和美洲。"
+      },
+      "visibilityNote": {
+        "en": "NASA lists greatest eclipse at 07:14:59 TD on 17 August 2027. Not much of the lunar surface passes through Earth’s shadow, so the shading is hard to see.",
+        "ar": "تدرج ناسا ذروة الخسوف عند 07:14:59 بتوقيت TD في 17 أغسطس 2027. لا يمر جزء كبير من سطح القمر في ظل الأرض، لذا يصعب رؤية الاعتام.",
+        "es": "La NASA sitúa el máximo a las 07:14:59 TD del 17 de agosto de 2027. Poca superficie lunar entra en la sombra de la Tierra, así que el oscurecimiento es difícil de ver.",
+        "zh": "NASA 将食甚列为 2027 年 8 月 17 日 07:14:59 TD。进入地球阴影的月面不多，因此变暗很难看出。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://science.nasa.gov/moon/eclipses/"
+    },
+    {
+      "id": "partial-lunar-eclipse-january-2028",
+      "slug": "partial-lunar-eclipse-january-2028",
+      "dateUtc": "2028-01-12T04:13:03Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Partial lunar eclipse, 12 January 2028",
+        "ar": "خسوف جزئي، 12 يناير 2028",
+        "es": "Eclipse lunar parcial, 12 de enero de 2028",
+        "zh": "2028年1月12日月偏食"
+      },
+      "bestViewingRegions": {
+        "en": "Visible where the Moon is up: the Americas, Europe, and Africa.",
+        "ar": "يُرى حيث يكون القمر فوق الأفق: الأمريكتان وأوروبا وأفريقيا.",
+        "es": "Visible donde la Luna esté sobre el horizonte: América, Europa y África.",
+        "zh": "月球在地平线上的地方可见：美洲、欧洲和非洲。"
+      },
+      "visibilityNote": {
+        "en": "NASA lists greatest eclipse at 04:14:13 TD. The umbral magnitude is 0.066, so only a small piece of the Moon enters Earth’s dark inner shadow. The partial phase lasts about 56 minutes.",
+        "ar": "تدرج ناسا ذروة الخسوف عند 04:14:13 بتوقيت TD. القدر الظلي 0.066، لذا يدخل جزء صغير فقط من القمر في ظل الأرض الداخلي الداكن. تدوم المرحلة الجزئية نحو 56 دقيقة.",
+        "es": "La NASA sitúa el máximo a las 04:14:13 TD. La magnitud umbral es 0,066, así que solo un pequeño trozo de la Luna entra en la sombra interior oscura de la Tierra. La fase parcial dura unos 56 minutos.",
+        "zh": "NASA 将食甚列为 04:14:13 TD。本影食分为 0.066，因此只有月球很小一部分进入地球较暗的本影。偏食阶段约 56 分钟。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"
+    },
+    {
+      "id": "annular-solar-eclipse-january-2028",
+      "slug": "annular-solar-eclipse-january-2028",
+      "dateUtc": "2028-01-26T15:07:48Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Annular solar eclipse, 26 January 2028",
+        "ar": "كسوف شمسي حلقي، 26 يناير 2028",
+        "es": "Eclipse solar anular, 26 de enero de 2028",
+        "zh": "2028年1月26日日环食"
+      },
+      "bestViewingRegions": {
+        "en": "The ring is seen from Ecuador, Peru, Brazil, Suriname, Spain, and Portugal. A partial eclipse is seen from eastern North America, Central and South America, western Europe, and northwest Africa.",
+        "ar": "تُرى الحلقة من الإكوادور وبيرو والبرازيل وسورينام وإسبانيا والبرتغال. ويُرى كسوف جزئي من شرق أمريكا الشمالية وأمريكا الوسطى والجنوبية وغرب أوروبا وشمال غرب أفريقيا.",
+        "es": "El anillo se ve desde Ecuador, Perú, Brasil, Surinam, España y Portugal. Un eclipse parcial se ve desde el este de Norteamérica, Centroamérica y Sudamérica, Europa occidental y el noroeste de África.",
+        "zh": "厄瓜多尔、秘鲁、巴西、苏里南、西班牙和葡萄牙可见环食。北美东部、中美洲和南美洲、西欧以及非洲西北部可见偏食。"
+      },
+      "visibilityNote": {
+        "en": "NASA lists greatest eclipse at 15:08:58 TD, with a central duration of 10 minutes 27 seconds. In Spain and Portugal the ring stands low near sunset.",
+        "ar": "تدرج ناسا ذروة الكسوف عند 15:08:58 بتوقيت TD، ومدة مركزية قدرها 10 دقائق و27 ثانية. في إسبانيا والبرتغال تقف الحلقة منخفضة قرب الغروب.",
+        "es": "La NASA sitúa el máximo a las 15:08:58 TD, con una duración central de 10 minutos y 27 segundos. En España y Portugal el anillo queda bajo, cerca de la puesta del Sol.",
+        "zh": "NASA 将食甚列为 15:08:58 TD，中心持续时间 10 分 27 秒。在西班牙和葡萄牙，环食出现在接近日落的低空。"
+      },
+      "safetyNote": {
+        "en": "Never look at the Sun without a proper solar filter. During an annular eclipse the Sun is never fully covered, so eye protection is required for the whole event, including the ring.",
+        "ar": "لا تنظر إلى الشمس أبدًا من دون مرشح شمسي مناسب. في الكسوف الحلقي لا تُغطى الشمس بالكامل، لذا تلزم حماية العين طوال الحدث، بما في ذلك أثناء الحلقة.",
+        "es": "Nunca mires al Sol sin un filtro solar adecuado. En un eclipse anular el Sol nunca queda del todo cubierto, así que hay que proteger los ojos durante todo el evento, también durante el anillo.",
+        "zh": "没有合格的太阳滤光片，绝不要直视太阳。日环食期间太阳从未被完全遮住，因此整个过程都要保护眼睛，包括环食阶段。"
+      },
+      "sourceUrl": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html"
+    },
+    {
+      "id": "partial-lunar-eclipse-july-2028",
+      "slug": "partial-lunar-eclipse-july-2028",
+      "dateUtc": "2028-07-06T18:19:46Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Partial lunar eclipse, 6 July 2028",
+        "ar": "خسوف جزئي، 6 يوليو 2028",
+        "es": "Eclipse lunar parcial, 6 de julio de 2028",
+        "zh": "2028年7月6日月偏食"
+      },
+      "bestViewingRegions": {
+        "en": "Visible where the Moon is up: Europe, Africa, Asia, and Australia.",
+        "ar": "يُرى حيث يكون القمر فوق الأفق: أوروبا وأفريقيا وآسيا وأستراليا.",
+        "es": "Visible donde la Luna esté sobre el horizonte: Europa, África, Asia y Australia.",
+        "zh": "月球在地平线上的地方可见：欧洲、非洲、亚洲和澳大利亚。"
+      },
+      "visibilityNote": {
+        "en": "NASA lists greatest eclipse at 18:20:57 TD. The umbral magnitude is 0.389, and the partial phase lasts about 2 hours 21 minutes.",
+        "ar": "تدرج ناسا ذروة الخسوف عند 18:20:57 بتوقيت TD. القدر الظلي 0.389، وتدوم المرحلة الجزئية نحو ساعتين و21 دقيقة.",
+        "es": "La NASA sitúa el máximo a las 18:20:57 TD. La magnitud umbral es 0,389, y la fase parcial dura unas 2 horas y 21 minutos.",
+        "zh": "NASA 将食甚列为 18:20:57 TD。本影食分为 0.389，偏食阶段约 2 小时 21 分钟。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"
+    },
+    {
+      "id": "total-solar-eclipse-july-2028",
+      "slug": "total-solar-eclipse-july-2028",
+      "dateUtc": "2028-07-22T02:55:29Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Total solar eclipse, 22 July 2028",
+        "ar": "كسوف شمسي كلي، 22 يوليو 2028",
+        "es": "Eclipse solar total, 22 de julio de 2028",
+        "zh": "2028年7月22日日全食"
+      },
+      "bestViewingRegions": {
+        "en": "Totality crosses Australia and New Zealand. A partial eclipse is seen from Southeast Asia, the East Indies, Australia, and New Zealand.",
+        "ar": "تعبر مرحلة الكلية أستراليا ونيوزيلندا. ويُرى كسوف جزئي من جنوب شرق آسيا وجزر الهند الشرقية وأستراليا ونيوزيلندا.",
+        "es": "La totalidad cruza Australia y Nueva Zelanda. Un eclipse parcial se ve desde el sureste de Asia, las Indias Orientales, Australia y Nueva Zelanda.",
+        "zh": "全食带穿过澳大利亚和新西兰。东南亚、东印度群岛、澳大利亚和新西兰可见偏食。"
+      },
+      "visibilityNote": {
+        "en": "NASA lists greatest eclipse at 02:56:39 TD, with a central duration of 5 minutes 10 seconds.",
+        "ar": "تدرج ناسا ذروة الكسوف عند 02:56:39 بتوقيت TD، ومدة مركزية قدرها 5 دقائق و10 ثوانٍ.",
+        "es": "La NASA sitúa el máximo a las 02:56:39 TD, con una duración central de 5 minutos y 10 segundos.",
+        "zh": "NASA 将食甚列为 02:56:39 TD，中心持续时间 5 分 10 秒。"
+      },
+      "safetyNote": {
+        "en": "Never look at the Sun without a proper solar filter during the partial phases. Remove the filter only while the Sun is completely covered, and put it back on as soon as the first bright bead of sunlight returns.",
+        "ar": "لا تنظر إلى الشمس أبدًا من دون مرشح شمسي مناسب أثناء المراحل الجزئية. انزع المرشح فقط عندما تكون الشمس مغطاة بالكامل، وأعده فور عودة أول خرزة مضيئة من ضوء الشمس.",
+        "es": "Nunca mires al Sol sin un filtro solar adecuado durante las fases parciales. Quita el filtro solo mientras el Sol esté completamente cubierto, y vuelve a ponértelo en cuanto reaparezca el primer destello de luz solar.",
+        "zh": "在偏食阶段，绝不要在没有合格太阳滤光片的情况下看太阳。只有太阳被完全遮住时才可以取下滤光片，第一缕阳光重新出现时必须立刻戴回。"
+      },
+      "sourceUrl": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html"
+    },
+    {
+      "id": "total-lunar-eclipse-december-2028",
+      "slug": "total-lunar-eclipse-december-2028",
+      "dateUtc": "2028-12-31T16:52:04Z",
+      "eventType": "eclipse",
+      "title": {
+        "en": "Total lunar eclipse, 31 December 2028",
+        "ar": "خسوف كلي، 31 ديسمبر 2028",
+        "es": "Eclipse lunar total, 31 de diciembre de 2028",
+        "zh": "2028年12月31日月全食"
+      },
+      "bestViewingRegions": {
+        "en": "Visible where the Moon is up: Europe, Africa, Asia, Australia, and the Pacific.",
+        "ar": "يُرى حيث يكون القمر فوق الأفق: أوروبا وأفريقيا وآسيا وأستراليا والمحيط الهادئ.",
+        "es": "Visible donde la Luna esté sobre el horizonte: Europa, África, Asia, Australia y el Pacífico.",
+        "zh": "月球在地平线上的地方可见：欧洲、非洲、亚洲、澳大利亚和太平洋。"
+      },
+      "visibilityNote": {
+        "en": "NASA lists greatest eclipse at 16:53:15 TD. The whole Moon enters Earth’s dark inner shadow and can turn copper red. Totality lasts about 1 hour 11 minutes. It falls on New Year’s Eve.",
+        "ar": "تدرج ناسا ذروة الخسوف عند 16:53:15 بتوقيت TD. يدخل القمر كله في ظل الأرض الداخلي الداكن وقد يصير أحمر نحاسيًا. تدوم الكلية نحو ساعة و11 دقيقة. ويقع في ليلة رأس السنة.",
+        "es": "La NASA sitúa el máximo a las 16:53:15 TD. Toda la Luna entra en la sombra interior oscura de la Tierra y puede volverse de un rojo cobrizo. La totalidad dura alrededor de 1 hora y 11 minutos. Cae en Nochevieja.",
+        "zh": "NASA 将食甚列为 16:53:15 TD。整個月球进入地球较暗的本影，可能变成铜红色。全食约持续 1 小时 11 分钟。这次月食发生在除夕。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"
+    },
+    {
+      "id": "quadrantids",
+      "slug": "quadrantids",
+      "dateUtc": "2027-01-04T03:25:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Quadrantid meteor shower",
+        "ar": "زخة شهب الرباعيات",
+        "es": "Lluvia de meteoros de las Cuadrántidas",
+        "zh": "象限仪座流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "Best from the northern hemisphere. The radiant is in northern Boötes, near the handle of the Big Dipper. Poorly seen from the southern hemisphere.",
+        "ar": "أفضل رؤية من نصف الكرة الشمالي. نقطة الإشعاع في شمال العواء، قرب مقبض الدب الأكبر. تُرى بصعوبة من نصف الكرة الجنوبي.",
+        "es": "Mejor desde el hemisferio norte. El radiante está en el norte de Boyero, cerca del mango de la Osa Mayor. Se ve mal desde el hemisferio sur.",
+        "zh": "北半球最佳。辐射点在牧夫座北部，靠近北斗七星的斗柄。南半球很难看到。"
+      },
+      "visibilityNote": {
+        "en": "IMO lists the 2027 peak at 03:25 UTC on 4 January, with activity from 28 December to 12 January and a ZHR of about 80. The strong part of the peak lasts only about six hours. A thin waning crescent Moon leaves the peak night favourable. The IMO timing favours Europe and western Asia.",
+        "ar": "تدرج المنظمة الدولية للشهب ذروة 2027 عند 03:25 UTC في 4 يناير، والنشاط من 28 ديسمبر إلى 12 يناير، ومعدل سمت رأسي نحو 80. الجزء القوي من الذروة يدوم نحو ست ساعات فقط. هلال متناقص رفيع يجعل ليلة الذروة مواتية. وتوقيت المنظمة يلائم أوروبا وغرب آسيا.",
+        "es": "La IMO sitúa el máximo de 2027 a las 03:25 UTC del 4 de enero, con actividad del 28 de diciembre al 12 de enero y una THZ de unos 80. La parte fuerte del máximo dura solo unas seis horas. Una fina Luna menguante deja favorable la noche del máximo. El horario de la IMO favorece Europa y Asia occidental.",
+        "zh": "国际流星组织将 2027 年峰值列为 1 月 4 日 03:25 UTC，活动期为 12 月 28 日至 1 月 12 日，天顶每时出现率约 80。峰值最强的部分只持续约六小时。细细的残月使峰值夜条件较好。国际流星组织的时刻更利于欧洲和西亚。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+    },
+    {
+      "id": "lyrids",
+      "slug": "lyrids",
+      "dateUtc": "2027-04-23T01:40:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Lyrid meteor shower",
+        "ar": "زخة شهب القيثارة",
+        "es": "Lluvia de meteoros de las Líridas",
+        "zh": "天琴座流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "The radiant is near Vega in Lyra, which climbs after midnight in the north. Visible from both hemispheres, stronger in the north.",
+        "ar": "نقطة الإشعاع قرب النسر الواقع في القيثارة، وتصعد بعد منتصف الليل في الشمال. تُرى من نصفي الكرة، وأقوى في الشمال.",
+        "es": "El radiante está cerca de Vega, en Lira, que sube después de medianoche en el norte. Visible desde ambos hemisferios, más fuerte en el norte.",
+        "zh": "辐射点靠近天琴座的织女星，北半球午夜后升高。南北半球都可见，北半球更强。"
+      },
+      "visibilityNote": {
+        "en": "IMO expects the 2027 maximum on 23 April at 01:40 UTC, three days after Full Moon. Moonlight will brighten the sky just as the radiant gains height. Activity runs from 14 to 30 April. The usual ZHR is about 18.",
+        "ar": "تتوقع المنظمة الدولية للشهب ذروة 2027 في 23 أبريل عند 01:40 UTC، بعد ثلاثة أيام من البدر. سيضيء ضوء القمر السماء بينما ترتفع نقطة الإشعاع. يمتد النشاط من 14 إلى 30 أبريل. والمعدل المعتاد نحو 18.",
+        "es": "La IMO espera el máximo de 2027 el 23 de abril a las 01:40 UTC, tres días después de la Luna llena. La luz lunar aclarará el cielo justo cuando el radiante gana altura. La actividad va del 14 al 30 de abril. La THZ habitual es de unos 18.",
+        "zh": "国际流星组织预计 2027 年峰值在 4 月 23 日 01:40 UTC，满月后三天。辐射点升高时月光会照亮天空。活动期为 4 月 14 日至 30 日。通常天顶每时出现率约 18。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+    },
+    {
+      "id": "eta-aquariids",
+      "slug": "eta-aquariids",
+      "dateUtc": "2027-05-06T09:00:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Eta Aquariid meteor shower",
+        "ar": "زخة شهب إيتا الدلو",
+        "es": "Lluvia de meteoros de las Eta Acuáridas",
+        "zh": "宝瓶座η流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "Best from the southern hemisphere. In the north the radiant in Aquarius rises only shortly before dawn.",
+        "ar": "أفضل رؤية من نصف الكرة الجنوبي. في الشمال لا ترتفع نقطة الإشعاع في الدلو إلا قبل الفجر بقليل.",
+        "es": "Mejor desde el hemisferio sur. En el norte el radiante, en Acuario, sale solo poco antes del amanecer.",
+        "zh": "南半球最佳。在北半球，宝瓶座的辐射点要到黎明前不久才升起。"
+      },
+      "visibilityNote": {
+        "en": "IMO lists the 2027 maximum on 6 May at 09:00 UTC, with activity from 19 April to 28 May and a ZHR of about 50. These are pieces of Halley’s comet. IMO says conditions are favourable for the main Eta Aquariid activity.",
+        "ar": "تدرج المنظمة الدولية للشهب ذروة 2027 في 6 مايو عند 09:00 UTC، والنشاط من 19 أبريل إلى 28 مايو، ومعدل نحو 50. هذه قطع من مذنب هالي. وتقول المنظمة إن الظروف مواتية للنشاط الرئيسي لإيتا الدلو.",
+        "es": "La IMO sitúa el máximo de 2027 el 6 de mayo a las 09:00 UTC, con actividad del 19 de abril al 28 de mayo y una THZ de unos 50. Son fragmentos del cometa Halley. La IMO dice que las condiciones son favorables para la actividad principal de las Eta Acuáridas.",
+        "zh": "国际流星组织将 2027 年峰值列为 5 月 6 日 09:00 UTC，活动期为 4 月 19 日至 5 月 28 日，天顶每时出现率约 50。这些是哈雷彗星的碎屑。国际流星组织表示，宝瓶座η流星雨主活动的条件较好。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+    },
+    {
+      "id": "southern-delta-aquariids",
+      "slug": "southern-delta-aquariids",
+      "dateUtc": "2027-07-31T00:00:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Southern Delta Aquariid meteor shower",
+        "ar": "زخة شهب دلتا الدلو الجنوبية",
+        "es": "Lluvia de meteoros de las Delta Acuáridas del Sur",
+        "zh": "南宝瓶座δ流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "Best from the southern hemisphere and the tropics. The radiant is in Aquarius.",
+        "ar": "أفضل رؤية من نصف الكرة الجنوبي والمناطق المدارية. نقطة الإشعاع في الدلو.",
+        "es": "Mejor desde el hemisferio sur y los trópicos. El radiante está en Acuario.",
+        "zh": "南半球和热带地区最佳。辐射点在宝瓶座。"
+      },
+      "visibilityNote": {
+        "en": "IMO lists the 2027 maximum on 31 July, with activity from 12 July to 23 August and a ZHR of about 25. IMO does not give an hour for this peak, so the date is stored at 00:00 UTC as a date marker, not as a predicted instant. IMO says conditions are favourable for this maximum.",
+        "ar": "تدرج المنظمة الدولية للشهب ذروة 2027 في 31 يوليو، والنشاط من 12 يوليو إلى 23 أغسطس، ومعدل نحو 25. لا تعطي المنظمة ساعة لهذه الذروة، لذا حُفظ التاريخ عند 00:00 UTC كعلامة تاريخ لا كلحظة متوقعة. وتقول المنظمة إن الظروف مواتية لهذه الذروة.",
+        "es": "La IMO sitúa el máximo de 2027 el 31 de julio, con actividad del 12 de julio al 23 de agosto y una THZ de unos 25. La IMO no da una hora para este máximo, así que la fecha se guarda a las 00:00 UTC como marca de fecha, no como instante predicho. La IMO dice que las condiciones son favorables para este máximo.",
+        "zh": "国际流星组织将 2027 年峰值列为 7 月 31 日，活动期为 7 月 12 日至 8 月 23 日，天顶每时出现率约 25。该组织没有给出这一峰值的小时，因此日期记为 00:00 UTC，只作为日期标记，不是预测时刻。国际流星组织表示这次峰值条件较好。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+    },
+    {
+      "id": "perseids",
+      "slug": "perseids",
+      "dateUtc": "2027-08-13T08:00:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Perseid meteor shower",
+        "ar": "زخة شهب البرشاويات",
+        "es": "Lluvia de meteoros de las Perseidas",
+        "zh": "英仙座流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "Best from the northern hemisphere, after midnight as Perseus climbs in the north-east. South of the equator only a few meteors are seen, low in the north.",
+        "ar": "أفضل رؤية من نصف الكرة الشمالي، بعد منتصف الليل حين تصعد حامل رأس الغول في الشمال الشرقي. جنوب خط الاستواء لا تُرى إلا شهب قليلة، منخفضة في الشمال.",
+        "es": "Mejor desde el hemisferio norte, después de medianoche, cuando Perseo sube por el noreste. Al sur del ecuador solo se ven unos pocos meteoros, bajos en el norte.",
+        "zh": "北半球最佳，午夜后英仙座在东北方升高时观看。赤道以南只能看到少量流星，且位置偏北、较低。"
+      },
+      "visibilityNote": {
+        "en": "IMO lists the 2027 maximum on 13 August between 08:00 and 10:00 UTC, with activity from 17 July to 24 August and a ZHR of 110 or more. A waxing gibbous Moon, about 79% lit on the peak night, will interfere while it is above the horizon. Brighter meteors can still be seen.",
+        "ar": "تدرج المنظمة الدولية للشهب ذروة 2027 في 13 أغسطس بين 08:00 و10:00 UTC، والنشاط من 17 يوليو إلى 24 أغسطس، ومعدل 110 أو أكثر. قمر أحدب متزايد، مضاء بنحو 79% في ليلة الذروة، سيعيق الرؤية ما دام فوق الأفق. ويمكن رؤية الشهب الأسطع.",
+        "es": "La IMO sitúa el máximo de 2027 el 13 de agosto entre las 08:00 y las 10:00 UTC, con actividad del 17 de julio al 24 de agosto y una THZ de 110 o más. Una Luna gibosa creciente, iluminada en un 79% la noche del máximo, molestará mientras esté sobre el horizonte. Aun así se pueden ver los meteoros más brillantes.",
+        "zh": "国际流星组织将 2027 年峰值列为 8 月 13 日 08:00 至 10:00 UTC，活动期为 7 月 17 日至 8 月 24 日，天顶每时出现率 110 或更高。峰值夜约 79% 的盈凸月在地平线上时会干扰观测。较亮的流星仍可能看见。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/calendar/"
+    },
+    {
+      "id": "orionids",
+      "slug": "orionids",
+      "dateUtc": "2027-10-22T00:00:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Orionid meteor shower",
+        "ar": "زخة شهب الجباريات",
+        "es": "Lluvia de meteoros de las Oriónidas",
+        "zh": "猎户座流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "Visible from both hemispheres, because Orion sits near the celestial equator. Best after midnight.",
+        "ar": "تُرى من نصفي الكرة، لأن الجبار قريب من خط الاستواء السماوي. أفضل وقت بعد منتصف الليل.",
+        "es": "Visible desde ambos hemisferios, porque Orión está cerca del ecuador celeste. Mejor después de medianoche.",
+        "zh": "南北半球都可见，因为猎户座靠近天赤道。午夜后最佳。"
+      },
+      "visibilityNote": {
+        "en": "IMO lists the 2027 maximum on 22 October, with activity from 2 October to 7 November and a ZHR of about 20. IMO does not give an hour for this peak, so the date is stored at 00:00 UTC as a date marker. These are pieces of Halley’s comet. IMO says the Orionids are troubled in 2027 by a waning gibbous to last-quarter Moon.",
+        "ar": "تدرج المنظمة الدولية للشهب ذروة 2027 في 22 أكتوبر، والنشاط من 2 أكتوبر إلى 7 نوفمبر، ومعدل نحو 20. لا تعطي المنظمة ساعة لهذه الذروة، لذا حُفظ التاريخ عند 00:00 UTC كعلامة تاريخ. هذه قطع من مذنب هالي. وتقول المنظمة إن الجباريات في 2027 تتأثر بقمر أحدب متناقص إلى التربيع الأخير.",
+        "es": "La IMO sitúa el máximo de 2027 el 22 de octubre, con actividad del 2 de octubre al 7 de noviembre y una THZ de unos 20. La IMO no da una hora para este máximo, así que la fecha se guarda a las 00:00 UTC como marca de fecha. Son fragmentos del cometa Halley. La IMO dice que en 2027 las Oriónidas se ven afectadas por una Luna gibosa menguante hacia el cuarto menguante.",
+        "zh": "国际流星组织将 2027 年峰值列为 10 月 22 日，活动期为 10 月 2 日至 11 月 7 日，天顶每时出现率约 20。该组织没有给出这一峰值的小时，因此日期记为 00:00 UTC，只作为日期标记。这些是哈雷彗星的碎屑。国际流星组织表示，2027 年猎户座流星雨会受到亏凸月到下弦月的影响。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+    },
+    {
+      "id": "leonids",
+      "slug": "leonids",
+      "dateUtc": "2027-11-18T06:00:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Leonid meteor shower",
+        "ar": "زخة شهب الأسديات",
+        "es": "Lluvia de meteoros de las Leónidas",
+        "zh": "狮子座流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "The radiant is in Leo, which rises after midnight. Visible from both hemispheres.",
+        "ar": "نقطة الإشعاع في الأسد، ويصعد بعد منتصف الليل. تُرى من نصفي الكرة.",
+        "es": "El radiante está en Leo, que sale después de medianoche. Visible desde ambos hemisferios.",
+        "zh": "辐射点在狮子座，午夜后升起。南北半球都可见。"
+      },
+      "visibilityNote": {
+        "en": "IMO lists the 2027 maximum on 18 November at 06:00 UTC, with activity from 6 to 30 November and a ZHR of about 15. In a normal year the Leonids are quiet. IMO says the Leonids are troubled in 2027 by moonlight.",
+        "ar": "تدرج المنظمة الدولية للشهب ذروة 2027 في 18 نوفمبر عند 06:00 UTC، والنشاط من 6 إلى 30 نوفمبر، ومعدل نحو 15. في سنة عادية تكون الأسديات هادئة. وتقول المنظمة إن الأسديات في 2027 تتأثر بضوء القمر.",
+        "es": "La IMO sitúa el máximo de 2027 el 18 de noviembre a las 06:00 UTC, con actividad del 6 al 30 de noviembre y una THZ de unos 15. En un año normal las Leónidas son tranquilas. La IMO dice que en 2027 las Leónidas se ven afectadas por la luz lunar.",
+        "zh": "国际流星组织将 2027 年峰值列为 11 月 18 日 06:00 UTC，活动期为 11 月 6 日至 30 日，天顶每时出现率约 15。平常年份狮子座流星雨比较安静。国际流星组织表示，2027 年狮子座流星雨会受到月光影响。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+    },
+    {
+      "id": "geminids",
+      "slug": "geminids",
+      "dateUtc": "2027-12-14T00:00:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Geminid meteor shower",
+        "ar": "زخة شهب التوأميات",
+        "es": "Lluvia de meteoros de las Gemínidas",
+        "zh": "双子座流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "Gemini is well placed from about 22:00 local time. Visible from the southern hemisphere in the middle of the night, at a lower rate.",
+        "ar": "يكون الجوزاء في وضع جيد من نحو الساعة 22:00 بالتوقيت المحلي. تُرى من نصف الكرة الجنوبي في منتصف الليل، بمعدل أقل.",
+        "es": "Géminis está bien situado desde alrededor de las 22:00 hora local. Visible desde el hemisferio sur a mitad de la noche, con una tasa menor.",
+        "zh": "双子座大约从当地时间 22:00 起位置较好。南半球可在午夜前后看到，但数量较少。"
+      },
+      "visibilityNote": {
+        "en": "IMO lists the 2027 maximum on 14 December, with activity from 4 to 20 December and a ZHR of about 150. The working table gives the date but not an hour, so the date is stored at 00:00 UTC as a date marker. A Full Moon on the peak night will severely hamper viewing. These meteors come from the asteroid 3200 Phaethon.",
+        "ar": "تدرج المنظمة الدولية للشهب ذروة 2027 في 14 ديسمبر، والنشاط من 4 إلى 20 ديسمبر، ومعدل نحو 150. يعطي الجدول العامل التاريخ دون ساعة، لذا حُفظ التاريخ عند 00:00 UTC كعلامة تاريخ. بدر في ليلة الذروة سيعيق الرؤية بشدة. تأتي هذه الشهب من الكويكب 3200 فايثون.",
+        "es": "La IMO sitúa el máximo de 2027 el 14 de diciembre, con actividad del 4 al 20 de diciembre y una THZ de unos 150. La tabla de trabajo da la fecha pero no una hora, así que la fecha se guarda a las 00:00 UTC como marca de fecha. Una Luna llena la noche del máximo dificultará mucho la observación. Estos meteoros vienen del asteroide 3200 Faetón.",
+        "zh": "国际流星组织将 2027 年峰值列为 12 月 14 日，活动期为 12 月 4 日至 20 日，天顶每时出现率约 150。工作表给出了日期但没有小时，因此日期记为 00:00 UTC，只作为日期标记。峰值夜的满月会严重妨碍观测。这些流星来自小行星 3200 法厄同。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+    },
+    {
+      "id": "ursids",
+      "slug": "ursids",
+      "dateUtc": "2027-12-23T04:00:00Z",
+      "eventType": "meteors",
+      "title": {
+        "en": "Ursid meteor shower",
+        "ar": "زخة شهب الدبيات",
+        "es": "Lluvia de meteoros de las Úrsidas",
+        "zh": "小熊座流星雨"
+      },
+      "bestViewingRegions": {
+        "en": "Best from the northern hemisphere. The radiant is near the bowl of the Little Dipper, which does not set from most northern latitudes. Not visible from most of the southern hemisphere.",
+        "ar": "أفضل رؤية من نصف الكرة الشمالي. نقطة الإشعاع قرب وعاء الدب الأصغر، الذي لا يغيب عن معظم خطوط العرض الشمالية. لا تُرى من معظم نصف الكرة الجنوبي.",
+        "es": "Mejor desde el hemisferio norte. El radiante está cerca del cuenco de la Osa Menor, que no se pone desde la mayoría de las latitudes norte. No es visible desde la mayor parte del hemisferio sur.",
+        "zh": "北半球最佳。辐射点靠近小北斗的斗勺，在大多数北纬地区不会落下。南半球大部分地区看不见。"
+      },
+      "visibilityNote": {
+        "en": "IMO lists the 2027 maximum on 23 December at 04:00 UTC, with activity from 17 to 26 December and a ZHR of about 10. IMO says conditions are favourable for the Ursid maximum.",
+        "ar": "تدرج المنظمة الدولية للشهب ذروة 2027 في 23 ديسمبر عند 04:00 UTC، والنشاط من 17 إلى 26 ديسمبر، ومعدل نحو 10. وتقول المنظمة إن الظروف مواتية لذروة الدبيات.",
+        "es": "La IMO sitúa el máximo de 2027 el 23 de diciembre a las 04:00 UTC, con actividad del 17 al 26 de diciembre y una THZ de unos 10. La IMO dice que las condiciones son favorables para el máximo de las Úrsidas.",
+        "zh": "国际流星组织将 2027 年峰值列为 12 月 23 日 04:00 UTC，活动期为 12 月 17 日至 26 日，天顶每时出现率约 10。国际流星组织表示小熊座流星雨峰值条件较好。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+    },
+    {
+      "id": "supermoon-january-2027",
+      "slug": "supermoon-january-2027",
+      "dateUtc": "2027-01-22T12:17:00Z",
+      "eventType": "moon",
+      "title": {
+        "en": "Supermoon, 22 January 2027",
+        "ar": "قمر عملاق، 22 يناير 2027",
+        "es": "Superluna, 22 de enero de 2027",
+        "zh": "2027年1月22日超级月亮"
+      },
+      "bestViewingRegions": {
+        "en": "Visible wherever the full Moon is above the horizon. It looks full for a night on either side of the listed time.",
+        "ar": "يُرى حيث يكون البدر فوق الأفق. ويبدو مكتملًا ليلة قبل الموعد المذكور وليلة بعده.",
+        "es": "Visible donde la Luna llena esté sobre el horizonte. Parece llena la noche anterior y la posterior a la hora indicada.",
+        "zh": "满月在地平线上的地方都可见。在所列时刻前后各一夜，月亮看起来都接近满月。"
+      },
+      "visibilityNote": {
+        "en": "NASA lists this full Moon at 12:17 UTC on 22 January 2027 as a supermoon. A supermoon is not an official astronomical term. NASA uses it for a full Moon that comes within at least 90 percent of perigee. No filter is needed.",
+        "ar": "تدرج ناسا هذا البدر عند 12:17 UTC في 22 يناير 2027 قمرًا عملاقًا. القمر العملاق ليس مصطلحًا فلكيًا رسميًا. تستخدمه ناسا للبدر الذي يقترب من الحضيض بنسبة 90% على الأقل. لا حاجة إلى مرشح.",
+        "es": "La NASA lista esta Luna llena a las 12:17 UTC del 22 de enero de 2027 como superluna. Superluna no es un término astronómico oficial. La NASA lo usa para una Luna llena que llega al menos al 90 por ciento del perigeo. No hace falta filtro.",
+        "zh": "NASA 将 2027 年 1 月 22 日 12:17 UTC 的这次满月列为超级月亮。超级月亮不是正式的天文术语。NASA 用它指距离近地点至少达到 90% 的满月。不需要滤光片。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://science.nasa.gov/moon/supermoons/"
+    },
+    {
+      "id": "jupiter-opposition-2027",
+      "slug": "jupiter-opposition-2027",
+      "dateUtc": "2027-02-11T00:00:00Z",
+      "eventType": "planet",
+      "title": {
+        "en": "Jupiter at opposition, 11 February 2027",
+        "ar": "المشتري في المقابلة، 11 فبراير 2027",
+        "es": "Júpiter en oposición, 11 de febrero de 2027",
+        "zh": "2027年2月11日木星冲日"
+      },
+      "bestViewingRegions": {
+        "en": "Visible from both hemispheres. Jupiter rises around sunset, is highest near midnight, and stays up most of the night. In February 2027 it is in Leo.",
+        "ar": "يُرى من نصفي الكرة. يشرق المشتري قرب الغروب، ويبلغ أعلى ارتفاع قرب منتصف الليل، ويبقى معظم الليل. في فبراير 2027 يكون في الأسد.",
+        "es": "Visible desde ambos hemisferios. Júpiter sale hacia la puesta del Sol, está más alto cerca de medianoche y permanece casi toda la noche. En febrero de 2027 está en Leo.",
+        "zh": "南北半球都可见。木星约在日落时升起，午夜前后最高，几乎整夜可见。2027 年 2 月它位于狮子座。"
+      },
+      "visibilityNote": {
+        "en": "Opposition is when Jupiter is opposite the Sun, so it rises around sunset and stays up most of the night. NAOJ lists Jupiter’s opposition at 09h Japan Standard Time on 11 February 2027, which is 00:00 UTC. NAOJ gives the hour only, so the stored instant is the start of that hour. NAOJ’s February sky notes say Jupiter reaches about magnitude −2.6 around opposition.",
+        "ar": "المقابلة هي حين يكون المشتري مقابل الشمس، فيشرق قرب الغروب ويبقى معظم الليل. يدرج المرصد الفلكي الوطني الياباني مقابلة المشتري عند الساعة 09 بتوقيت اليابان في 11 فبراير 2027، أي 00:00 UTC. يعطي المرصد الساعة فقط، لذا فإن اللحظة المحفوظة هي بداية تلك الساعة. وتقول ملاحظات سماء فبراير لدى المرصد إن المشتري يبلغ نحو القدر −2.6 حول المقابلة.",
+        "es": "La oposición es cuando Júpiter está opuesto al Sol, así que sale hacia la puesta del Sol y permanece casi toda la noche. El NAOJ sitúa la oposición de Júpiter a las 09 h, hora estándar de Japón, del 11 de febrero de 2027, es decir, a las 00:00 UTC. El NAOJ da solo la hora, así que el instante guardado es el comienzo de esa hora. Las notas del cielo de febrero del NAOJ dicen que Júpiter llega a una magnitud de unos −2,6 cerca de la oposición.",
+        "zh": "冲日是木星与太阳相对的时候，因此约在日落时升起，几乎整夜可见。日本国立天文台将木星冲日列为 2027 年 2 月 11 日日本标准时间 09 时，即 00:00 UTC。天文台只给出小时，因此这里保存的是该小时的开始。天文台二月星空说明称，冲日前后木星约亮到 −2.6 等。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://eco.mtk.nao.ac.jp/koyomi/cande/pdf/cande2027.pdf"
+    },
+    {
+      "id": "mars-opposition-2027",
+      "slug": "mars-opposition-2027",
+      "dateUtc": "2027-02-19T16:00:00Z",
+      "eventType": "planet",
+      "title": {
+        "en": "Mars at opposition, 20 February 2027 in Japan; 19 February UTC",
+        "ar": "المريخ في المقابلة، 20 فبراير 2027 في اليابان؛ 19 فبراير بالتوقيت العالمي",
+        "es": "Marte en oposición, 20 de febrero de 2027 en Japón; 19 de febrero UTC",
+        "zh": "火星冲日：日本时间 2027 年 2 月 20 日，UTC 为 2 月 19 日"
+      },
+      "bestViewingRegions": {
+        "en": "Visible from both hemispheres. Mars rises around sunset and stays up most of the night. In February 2027 it is in Leo, near Jupiter.",
+        "ar": "يُرى من نصفي الكرة. يشرق المريخ قرب الغروب ويبقى معظم الليل. في فبراير 2027 يكون في الأسد، قرب المشتري.",
+        "es": "Visible desde ambos hemisferios. Marte sale hacia la puesta del Sol y permanece casi toda la noche. En febrero de 2027 está en Leo, cerca de Júpiter.",
+        "zh": "南北半球都可见。火星约在日落时升起，几乎整夜可见。2027 年 2 月它位于狮子座，靠近木星。"
+      },
+      "visibilityNote": {
+        "en": "NAOJ lists Mars opposition at 01h Japan Standard Time on 20 February 2027, which is 16:00 UTC on 19 February. NAOJ gives the hour only, so the stored instant is the start of that hour. NAOJ also lists Mars closest to Earth at 09h Japan Standard Time on 20 February. NAOJ’s February sky notes say Mars reaches about magnitude −1.3 around opposition.",
+        "ar": "يدرج المرصد الفلكي الوطني الياباني مقابلة المريخ عند الساعة 01 بتوقيت اليابان في 20 فبراير 2027، أي 16:00 UTC في 19 فبراير. يعطي المرصد الساعة فقط، لذا فإن اللحظة المحفوظة هي بداية تلك الساعة. ويدرج المرصد أيضًا أقرب اقتراب للمريخ من الأرض عند الساعة 09 بتوقيت اليابان في 20 فبراير. وتقول ملاحظات سماء فبراير إن المريخ يبلغ نحو القدر −1.3 حول المقابلة.",
+        "es": "El NAOJ sitúa la oposición de Marte a la 01 h, hora estándar de Japón, del 20 de febrero de 2027, es decir, a las 16:00 UTC del 19 de febrero. El NAOJ da solo la hora, así que el instante guardado es el comienzo de esa hora. El NAOJ también sitúa el máximo acercamiento de Marte a la Tierra a las 09 h, hora de Japón, del 20 de febrero. Las notas del cielo de febrero dicen que Marte llega a una magnitud de unos −1,3 cerca de la oposición.",
+        "zh": "日本国立天文台将火星冲日列为 2027 年 2 月 20 日日本标准时间 01 时，即 2 月 19 日 16:00 UTC。天文台只给出小时，因此这里保存的是该小时的开始。天文台还把火星最接近地球列为 2 月 20 日日本时间 09 时。二月星空说明称，冲日前后火星约亮到 −1.3 等。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://eco.mtk.nao.ac.jp/koyomi/cande/pdf/cande2027.pdf"
+    },
+    {
+      "id": "saturn-opposition-2027",
+      "slug": "saturn-opposition-2027",
+      "dateUtc": "2027-10-18T01:00:00Z",
+      "eventType": "planet",
+      "title": {
+        "en": "Saturn at opposition, 18 October 2027",
+        "ar": "زحل في المقابلة، 18 أكتوبر 2027",
+        "es": "Saturno en oposición, 18 de octubre de 2027",
+        "zh": "2027年10月18日土星冲日"
+      },
+      "bestViewingRegions": {
+        "en": "Visible from both hemispheres. Saturn rises around sunset and stays up most of the night. In October 2027 it is in Pisces.",
+        "ar": "يُرى من نصفي الكرة. يشرق زحل قرب الغروب ويبقى معظم الليل. في أكتوبر 2027 يكون في الحوت.",
+        "es": "Visible desde ambos hemisferios. Saturno sale hacia la puesta del Sol y permanece casi toda la noche. En octubre de 2027 está en Piscis.",
+        "zh": "南北半球都可见。土星约在日落时升起，几乎整夜可见。2027 年 10 月它位于双鱼座。"
+      },
+      "visibilityNote": {
+        "en": "NAOJ lists Saturn opposition at 10h Japan Standard Time on 18 October 2027, which is 01:00 UTC. NAOJ gives the hour only, so the stored instant is the start of that hour. Saturn is a steady point of light to the unaided eye. A small telescope is needed to see the rings.",
+        "ar": "يدرج المرصد الفلكي الوطني الياباني مقابلة زحل عند الساعة 10 بتوقيت اليابان في 18 أكتوبر 2027، أي 01:00 UTC. يعطي المرصد الساعة فقط، لذا فإن اللحظة المحفوظة هي بداية تلك الساعة. يبدو زحل بالعين المجردة نقطة ضوء ثابتة. ويلزم تلسكوب صغير لرؤية الحلقات.",
+        "es": "El NAOJ sitúa la oposición de Saturno a las 10 h, hora estándar de Japón, del 18 de octubre de 2027, es decir, a las 01:00 UTC. El NAOJ da solo la hora, así que el instante guardado es el comienzo de esa hora. A simple vista Saturno es un punto de luz estable. Hace falta un telescopio pequeño para ver los anillos.",
+        "zh": "日本国立天文台将土星冲日列为 2027 年 10 月 18 日日本标准时间 10 时，即 01:00 UTC。天文台只给出小时，因此这里保存的是该小时的开始。肉眼看去，土星是一个稳定的光点。要看到光环需要小型望远镜。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://eco.mtk.nao.ac.jp/koyomi/cande/pdf/cande2027.pdf"
+    },
+    {
+      "id": "neptune-opposition-2027",
+      "slug": "neptune-opposition-2027",
+      "dateUtc": "2027-09-28T14:00:00Z",
+      "eventType": "planet",
+      "title": {
+        "en": "Neptune at opposition, 28 September 2027",
+        "ar": "نبتون في المقابلة، 28 سبتمبر 2027",
+        "es": "Neptuno en oposición, 28 de septiembre de 2027",
+        "zh": "2027年9月28日海王星冲日"
+      },
+      "bestViewingRegions": {
+        "en": "Visible from both hemispheres with binoculars or a telescope. Neptune is not an unaided-eye object.",
+        "ar": "يُرى من نصفي الكرة بالمنظار أو التلسكوب. نبتون ليس جرمًا يُرى بالعين المجردة.",
+        "es": "Visible desde ambos hemisferios con prismáticos o telescopio. Neptuno no se ve a simple vista.",
+        "zh": "南北半球都可用双筒镜或望远镜观测。海王星不是肉眼可见的天体。"
+      },
+      "visibilityNote": {
+        "en": "NAOJ lists Neptune opposition at 23h Japan Standard Time on 28 September 2027, which is 14:00 UTC. NAOJ gives the hour only, so the stored instant is the start of that hour. Around opposition Neptune rises near sunset and stays up most of the night.",
+        "ar": "يدرج المرصد الفلكي الوطني الياباني مقابلة نبتون عند الساعة 23 بتوقيت اليابان في 28 سبتمبر 2027، أي 14:00 UTC. يعطي المرصد الساعة فقط، لذا فإن اللحظة المحفوظة هي بداية تلك الساعة. حول المقابلة يشرق نبتون قرب الغروب ويبقى معظم الليل.",
+        "es": "El NAOJ sitúa la oposición de Neptuno a las 23 h, hora estándar de Japón, del 28 de septiembre de 2027, es decir, a las 14:00 UTC. El NAOJ da solo la hora, así que el instante guardado es el comienzo de esa hora. Cerca de la oposición Neptuno sale hacia la puesta del Sol y permanece casi toda la noche.",
+        "zh": "日本国立天文台将海王星冲日列为 2027 年 9 月 28 日日本标准时间 23 时，即 14:00 UTC。天文台只给出小时，因此这里保存的是该小时的开始。冲日前后，海王星约在日落时升起，几乎整夜可见。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://eco.mtk.nao.ac.jp/koyomi/cande/pdf/cande2027.pdf"
+    },
+    {
+      "id": "uranus-opposition-2027",
+      "slug": "uranus-opposition-2027",
+      "dateUtc": "2027-11-30T09:00:00Z",
+      "eventType": "planet",
+      "title": {
+        "en": "Uranus at opposition, 30 November 2027",
+        "ar": "أورانوس في المقابلة، 30 نوفمبر 2027",
+        "es": "Urano en oposición, 30 de noviembre de 2027",
+        "zh": "2027年11月30日天王星冲日"
+      },
+      "bestViewingRegions": {
+        "en": "Visible from both hemispheres. Under a dark sky Uranus is near the limit of unaided vision; binoculars make it easier.",
+        "ar": "يُرى من نصفي الكرة. تحت سماء مظلمة يكون أورانوس قرب حد الرؤية بالعين المجردة، والمنظار يسهّل رؤيته.",
+        "es": "Visible desde ambos hemisferios. Bajo un cielo oscuro Urano está cerca del límite de la visión a simple vista; los prismáticos lo facilitan.",
+        "zh": "南北半球都可见。在黑暗天空下，天王星接近肉眼可见的极限；用双筒镜更容易找到。"
+      },
+      "visibilityNote": {
+        "en": "NAOJ lists Uranus opposition at 18h Japan Standard Time on 30 November 2027, which is 09:00 UTC. NAOJ gives the hour only, so the stored instant is the start of that hour. Around opposition Uranus rises near sunset and stays up most of the night.",
+        "ar": "يدرج المرصد الفلكي الوطني الياباني مقابلة أورانوس عند الساعة 18 بتوقيت اليابان في 30 نوفمبر 2027، أي 09:00 UTC. يعطي المرصد الساعة فقط، لذا فإن اللحظة المحفوظة هي بداية تلك الساعة. حول المقابلة يشرق أورانوس قرب الغروب ويبقى معظم الليل.",
+        "es": "El NAOJ sitúa la oposición de Urano a las 18 h, hora estándar de Japón, del 30 de noviembre de 2027, es decir, a las 09:00 UTC. El NAOJ da solo la hora, así que el instante guardado es el comienzo de esa hora. Cerca de la oposición Urano sale hacia la puesta del Sol y permanece casi toda la noche.",
+        "zh": "日本国立天文台将天王星冲日列为 2027 年 11 月 30 日日本标准时间 18 时，即 09:00 UTC。天文台只给出小时，因此这里保存的是该小时的开始。冲日前后，天王星约在日落时升起，几乎整夜可见。"
+      },
+      "safetyNote": null,
+      "sourceUrl": "https://eco.mtk.nao.ac.jp/koyomi/cande/pdf/cande2027.pdf"
+    }
+  ]
 }

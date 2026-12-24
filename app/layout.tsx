@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Fraunces, IBM_Plex_Sans_Arabic, Inter } from 'next/font/google'
 import './globals.css'
 import '../styles/a11y.css'
 import '../styles/game-animations.css'
@@ -26,7 +26,13 @@ import ClerkProvider from '@/components/ClerkProvider'
 import SkipLink from '@/components/SkipLink'
 import ThreePathFooter from '@/components/platform/ThreePathFooter'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', adjustFontFallback: false })
+// No adjusted local fallbacks: they are Arial and Times New Roman, which hold Arabic letters and would
+// be used for Arabic text before the Arabic typeface below gets its turn.
+/** Headlines. A serif with some character, so the site does not read like every other dark space page. */
+const display = Fraunces({ subsets: ['latin'], variable: '--font-display', display: 'swap', adjustFontFallback: false })
+/** Arabic text, body and headlines. Without it Arabic falls back to whatever the device has. */
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600', '700'], variable: '--font-arabic', display: 'swap', adjustFontFallback: false })
 
 export const metadata: Metadata = {
   ...pageMetadata('/'),
@@ -44,7 +50,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={inter.className} style={{ position: 'relative' }}>
+      <body className={`${inter.variable} ${display.variable} ${arabic.variable} font-sans`} style={{ position: 'relative' }}>
         <SetLocaleFromPath />
         <SkipLink />
         <ClerkProvider>

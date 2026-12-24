@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import SimplePageLayout from '@/components/SimplePageLayout'
+import ProgressTracker from '@/components/platform/ProgressTracker'
 
 export const metadata = {
   title: '探索太空：完整指南 | HalfSPACE',
@@ -45,7 +46,8 @@ const spaceTopicsZh = [
     topics: [
       { name: '黑洞', url: '/black-holes', icon: '⚫', description: '引力主宰一切之处' },
       { name: '引力波', url: '/gravitational-waves', icon: '〰️', description: '时空中的涟漪' },
-      { name: '暗物质与暗能量', url: '/dark-matter', icon: '🌑', description: '宇宙的隐藏组成部分' },
+      { name: '暗物质与暗能量', url: '/zh/mysteries/dark-matter', icon: '🌑', description: '宇宙的隐藏组成部分' },
+      { name: '太空之谜', url: '/zh/mysteries', icon: '❓', description: '五个展厅里的二十四个未解问题' },
       { name: '星云', url: '/nebulae', icon: '🌫️', description: '壮丽的宇宙云团' },
       { name: '类星体', url: '/quasars', icon: '✨', description: '宇宙中最明亮的天体' },
     ],
@@ -109,6 +111,7 @@ export default function ExplorePageZh() {
       subtitle="从太阳系到可观测宇宙边缘，你想了解的宇宙知识都在这里"
     >
       <div className="space-y-12">
+        <div className="max-w-sm"><ProgressTracker /></div>
         <section className="text-center bg-gradient-to-r from-blue-900/30 to-purple-900/30 backdrop-blur-sm rounded-lg p-8 border border-blue-500/20">
           <div className="text-6xl mb-4">🌌</div>
           <h2 className="text-3xl font-bold mb-4">你的太空百科全书</h2>

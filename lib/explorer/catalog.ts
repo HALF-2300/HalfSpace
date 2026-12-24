@@ -124,7 +124,7 @@ export const BODIES: Record<BodyId, BodyInfo> = {
       },
       {
         title: 'Exploration',
-        body: 'Mariner 10 flew past three times in 1974–75 and MESSENGER orbited from 2011 to 2015. The European–Japanese BepiColombo mission, launched in 2018, is due to begin orbiting it in late 2026.',
+        body: 'Mariner 10 flew past three times in 1974–75 and MESSENGER orbited from 2011 to 2015. The European–Japanese BepiColombo mission, launched in 2018, entered orbit on 21 November 2026.',
       },
     ],
     imagery: { credit: 'MESSENGER MDIS monochrome global mosaic (NASA/Johns Hopkins APL/Carnegie Institution of Washington), via NASA Mercury Trek.' },
@@ -324,7 +324,7 @@ export const BODIES: Record<BodyId, BodyInfo> = {
       { label: 'Mean distance from Sun', value: '778.5 million km' },
       { label: 'Axial tilt', value: '3.1°' },
       { label: 'Mean temperature', value: '−110 °C', note: 'at the 1 bar level' },
-      { label: 'Moons', value: '95', note: 'officially recognised as of 2023' },
+      { label: 'Moons', value: '115', note: 'NASA, August 2026' },
       { label: 'Rings', value: 'Yes', note: 'faint dust rings' },
     ],
     sections: [
@@ -374,7 +374,7 @@ export const BODIES: Record<BodyId, BodyInfo> = {
       { label: 'Axial tilt', value: '26.7°' },
       { label: 'Mean density', value: '687 kg/m³', note: 'water is 1,000' },
       { label: 'Mean temperature', value: '−140 °C', note: 'at the 1 bar level' },
-      { label: 'Moons', value: '274', note: 'NASA fact sheet, 2025' },
+      { label: 'Moons', value: '293', note: 'NASA, August 2026' },
     ],
     sections: [
       {
@@ -421,7 +421,7 @@ export const BODIES: Record<BodyId, BodyInfo> = {
       { label: 'Mean distance from Sun', value: '2,867 million km' },
       { label: 'Axial tilt', value: '97.8°' },
       { label: 'Mean temperature', value: '−195 °C', note: 'at the 1 bar level' },
-      { label: 'Moons', value: '28' },
+      { label: 'Moons', value: '29' },
       { label: 'Rings', value: 'Yes', note: '13 known, narrow and dark' },
     ],
     sections: [

@@ -8,6 +8,7 @@ import { arabicHref } from '@/lib/arabicHref'
 import { PROGRESS_KEY, readProgress, saveStep } from '@/lib/journeys/progress'
 import type { Journey as JourneyData, Lang, Step } from '@/data/journeys/types'
 import { DesignActivity, DistanceActivity, DropActivity, ReviewActivity } from './activities'
+import { HeightActivity, PushActivity, ThrowActivity, TransferActivity } from './orbitActivities'
 import LandingActivity, { type FlightRecord } from './LandingActivity'
 
 const T = {
@@ -48,6 +49,16 @@ export default function Journey({ journey, lang }: { journey: JourneyData; lang:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // On a narrow screen the steps scroll sideways: keep the current one in view, without moving the page.
+  const bar = useRef<HTMLOListElement>(null)
+  useEffect(() => {
+    const item = bar.current?.children[ids.indexOf(current)] as HTMLElement | undefined
+    if (!bar.current || !item) return
+    const [list, box] = [bar.current.getBoundingClientRect(), item.getBoundingClientRect()]
+    if (box.left < list.left || box.right > list.right) bar.current.scrollBy({ left: box.left + box.width / 2 - list.left - list.width / 2, behavior: 'smooth' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current])
+
   const finish = useCallback(
     (id: string) => {
       setDone((before) => (before.includes(id) ? before : [...before, id]))
@@ -82,7 +93,7 @@ export default function Journey({ journey, lang }: { journey: JourneyData; lang:
       <QuietPage />
       <div className="sticky top-20 z-30 -mx-4 mt-8 border-y border-white/10 bg-[#0a0e27]/95 px-4 sm:-mx-6 sm:px-6">
         <nav aria-label={t.steps} className="mx-auto max-w-5xl">
-          <ol className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+          <ol ref={bar} className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
             {journey.steps.map((step, i) => {
               const complete = done.includes(step.id)
               return (
@@ -173,6 +184,10 @@ function StepSection({ step, number, lang, depth, next, flight, onFlight, onDone
         {step.activity === 'landing' && <LandingActivity lang={lang} onDone={finished} onFlight={onFlight} />}
         {step.activity === 'review' && <ReviewActivity lang={lang} flight={flight} onDone={finished} />}
         {step.activity === 'design' && <DesignActivity lang={lang} onDone={finished} />}
+        {step.activity === 'throw' && <ThrowActivity lang={lang} onDone={finished} />}
+        {step.activity === 'height' && <HeightActivity lang={lang} onDone={finished} />}
+        {step.activity === 'push' && <PushActivity lang={lang} onDone={finished} />}
+        {step.activity === 'transfer' && <TransferActivity lang={lang} onDone={finished} />}
       </div>
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-100">{text.discover}</p>
       {/* Opened by the chosen depth, and still free to open or close one by one. */}

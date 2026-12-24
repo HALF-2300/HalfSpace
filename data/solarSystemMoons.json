@@ -1,8 +1,8 @@
 {
   "overview": {
     "title": "Moons of the Solar System: Diverse Worlds Orbiting Planets",
-    "description": "Over 200 known moons, from tiny captured asteroids to ocean worlds larger than Mercury",
-    "totalCount": "~290 confirmed moons (as of 2024)"
+    "description": "More than 450 known moons, from tiny captured asteroids to ocean worlds larger than Mercury",
+    "totalCount": "more than 450 known moons (August 2026)"
   },
   "earth": {
     "count": 1,
@@ -55,8 +55,8 @@
     ]
   },
   "jupiter": {
-    "count": "95+ confirmed moons",
-    "overview": "Most moons of any planet",
+    "count": "115 recognised moons",
+    "overview": "Second only to Saturn in number of moons",
     "galilean": {
       "description": "Four largest moons, discovered by Galileo in 1610",
       "significance": "Proved not everything orbits Earth",
@@ -81,8 +81,8 @@
           "waterVolume": "2-3x all Earth's oceans combined",
           "habitability": "Top candidate for life in solar system",
           "features": "Chaotic terrain, ice cracks, possible cryovolcanoes",
-          "plumes": "Water vapor plumes detected",
-          "mission": "Europa Clipper launching 2024",
+          "plumes": "Possible water vapour plumes, not confirmed",
+          "mission": "Europa Clipper, launched in 2024, arrives in 2030",
           "thickness": "15-25 km ice shell",
           "tidal": "Tidal heating keeps ocean liquid"
         },
@@ -112,13 +112,13 @@
         }
       ]
     },
-    "other": "91+ smaller moons, many captured asteroids",
+    "other": "111 smaller moons, many captured asteroids",
     "irregular": "Most orbit in retrograde (backwards)",
     "discovery": "New moons still being discovered regularly"
   },
   "saturn": {
-    "count": "146 confirmed moons",
-    "overview": "Second most moons, many tiny moonlets in rings",
+    "count": "293 confirmed moons",
+    "overview": "Most moons of any planet, many tiny moonlets in rings",
     "major": [
       {
         "name": "Titan",
@@ -131,7 +131,7 @@
         "weather": "Methane rain, seasons, weather patterns",
         "habitability": "Possible exotic methane-based life",
         "mission": "Cassini-Huygens landed Huygens probe (2005)",
-        "dragonfly": "Dragonfly drone mission launching 2027",
+        "dragonfly": "Dragonfly drone mission, planned for launch in 2028",
         "organic": "Organic chemistry creating complex molecules",
         "subsurface": "Possible subsurface water ocean",
         "comparison": "Earth-like but at -180°C"
@@ -207,7 +207,7 @@
     ]
   },
   "uranus": {
-    "count": "28 confirmed moons",
+    "count": "29 recognised moons",
     "naming": "Named after Shakespeare and Pope characters",
     "major": [
       {

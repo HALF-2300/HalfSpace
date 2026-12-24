@@ -84,7 +84,7 @@ export function getShareCardData(id: string): ShareCardData | null {
       id: item.id,
       title: item.title,
       type: item.category,
-      image: 'https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000136/GSFC_20171208_Archive_e000136~orig.jpg',
+      image: 'https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~large.jpg',
       fact: item.description,
       url: item.url,
       tags: []

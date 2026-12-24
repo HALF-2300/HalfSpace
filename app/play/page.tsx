@@ -11,11 +11,23 @@ const MORE: [href: string, icon: string, name: string, text: string][] = [
   ['/tools/birthday-moon', '🌙', 'The Moon on your birthday', 'See it as it was the day you were born, and keep the picture.'],
   ['/tools/age-on-other-planets', '🎂', 'Your age on other planets', 'Over a hundred on Mercury, perhaps. Not yet one on Neptune.'],
   ['/universe', '🌌', 'Fly the universe in 3D', 'From Earth past every planet, out to the edge of what can be seen.'],
+  ['/half', '◐', 'Your half of the sky', 'See which half of the universe is above you right now.'],
+  ['/light-now', '💫', 'The light arriving now', 'Find out how old the light is from the Moon, the planets and the stars.'],
+  ['/day-on-another-world', '🌅', 'A day on another world', 'Watch the Sun cross the sky of Mars, Titan or Pluto, and see what you would weigh.'],
+  ['/you-are-here', '📍', 'You are here', 'Read your address in the universe, starting from your city.'],
   ['/tonight', '🔭', 'Tonight’s sky', 'Turn around under the real stars above your city.'],
   ['/space/black-hole-lab', '🕳️', 'Black hole simulator', 'Change its mass and see what happens nearby.'],
   ['/space/sim-lab', '⭐', 'Astro Sim Lab', 'Build orbits and find out how long a star will live.'],
   ['/space/galaxy-swim', '🌀', 'Galaxy Swim', 'Drift through a galaxy. Nothing to win, just look around.'],
   ['/space/os', '🖥️', 'HalfSpace OS', 'Run the tools side by side and keep your results.'],
+  ['/play/rocket', '🚀', 'Rocket yard', 'Build a rocket and fly it into orbit. After the burn, gravity decides.'],
+  ['/play/planet', '🪐', 'Planet forge', 'Make a world, judge its climate, and try to keep a settlement alive.'],
+  ['/play/mars', '🛞', 'Mars drive', 'Collect three samples with a rover, and watch the battery.'],
+  ['/play/station', '🛰️', 'Space station', 'Walk the modules and finish a task in each one.'],
+  ['/play/telescope', '🔭', 'Telescope night', 'Find tonight’s Moon, planets and Orion from your city.'],
+  ['/play/echo', '📡', 'Moon echo', 'Time a ping to the Moon and turn the delay into kilometres.'],
+  ['/play/spectrum', '🌈', 'Starlight detective', 'Read the dark lines in starlight to find what a star is made of.'],
+  ['/passport', '🛂', 'Space passport', 'See the stamps from the experiences you have finished.'],
 ]
 
 export default function PlayPage() {

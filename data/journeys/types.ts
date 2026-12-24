@@ -7,7 +7,7 @@
  * scripts/apply-page-metadata.mjs. Pages, progress, sitemap and links follow from that.
  */
 export type Lang = 'en' | 'ar'
-export type ActivityId = 'distance' | 'drop' | 'landing' | 'review' | 'design'
+export type ActivityId = 'distance' | 'drop' | 'landing' | 'review' | 'design' | 'throw' | 'height' | 'push' | 'transfer'
 
 export type StepText = {
   /** Short, for the progress bar. */
@@ -33,6 +33,8 @@ export type Step = {
 export type Journey = {
   slug: string
   minutes: number
+  /** Square picture for the list of journeys. */
+  image: string
   en: { title: string; summary: string; question: string; end: string }
   ar: { title: string; summary: string; question: string; end: string }
   steps: Step[]

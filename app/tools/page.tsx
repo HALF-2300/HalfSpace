@@ -8,6 +8,9 @@ const GROUPS: [string, [href: string, icon: string, name: string, text: string][
   [
     'Look up',
     [
+      ['/half', '◐', 'Your half of the sky', 'What is above your horizon now, and what Earth is hiding.'],
+      ['/light-now', '💫', 'The light arriving now', 'How old the light is from the Moon, the planets and the stars.'],
+      ['/you-are-here', '📍', 'You are here', 'Your address in the universe, starting from your city.'],
       ['/tonight', '🔭', 'Tonight’s sky', 'Which planets are up from your city, when, and where to look.'],
       ['/calendar', '🗓️', 'Astronomy calendar', 'Eclipses, meteor showers, Moon phases and planets at their best.'],
       ['/calendar/full-moons', '🌕', 'Full Moon dates', 'Every full and new Moon, with supermoons marked.'],

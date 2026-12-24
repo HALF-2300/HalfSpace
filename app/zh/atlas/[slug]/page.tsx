@@ -8,7 +8,8 @@ type Props = { params: { slug: string } }
 export const dynamicParams = false
 export const generateStaticParams = () => atlasEntries().map((item) => ({ slug: item.slug }))
 export function generateMetadata({ params }: Props) {
-  return pageMetadata('/zh/atlas/' + params.slug)
+  const found = atlasEntries().find((item) => item.slug === params.slug)
+  return found ? pageMetadata('/zh/atlas/' + params.slug, { title: found.title.zh, description: found.summary.zh }) : {}
 }
 
 export default function Page({ params }: Props) {

@@ -22,6 +22,7 @@ export interface DailyFact {
   impact: string
   categoryId: string
   categoryName: string
+  categoryName_ar: string
   categoryIcon: string
 }
 
@@ -114,6 +115,7 @@ function getAllFacts(): DailyFact[] {
         impact: fact.impact,
         categoryId: category.id,
         categoryName: category.name,
+        categoryName_ar: category.name_ar,
         categoryIcon: category.icon
       })
     }

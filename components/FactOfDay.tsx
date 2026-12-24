@@ -5,6 +5,8 @@ import { getFactOfTheDay } from '@/data/spaceFacts'
 const labels: Record<string, { heading: string; more: string }> = {
   en: { heading: 'Fact of the day', more: 'More space facts →' },
   ar: { heading: 'حقيقة اليوم', more: '← المزيد من حقائق الفضاء' },
+  es: { heading: 'Dato del día', more: 'Más datos del espacio →' },
+  zh: { heading: '今日事实', more: '更多太空事实 →' },
 }
 
 export default function FactOfDay({ locale = 'en' }: { locale?: string }) {
@@ -28,7 +30,7 @@ export default function FactOfDay({ locale = 'en' }: { locale?: string }) {
       <p className="mt-4 text-2xl font-semibold leading-snug text-white">{title}</p>
       <p className="mt-3 text-base leading-relaxed text-gray-300">{body}</p>
       <a href="/space-facts" className="mt-auto pt-5 text-sm font-semibold text-purple-300 hover:text-purple-200">
-        {t.more}
+        {isAr ? '← المزيد من حقائق الفضاء (بالإنجليزية)' : t.more}
       </a>
     </section>
   )

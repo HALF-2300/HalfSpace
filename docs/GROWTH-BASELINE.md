@@ -34,7 +34,40 @@ compared with.
 | Clicks from Google, last 28 days | | |
 | Impressions, last 28 days | | |
 | Indexed pages | | |
-| Visitors, last 30 days (Cloudflare) | | |
+| Visitors, last 30 days (Cloudflare) | not available in this session; owner reported about 9,000 visitors, period and definition unconfirmed | 23 Dec 2026 |
+
+## Live crawl, 23 December 2026 (before publishing the local rebuild)
+
+| Measure | Live halfspeace.space |
+| --- | --- |
+| Home title | Space Explorer - Universe, Astronomy, Planets, Stars & Space Exploration |
+| Home HTML size / first load | 134,192 bytes; TTFB 0.18 s; full download 3.04 s from this network |
+| Moon-phases HTML size | 241,883 bytes |
+| Canonical tags | none on the home page |
+| sitemap.xml | 404 |
+| robots.txt sitemap line | `https://example.com/sitemap.xml` |
+| `/tonight`, `/calendar` | 404 |
+| `/today` | HTML shell with little usable content |
+| Observatory | unsourced items, including Artemis II dated 20 January 2024 |
+| Moon-phases facts | four cards share the same explanation |
+| HTML cache | `Cache-Control: public, max-age=0, must-revalidate`; Cloudflare `DYNAMIC` |
+| Cloudflare visitor split (people / visits / page views, countries, returning) | not available without the Cloudflare dashboard |
+
+## Local preview, 23 December 2026 (rebuild, not published)
+
+Checked on the local Next.js preview. These numbers are development HTML, so they are not a production speed test.
+
+| Measure | Local rebuild |
+| --- | --- |
+| Home title | HalfSPACE: Explore the Universe in 3D |
+| Home HTML size | 61,266 bytes |
+| Moon-phases HTML size | 40,930 bytes |
+| Canonical, sitemap, robots | present; sitemap lists English and Arabic alternates |
+| `/tonight`, `/calendar`, `/calendar/quadrantids`, `/ar/today` | 200 |
+| Observatory | sourced Hubble, Webb, Kepler, Roman; Artemis II dated April 2026 |
+| Moon guide | city picker, moonrise, tomorrow, next full Moon, journal, share link |
+| Tests | `test:sky` 18/18; `test:reference` 14/14 |
+| Live site | still the older build until an authorized publish |
 
 ## Stages
 

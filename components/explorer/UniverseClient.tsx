@@ -1,6 +1,8 @@
 'use client'
 
+import { useEffect } from 'react'
 import dynamic from 'next/dynamic'
+import { rememberVisit, stamp } from '@/lib/play/passport'
 
 /** Loads the 3D explorer (three.js) only in the browser, after the page itself has rendered. */
 const UniverseExplorer = dynamic(() => import('./UniverseExplorer'), {
@@ -16,5 +18,9 @@ const UniverseExplorer = dynamic(() => import('./UniverseExplorer'), {
 })
 
 export default function UniverseClient() {
+  useEffect(() => {
+    rememberVisit('/universe')
+    stamp('universe', 'flew')
+  }, [])
   return <UniverseExplorer />
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Lang } from '@/data/journeys/types'
 import { GRAVITY, landing, SAFE, START, step, type Landing, type State, type WorldId } from '@/lib/journeys/lander'
+import { stamp } from '@/lib/play/passport'
 
 const CRAFT = { thrustN: 30_000, fuelKg: 600 }
 export type FlightRecord = { world: WorldId; landing: Exclude<Landing, 'flying'>; seconds: number; fuelUsed: number; down: number; side: number; hover: number; track: { t: number; h: number; v: number }[] }
@@ -94,6 +95,7 @@ export default function LandingActivity({ lang, onDone, onFlight }: { lang: Lang
           setPhase(result)
           track.current.push({ t: s.t, h: 0, v: -s.vy })
           report.current.onFlight({ world, landing: result, seconds: s.t, fuelUsed: CRAFT.fuelKg - s.fuel, down: -s.vy, side: Math.abs(s.vx), hover: hover.current, track: track.current })
+          if (result === 'safe') stamp('moon', world)
           report.current.onDone()
           setShown(state.current)
         }

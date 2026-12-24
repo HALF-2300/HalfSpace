@@ -1,5 +1,5 @@
 {
-  "_comment": "Each pack lists exactly three existing question slugs. mysterySlug wires a pack onto that mystery page. Agent 2 may replace slugs; do not invent new questions here.",
+  "_comment": "Each pack lists exactly three existing question slugs. mysterySlug wires a pack onto that mystery page. Several packs reuse the closest existing questions because the bank has no dedicated question for that mystery; those gaps are listed in the curator report. Do not invent new questions in this file.",
   "packs": [
     { "id": "instinct-home", "questionSlugs": ["how-far-is-the-moon", "why-is-mars-red", "how-many-planets-are-there"], "playHref": "/labs/instinct" },
     { "id": "instinct-sky", "questionSlugs": ["why-does-the-moon-turn-red", "what-causes-the-northern-lights", "why-do-stars-twinkle"], "playHref": "/play/telescope" },
@@ -8,6 +8,19 @@
     { "id": "mystery-mars-methane", "mysterySlug": "mars-methane", "playHref": "/play/mars", "questionSlugs": ["why-is-mars-red", "how-long-does-it-take-to-get-to-mars", "can-humans-live-on-mars"] },
     { "id": "mystery-solar-corona", "mysterySlug": "solar-corona", "playHref": "/play/telescope", "questionSlugs": ["how-hot-is-the-sun", "when-will-the-sun-die", "how-long-does-sunlight-take-to-reach-earth"] },
     { "id": "mystery-dark-energy", "mysterySlug": "dark-energy", "playHref": "/labs/scale", "questionSlugs": ["what-is-the-universe-expanding-into", "how-old-is-the-universe", "how-big-is-the-universe"] },
-    { "id": "mystery-ocean-worlds", "mysterySlug": "ocean-worlds", "playHref": "/play/planet", "questionSlugs": ["is-there-life-on-other-planets", "how-many-planets-are-there", "how-many-moons-does-each-planet-have"] }
+    { "id": "mystery-ocean-worlds", "mysterySlug": "ocean-worlds", "playHref": "/play/planet", "questionSlugs": ["is-there-life-on-other-planets", "how-many-planets-are-there", "how-many-moons-does-each-planet-have"] },
+    { "id": "mystery-dark-matter", "mysterySlug": "dark-matter", "playHref": "/labs/scale", "questionSlugs": ["is-there-gravity-in-space", "how-fast-is-earth-moving", "how-big-is-the-universe"] },
+    { "id": "mystery-hubble-tension", "mysterySlug": "hubble-tension", "playHref": "/labs/scale", "questionSlugs": ["how-old-is-the-universe", "what-is-the-universe-expanding-into", "how-big-is-the-universe"] },
+    { "id": "mystery-early-galaxies", "mysterySlug": "early-galaxies", "playHref": "/labs/scale", "questionSlugs": ["how-old-is-the-universe", "how-many-stars-are-there", "how-big-is-the-universe"] },
+    { "id": "mystery-matter-antimatter", "mysterySlug": "matter-antimatter", "playHref": "/labs/instinct", "questionSlugs": ["how-old-is-the-universe", "why-is-space-dark", "how-big-is-the-universe"] },
+    { "id": "mystery-fast-radio-bursts", "mysterySlug": "fast-radio-bursts", "playHref": "/play/light-speed", "questionSlugs": ["is-there-sound-in-space", "what-is-a-light-year", "how-many-stars-are-there"] },
+    { "id": "mystery-wow-signal", "mysterySlug": "wow-signal", "playHref": "/labs/instinct", "questionSlugs": ["is-there-life-on-other-planets", "is-there-sound-in-space", "what-is-the-closest-star-to-earth"] },
+    { "id": "mystery-cosmic-rays", "mysterySlug": "cosmic-rays", "playHref": "/play/light-speed", "questionSlugs": ["what-causes-the-northern-lights", "is-there-sound-in-space", "how-hot-is-the-sun"] },
+    { "id": "mystery-oumuamua", "mysterySlug": "oumuamua", "playHref": "/play/telescope", "questionSlugs": ["why-is-pluto-not-a-planet", "how-many-planets-are-there", "what-is-the-closest-star-to-earth"] },
+    { "id": "mystery-planet-nine", "mysterySlug": "planet-nine", "playHref": "/play/telescope", "questionSlugs": ["why-is-pluto-not-a-planet", "how-many-planets-are-there", "how-many-moons-does-each-planet-have"] },
+    { "id": "mystery-oort-cloud", "mysterySlug": "oort-cloud", "playHref": "/play/telescope", "questionSlugs": ["why-is-pluto-not-a-planet", "how-many-planets-are-there", "what-is-a-light-year"] },
+    { "id": "mystery-faint-young-sun", "mysterySlug": "faint-young-sun", "playHref": "/play/mars", "questionSlugs": ["how-hot-is-the-sun", "when-will-the-sun-die", "why-is-mars-red"] },
+    { "id": "mystery-fermi-question", "mysterySlug": "fermi-question", "playHref": "/labs/instinct", "questionSlugs": ["is-there-life-on-other-planets", "how-many-planets-are-there", "can-humans-live-on-mars"] },
+    { "id": "mystery-great-filter", "mysterySlug": "great-filter", "playHref": "/labs/instinct", "questionSlugs": ["is-there-life-on-other-planets", "is-there-sound-in-space", "how-many-stars-are-there"] }
   ]
 }

@@ -10,7 +10,7 @@ export default function SubscribeCTA() {
     <>
       <div className="glass rounded-2xl border-2 border-purple-500/30 p-6 text-center hover:border-purple-500/50 transition-all">
         <div className="text-4xl mb-3">📺</div>
-        <h3 className="text-2xl font-bold mb-2 text-gradient">اشترك في القناة</h3>
+        <h3 className="text-2xl font-bold mb-2 text-gradient">Subscribe to the channel</h3>
         <p className="text-gray-300 mb-4 text-sm">
           Subscribe to our YouTube channel for the latest space discoveries and updates
         </p>

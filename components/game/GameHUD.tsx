@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { 
   getPlayerStats, 
   getDailyChallenge, 
@@ -319,6 +320,8 @@ function GamePanel({ stats, onClose }: { stats: PlayerStats; onClose: () => void
 
 // Main HUD Component
 export default function GameHUD() {
+  const pathname = usePathname()
+  const hideMini = pathname === '/' || pathname === '/ar'
   const [stats, setStats] = useState<PlayerStats | null>(null)
   const [showPanel, setShowPanel] = useState(false)
   const [showLevelUp, setShowLevelUp] = useState(false)
@@ -365,10 +368,12 @@ export default function GameHUD() {
   
   return (
     <>
-      {/* Mini Stats Bar (always visible), bottom-left so it never covers the navigation bar */}
-      <div className="fixed bottom-4 left-4 z-40 hidden md:block">
-        <MiniStatsBar stats={stats} onClick={() => setShowPanel(true)} />
-      </div>
+      {/* Mini Stats Bar, bottom-left so it never covers the navigation bar. Hidden on the home page so it cannot cover the first actions. */}
+      {!hideMini && (
+        <div className="fixed bottom-4 left-4 z-40 hidden md:block">
+          <MiniStatsBar stats={stats} onClick={() => setShowPanel(true)} />
+        </div>
+      )}
       
       {/* XP Notifications */}
       {xpNotifications.map((notif, index) => (

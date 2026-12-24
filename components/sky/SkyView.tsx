@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { bodyHorizontal, moonState, SKY_BODIES, toHorizontal, type Horizontal, type Place } from '@/lib/sky/astro'
-import { planetName } from '@/lib/sky/events'
+import type { Locale } from '@/lib/locale'
+import { SKY_COPY, skyPlanet } from '@/lib/sky/skyCopy'
 
 type Star = [ra: number, dec: number, mag: number, bv: number]
 type Figures = { names: [string, number, number, number][]; constellations: { name: string; lines: [number, number][][] }[] }
@@ -25,7 +26,8 @@ const mix = (a: number[], b: number[], t: number) => `rgb(${a.map((v, i) => Math
  * The sky as seen from a place, looking towards the horizon. Real stars (Yale Bright Star Catalogue),
  * with the planets and the Moon where they are at the given time. Drag, or use the arrow keys, to look around.
  */
-export default function SkyView({ time, place, look, inset = 12, children }: { time: number; place: Place; look: Horizontal; /** Space taken by controls at the bottom. */ inset?: number; children?: React.ReactNode }) {
+export default function SkyView({ time, place, look, inset = 12, lang = 'en', children }: { time: number; place: Place; look: Horizontal; /** Space taken by controls at the bottom. */ inset?: number; lang?: Locale; children?: React.ReactNode }) {
+  const t = SKY_COPY[lang]
   const canvas = useRef<HTMLCanvasElement>(null)
   const view = useRef({ az: look.az, alt: 24, fov: 118 })
   const drag = useRef<{ x: number; y: number; az: number; alt: number } | null>(null)
@@ -171,7 +173,7 @@ export default function SkyView({ time, place, look, inset = 12, children }: { t
       context.font = '600 14px system-ui, sans-serif'
       context.textAlign = 'left'
       context.fillStyle = '#fff'
-      context.fillText(body === 'moon' ? 'Moon' : planetName(body), p[0] + (body === 'moon' ? 20 : 10), p[1] + 5)
+      context.fillText(skyPlanet(body, lang), p[0] + (body === 'moon' ? 20 : 10), p[1] + 5)
     }
 
     // The ground, drawn last so that everything below the horizon is hidden.
@@ -201,7 +203,7 @@ export default function SkyView({ time, place, look, inset = 12, children }: { t
       context.fillStyle = name.length === 1 ? '#fff' : 'rgba(255, 255, 255, 0.7)'
       context.fillText(name, p[0], Math.min(height - inset, p[1] + 10))
     }
-  }, [time, place, figures, labels, inset])
+  }, [time, place, figures, labels, inset, lang])
 
   const schedule = useCallback(() => {
     cancelAnimationFrame(request.current)
@@ -259,7 +261,7 @@ export default function SkyView({ time, place, look, inset = 12, children }: { t
         ref={canvas}
         role="img"
         tabIndex={0}
-        aria-label="Map of the night sky. Use the arrow keys to look around. The list on this page describes what is visible."
+        aria-label={t.map}
         className="block h-full w-full cursor-grab touch-pan-y active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-purple-300"
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId)
@@ -286,20 +288,20 @@ export default function SkyView({ time, place, look, inset = 12, children }: { t
         }}
       />
       <div className="absolute end-3 top-3 flex flex-col gap-2">
-        {([['+', 'Zoom in', 0.8], ['−', 'Zoom out', 1.25]] as const).map(([sign, label, factor]) => (
+        {([['+', t.zoomIn, 0.8], ['−', t.zoomOut, 1.25]] as const).map(([sign, label, factor]) => (
           <button key={label} type="button" aria-label={label} onClick={() => zoom(factor)} className="h-11 w-11 rounded-full border border-white/25 bg-[#0a0e27]/80 text-xl text-white hover:bg-[#1b2250] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
             {sign}
           </button>
         ))}
       </div>
       <div className="absolute start-3 top-3 flex flex-wrap gap-2 pe-16">
-        {([['Constellations', figures, setFigures], ['Names', labels, setLabels]] as const).map(([name, on, set]) => (
+        {([[t.figures, figures, setFigures], [t.names, labels, setLabels]] as const).map(([name, on, set]) => (
           <button key={name} type="button" aria-pressed={on} onClick={() => set(!on)} className={`${toggle} ${on ? 'border-purple-300/60 bg-purple-600/70 text-white' : 'border-white/25 bg-[#0a0e27]/80 text-gray-300'}`}>
             {name}
           </button>
         ))}
       </div>
-      {status === 'failed' && <p className="absolute inset-x-4 top-20 text-center text-sm text-amber-200">The star map could not be loaded. Planets and times below still work.</p>}
+      {status === 'failed' && <p className="absolute inset-x-4 top-20 text-center text-sm text-amber-200">{lang === 'ar' ? 'تعذّر تحميل خريطة النجوم. الكواكب والمواعيد أدناه ما زالت تعمل.' : lang === 'es' ? 'No se pudo cargar el mapa de estrellas. Los planetas y las horas de abajo siguen funcionando.' : lang === 'zh' ? '星图未能加载。下方的行星和时间仍然可用。' : 'The star map could not be loaded. Planets and times below still work.'}</p>}
       {children}
     </div>
   )

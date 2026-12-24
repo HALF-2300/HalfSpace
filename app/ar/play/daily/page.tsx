@@ -11,7 +11,7 @@ export default function DailyPage() {
   return (
     <div className="relative z-10 mx-auto max-w-3xl px-4 pb-16 pt-28 sm:px-6">
       <QuietPage />
-      <Breadcrumbs lang="ar" items={[['ترتيب الكون', '/ar/play/daily']]} />
+      <Breadcrumbs lang="ar" items={[['العب', '/ar/play'], ['ترتيب الكون', '/ar/play/daily']]} />
       <h1 className="mb-6 mt-3 text-4xl font-bold text-white">ترتيب الكون</h1>
       <CosmicOrder lang="ar" />
       <div className="mt-14">

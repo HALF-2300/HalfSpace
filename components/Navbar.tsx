@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import NavbarInner from './NavbarInner'
 import { arabicHref } from '@/lib/arabicHref'
+import { localeFromPath, pageHref, prefixFor } from '@/lib/locale'
 import { getNavbarEntries, type Locale } from '@/data/sitemap'
 
 export default function Navbar() {
@@ -34,28 +35,27 @@ export default function Navbar() {
     }
   }, [moreOpen])
 
-  const isAr = pathname?.startsWith('/ar')
-  // Launch: supported locales are en + ar. /es and /zh are redirected by middleware.
-  const locale: Locale = isAr ? 'ar' : 'en'
+  const locale: Locale = localeFromPath(pathname)
+  const isAr = locale === 'ar'
   const navLinks = getNavbarEntries(locale)
   const desktopLinks = navLinks.filter((l) => l.featured)
   const moreLinks = navLinks.filter((l) => !l.featured)
 
   const toLocaleHref = (href: string) => {
-    return isAr ? arabicHref(href) : href
+    if (locale === 'ar') return arabicHref(href)
+    return pageHref(href, locale)
   }
 
   const isActive = (href: string) => {
-    if (href === '/' && !isAr) return pathname === '/'
-    if (href === '/' && isAr) return pathname === '/ar' || pathname === '/ar/'
-    const base = isAr ? '/ar' : ''
-    const fullHref = href === '/' ? base || '/' : base + href
-    return pathname === fullHref || pathname.startsWith(fullHref + '/')
+    const base = prefixFor(locale)
+    if (href === '/') return pathname === (base || '/') || pathname === `${base}/`
+    const fullHref = `${base}${href}`
+    return pathname === fullHref || Boolean(pathname?.startsWith(fullHref + '/'))
   }
 
   const navClass =
     'navbar fixed top-0 w-full z-50 transition-all duration-500 ' +
-    (scrolled ? 'glass border-b-2 border-purple-500/40 shadow-2xl backdrop-blur-xl' : 'bg-transparent')
+    (scrolled ? 'border-b border-purple-500/40 bg-[#0a0e27]/95 shadow-xl' : 'bg-transparent')
 
   return (
     <NavbarInner

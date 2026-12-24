@@ -125,3 +125,37 @@ The last two need privacy-friendly event counting, which is **proposed** and nee
 
 Being the most visited space education site in the world is the ambition. The honest first milestone is smaller: to be
 found at all for a few hundred real questions, and to see visitors return.
+
+## Record: 23 December 2026
+
+The owner widened the brief: rebuild HalfSPACE into a full exploration platform, one writer in this folder
+(the redesign session handed its uncommitted work over and stopped). The live site stays untouched until the owner says so.
+
+**Safety.** All uncommitted work as of this date is saved at git ref `refs/backup/working-2026-12-23`.
+It is on no branch. To get a file back: `git checkout refs/backup/working-2026-12-23 -- <path>`.
+
+**Built and seen working in a browser, with tests**
+
+| Part | State |
+| --- | --- |
+| Mysteries | 24, up from 18: black hole information, slow radio pulses, Tabby's Star, comet 3I/ATLAS, age of Saturn's rings, Earth's water. Four languages, each with hypotheses, timeline and sources. |
+| Starlight detective (`/play/spectrum`) | Match spectral lines to elements, then measure a galaxy's redshift and distance. English and Arabic. |
+| A day on another world (`/day-on-another-world`) | Eight worlds, Sun drawn to relative size, day length, gravity. Four languages. Numbers come from `lib/science/worlds.ts`. |
+| Translation audit | `npm run audit:translations`. Counts pages, not the text inside them. |
+
+**Measured: pages present per language** (230 English pages): Arabic 60%, Spanish 53.5%, Chinese 53.5%.
+The largest gap is the 59 older `/space/*` pages, then the games (11 missing in Spanish and Chinese) and tools (7).
+
+**Known and not done**
+
+- The six new mysteries reuse pictures already in the project, with captions that say what is really shown. Fitting pictures need downloading from NASA and ESA.
+- The games' page frame (`ExperienceFrame`) takes English and Arabic only. Spanish and Chinese games need it widened first.
+- `lib/science/worlds.ts` is the start of one table of values for every page. The planet pages still carry their own copies.
+- A dev server started from another folder serves pages with no Tailwind styles. Start it from the project folder.
+
+**Next, in order of value**
+
+1. Homepage and visual identity (brief P2).
+2. Make the 3D explorer the way into every object page (P3, P4).
+3. Games and tools in Spanish and Chinese (P7).
+4. More signature pieces: What If, the journey of a photon, the universe in other wavelengths.

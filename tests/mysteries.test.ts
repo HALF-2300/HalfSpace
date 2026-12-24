@@ -14,7 +14,8 @@ const quizzes = JSON.parse(readFileSync(new URL('../data/content/quizzes.json', 
 }
 
 test('every mystery has a guide and an exit route', () => {
-  assert.equal(MYSTERIES.length, 18)
+  assert.equal(MYSTERIES.length, 24)
+  assert.equal(new Set(MYSTERIES.map((mystery) => mystery.slug)).size, MYSTERIES.length)
   for (const mystery of MYSTERIES) {
     assert.ok(GUIDES[mystery.slug], mystery.slug)
     assert.ok(MYSTERY_EXITS[mystery.slug], mystery.slug)

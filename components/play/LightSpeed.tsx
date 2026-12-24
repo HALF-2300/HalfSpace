@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { stamp } from '@/lib/play/passport'
 
 const C = 299_792.458
 const AU = 149_597_870.7
@@ -45,6 +46,9 @@ export default function LightSpeed() {
   running.current = state === 'riding'
 
   useEffect(() => setCalm(window.matchMedia('(prefers-reduced-motion: reduce)').matches), [])
+  useEffect(() => {
+    if (state === 'done') stamp('light', 'Neptune')
+  }, [state])
 
   useEffect(() => {
     const element = canvas.current

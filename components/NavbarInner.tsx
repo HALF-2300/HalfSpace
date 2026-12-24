@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import AmbientAudio from './AmbientAudio'
+import SearchButton from '@/components/search/SearchButton'
 import LanguageSwitcher from './LanguageSwitcher'
 import AuthNav from './AuthNav'
 import { getNavbarEntries, type Locale } from '@/data/sitemap'
@@ -27,18 +28,23 @@ const linkClass = (active: boolean) =>
   }`
 
 export default function NavbarInner(props: NavbarInnerProps) {
-  const { navClass, isAr, navLinks, desktopLinks, moreLinks, moreOpen, setMoreOpen, isOpen, setIsOpen, toLocaleHref, isActive } = props
+  const { navClass, locale, isAr, navLinks, desktopLinks, moreLinks, moreOpen, setMoreOpen, isOpen, setIsOpen, toLocaleHref, isActive } = props
   const exploreActive = isActive('/universe')
-  const t = isAr
-    ? { explore: 'استكشف بالأبعاد الثلاثية', more: 'المزيد', home: 'الصفحة الرئيسية لـ HalfSPACE', open: 'فتح القائمة', close: 'إغلاق القائمة', map: 'خريطة HalfMap', journeys: 'رحلات', play: 'تحدي اليوم', questions: 'أسئلة', tonight: 'سماء الليلة', calendar: '🗓️ التقويم الفلكي', tools: '🧮 الأدوات' }
-    : { explore: 'Explore in 3D', more: 'More', home: 'HalfSPACE home', open: 'Open menu', close: 'Close menu', map: 'HalfMap', journeys: 'Journeys', play: 'Play', questions: 'Questions', tonight: 'Tonight', calendar: '🗓️ Astronomy calendar', tools: '🧮 Tools' }
+  const copy = {
+    en: { explore: 'Explore in 3D', more: 'More', home: 'HalfSPACE home', open: 'Open menu', close: 'Close menu', map: 'HalfMap', journeys: 'Journeys', play: 'Play', questions: 'Questions', tonight: 'Tonight', half: 'Your half', calendar: 'Astronomy calendar', tools: 'Tools', search: 'Search' },
+    ar: { explore: 'استكشف بالأبعاد الثلاثية', more: 'المزيد', home: 'الصفحة الرئيسية لـ HalfSPACE', open: 'فتح القائمة', close: 'إغلاق القائمة', map: 'خريطة HalfMap', journeys: 'رحلات', play: 'تحدي اليوم', questions: 'أسئلة', tonight: 'سماء الليلة', half: 'نصفك', calendar: 'التقويم الفلكي', tools: 'الأدوات', search: 'ابحث' },
+    es: { explore: 'Explorar en 3D', more: 'Más', home: 'Inicio de HalfSPACE', open: 'Abrir menú', close: 'Cerrar menú', map: 'HalfMap', journeys: 'Viajes', play: 'Jugar', questions: 'Preguntas', tonight: 'Esta noche', half: 'Tu mitad', calendar: 'Calendario', tools: 'Herramientas', search: 'Buscar' },
+    zh: { explore: '三维探索', more: '更多', home: 'HalfSPACE 首页', open: '打开菜单', close: '关闭菜单', map: 'HalfMap', journeys: '旅程', play: '游戏', questions: '问题', tonight: '今夜星空', half: '你的一半', calendar: '天文日历', tools: '工具', search: '搜索' },
+  }
+  const t = copy[locale]
+  const home = locale === 'en' ? '/' : `/${locale}`
 
   return (
     <nav className={navClass}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between gap-4">
           <Link
-            href={isAr ? '/ar' : '/'}
+            href={home}
             className="group -m-2 flex shrink-0 items-center gap-2 rounded-lg p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
             aria-label={t.home}
             data-logo-easter-egg
@@ -68,11 +74,14 @@ export default function NavbarInner(props: NavbarInnerProps) {
             <Link href={isAr ? '/ar/play/daily' : '/play'} className={linkClass(isActive(isAr ? '/play/daily' : '/play'))}>
               {t.play}
             </Link>
-            <Link href={isAr ? '/ar/questions' : '/questions'} className={linkClass(isActive('/questions'))}>
+            <Link href={toLocaleHref('/questions')} className={linkClass(isActive('/questions'))}>
               {t.questions}
             </Link>
-            <Link href="/tonight" aria-current={isActive('/tonight') ? 'page' : undefined} className={linkClass(isActive('/tonight'))}>
+            <Link href={toLocaleHref('/tonight')} aria-current={isActive('/tonight') ? 'page' : undefined} className={linkClass(isActive('/tonight'))}>
               {t.tonight}
+            </Link>
+            <Link href={toLocaleHref('/half')} aria-current={isActive('/half') ? 'page' : undefined} className={`hidden xl:block ${linkClass(isActive('/half'))}`}>
+              {t.half}
             </Link>
             {desktopLinks.map((link) => (
               <Link key={link.href} href={toLocaleHref(link.href)} aria-current={isActive(link.href) ? 'page' : undefined} className={`hidden xl:block ${linkClass(isActive(link.href))}`}>
@@ -119,7 +128,10 @@ export default function NavbarInner(props: NavbarInnerProps) {
                         </Link>
                       ))}
                       {/* HalfMap is a separate app served at /halfmap, so a plain link (full page load). */}
-                      <Link href="/calendar" onClick={() => setMoreOpen(false)} className={`block ${linkClass(false)}`}>
+                      <Link href={toLocaleHref('/half')} onClick={() => setMoreOpen(false)} className={`block xl:hidden ${linkClass(isActive('/half'))}`}>
+{t.half}
+</Link>
+<Link href={toLocaleHref('/calendar')} onClick={() => setMoreOpen(false)} className={`block ${linkClass(false)}`}>
 {t.calendar}
 </Link>
 <Link href="/tools" onClick={() => setMoreOpen(false)} className={`block ${linkClass(false)}`}>
@@ -139,17 +151,20 @@ export default function NavbarInner(props: NavbarInnerProps) {
           </div>
 
           <div className="hidden shrink-0 items-center gap-2 lg:flex" aria-label="Settings and account">
+            <SearchButton label={t.search} />
             <LanguageSwitcher />
             <AmbientAudio compact />
             <AuthNav />
           </div>
 
-          {/* Mobile menu button */}
+          {/* Search and menu on small screens */}
+          <div className="flex items-center gap-1 lg:hidden">
+          <SearchButton label={t.search} />
           <button
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? t.close : t.open}
             aria-expanded={isOpen}
-            className="rounded-lg p-2 text-gray-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-100 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
           >
             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               {isOpen ? (
@@ -159,12 +174,13 @@ export default function NavbarInner(props: NavbarInnerProps) {
               )}
             </svg>
           </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="glass border-t border-purple-500/20 lg:hidden">
+        <div className="border-t border-purple-500/20 bg-[#0a0e27] lg:hidden">
           <div className="max-h-[70vh] space-y-1 overflow-y-auto px-4 pb-4 pt-3">
             <Link
               href="/universe"
@@ -192,13 +208,16 @@ export default function NavbarInner(props: NavbarInnerProps) {
 <Link href={isAr ? '/ar/play/daily' : '/play'} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
 {t.play}
 </Link>
-<Link href={isAr ? '/ar/questions' : '/questions'} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
+<Link href={toLocaleHref('/questions')} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
 {t.questions}
 </Link>
-<Link href="/tonight" onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
+<Link href={toLocaleHref('/tonight')} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
 {t.tonight}
 </Link>
-<Link href="/calendar" onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
+<Link href={toLocaleHref('/half')} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
+{t.half}
+</Link>
+<Link href={toLocaleHref('/calendar')} onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
 {t.calendar}
 </Link>
 <Link href="/tools" onClick={() => setIsOpen(false)} className="block rounded-lg px-4 py-3 text-base font-medium text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white">
