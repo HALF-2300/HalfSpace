@@ -159,3 +159,30 @@ The largest gap is the 59 older `/space/*` pages, then the games (11 missing in 
 2. Make the 3D explorer the way into every object page (P3, P4).
 3. Games and tools in Spanish and Chinese (P7).
 4. More signature pieces: What If, the journey of a photon, the universe in other wavelengths.
+
+## Record: 23 December 2026, evening
+
+**Homepage and identity.** The first screen is now the real sky over the visitor's city: the Yale Bright
+Star Catalogue placed with `lib/sky/astro.ts`, the Moon and planets computed for the minute, the horizon
+drawn as one warm line with the hidden half below it. Drag or use the buttons to turn. The city comes from
+the time zone, or from the one chosen on the sky pages; nothing is asked for. Code: `components/home/HorizonHero.tsx`,
+`lib/sky/horizonView.ts`, tests in `tests/horizon.test.ts`.
+
+Identity: Fraunces for headlines (`font-display`), IBM Plex Sans Arabic for Arabic, a warm starlight accent
+(`text-starlight`). The fonts are loaded without adjusted local fallbacks, because those (Arial, Times New
+Roman) hold Arabic letters and were being used for Arabic text ahead of the Arabic typeface.
+
+**What if? (`/what-if`, four languages).** Move Earth, move the Moon, squeeze things into black holes.
+Every number is calculated in `lib/science/whatIf.ts` and checked in `tests/what-if.test.ts` against
+known values (Mars and Jupiter years, the Roche limit, the Sun's 2.95 km Schwarzschild radius).
+
+**Publishing.** The site is the Cloudflare Pages project `halfspeace`, uploaded directly (no Git link),
+production branch `halfspeace`. Build with `npm run build:cloudflare` through the heavy-job lock, then
+`wrangler pages deploy dist-cloudflare --project-name halfspeace --branch halfspeace`. Every earlier
+deployment stays listed in the Cloudflare dashboard and can be rolled back to.
+
+**Still open**
+
+- City names on the homepage are English outside Arabic (`cityName` knows two languages).
+- `SkyWindow` on the Arabic homepage shows compass directions in English.
+- The 3D explorer as the way into object pages; games in Spanish and Chinese; pictures for the six new mysteries.

@@ -9,6 +9,7 @@ export const PAGE_META: Record<string, [title: string, description: string]> = {
   '/half': ['Your Half of the Sky Right Now', 'See which planets and bright stars are above your horizon now, and which half of the universe Earth is hiding from you.'],
   '/light-now': ['How Old Is the Light Arriving Now?', 'See how long ago the light left the Moon, Sun, planets, bright stars and Andromeda. Planet distances are computed for this moment.'],
   '/day-on-another-world': ['A Day on Another World: Sun, Sky and Gravity', 'Stand on Mercury, Venus, the Moon, Mars, Jupiter, Titan and Pluto: how long a day lasts, how big the Sun looks, and what you would weigh.'],
+  '/what-if': ['What If? Move Earth, Move the Moon, Make a Black Hole', 'Slide Earth to another orbit, pull the Moon closer, or squeeze the Sun into a black hole. Every answer is calculated from real physics.'],
   '/you-are-here': ['You Are Here: Your Address in the Universe', 'From your city to Earth, the Solar System, the Milky Way and the observable universe, with whether your city is on the day or night side.'],
   '/calendar': ['Astronomy Calendar 2027: Eclipses, Meteors, Planets', 'Dates and times of eclipses, meteor showers, full Moons, planet oppositions and solstices, with what to expect and where each one is visible.'],
   '/calendar/full-moons': ['Full Moon Dates and Times 2027 and 2028', 'Every full Moon with its date, time, traditional name and distance from Earth, including supermoons, plus the dates of new Moons.'],

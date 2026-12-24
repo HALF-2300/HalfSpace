@@ -30,6 +30,7 @@ export const TRANSLATED = new Set([
   '/half',
   '/light-now',
   '/day-on-another-world',
+  '/what-if',
   '/you-are-here',
   '/questions',
   '/calendar',

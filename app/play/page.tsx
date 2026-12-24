@@ -14,6 +14,7 @@ const MORE: [href: string, icon: string, name: string, text: string][] = [
   ['/half', '◐', 'Your half of the sky', 'See which half of the universe is above you right now.'],
   ['/light-now', '💫', 'The light arriving now', 'Find out how old the light is from the Moon, the planets and the stars.'],
   ['/day-on-another-world', '🌅', 'A day on another world', 'Watch the Sun cross the sky of Mars, Titan or Pluto, and see what you would weigh.'],
+  ['/what-if', '❓', 'What if?', 'Move Earth, move the Moon, or squeeze the Sun into a black hole, and watch the numbers change.'],
   ['/you-are-here', '📍', 'You are here', 'Read your address in the universe, starting from your city.'],
   ['/tonight', '🔭', 'Tonight’s sky', 'Turn around under the real stars above your city.'],
   ['/space/black-hole-lab', '🕳️', 'Black hole simulator', 'Change its mass and see what happens nearby.'],
